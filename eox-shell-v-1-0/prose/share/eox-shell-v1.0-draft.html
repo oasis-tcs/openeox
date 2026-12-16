@@ -383,18 +383,17 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), <a href="https://www.bsi.bund.de/">
 <h3 id="additional-artifacts">Additional Artifacts <a id='additional-artifacts'></a></h3>
 <p>This prose specification is one component of a Work Product that also includes:</p>
 <ul>
-<li>OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/eox-shell.json.<br />
-Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json.</li>
-<li>OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json.<br />
+<li>OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/shell.json.<br />
+Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json.</li>
+<li>OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/meta.json.<br />
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.</li>
 </ul>
 <h3 id="declared-json-namespaces">Declared JSON namespaces <a id='declared-json-namespaces'></a></h3>
 <ul>
-<li><a href="https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json" class="uri">https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json</a></li>
-<li><a href="https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json" class="uri">https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json</a></li>
+<li><a href="https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json" class="uri">https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json</a></li>
 </ul>
 <h3 id="abstract">Abstract <a id='abstract'></a></h3>
-<p>The OpenEoX Shell Schema defines the shell schemata for the OpenEoX unified machine-readable approach to managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.</p>
+<p>The OpenEoX Shell Schema defines a machine-readable format for standalone statements of product life cycle information: it binds OpenEoX Core information to identified products, relates these products to each other, and states who publishes the information and which revision of it a document is.</p>
 <h3 id="citation-format">Citation Format <a id='citation-format'></a></h3>
 <p>When referencing this document, the following citation format should be used:</p>
 <p><strong>[EoX-Shell-v1.0]</strong></p>
@@ -446,17 +445,68 @@ Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/eox-shell-v1.0.
 <li>5.6 <a href="#product-life-cycle">Product Life Cycle</a></li>
 <li>5.7 <a href="#vendor">Vendor</a></li>
 </ul></li><li>6. <a href="#schema-elements">Schema Elements</a><ul>
-<li>6.1 <a href="#schema-elements---definitions">Definitions</a></li>
-<li>6.2 <a href="#properties">Properties</a><ul>
+<li>6.1 <a href="#schema-elements---definitions">Definitions</a><ul>
+<li>6.1.1 <a href="#product-id-type">Product ID Type</a></li>
+<li>6.1.2 <a href="#product-type">Product Type</a><ul>
+<li>6.1.2.1 <a href="#product-property---category">Product Property - Category</a></li>
+<li>6.1.2.2 <a href="#product-property---name">Product Property - Name</a></li>
+<li>6.1.2.3 <a href="#product-property---product-id">Product Property - Product ID</a></li>
+<li>6.1.2.4 <a href="#product-property---product-identification-helper">Product Property - Product Identification Helper</a></li>
+<li>6.1.2.5 <a href="#product-property---relationships">Product Property - Relationships</a></li>
+<li>6.1.2.6 <a href="#product-property---vendor">Product Property - Vendor</a></li>
+<li>6.1.2.7 <a href="#product-property---version">Product Property - Version</a></li>
+</ul></li><li>6.1.3 <a href="#relationship-type">Relationship Type</a><ul>
+<li>6.1.3.1 <a href="#relationship-property---category">Relationship Property - Category</a></li>
+<li>6.1.3.2 <a href="#relationship-property---document-url">Relationship Property - Document URL</a></li>
+<li>6.1.3.3 <a href="#relationship-property---product-reference">Relationship Property - Product Reference</a></li>
+</ul></li><li>6.1.4 <a href="#statement-type">Statement Type</a><ul>
+<li>6.1.4.1 <a href="#statement-property---core">Statement Property - Core</a></li>
+<li>6.1.4.2 <a href="#statement-property---notes">Statement Property - Notes</a></li>
+<li>6.1.4.3 <a href="#statement-property---product-ids">Statement Property - Product IDs</a></li>
+<li>6.1.4.4 <a href="#statement-property---references">Statement Property - References</a></li>
+</ul></li></ul></li><li>6.2 <a href="#properties">Properties</a><ul>
 <li>6.2.1 <a href="#schema-property">Schema Property</a></li>
+<li>6.2.2 <a href="#document-property">Document Property</a><ul>
+<li>6.2.2.1 <a href="#document-property---language">Document Property - Language</a></li>
+<li>6.2.2.2 <a href="#document-property---notes">Document Property - Notes</a></li>
+<li>6.2.2.3 <a href="#document-property---publisher">Document Property - Publisher</a></li>
+<li>6.2.2.4 <a href="#document-property---references">Document Property - References</a></li>
+<li>6.2.2.5 <a href="#document-property---title">Document Property - Title</a></li>
+<li>6.2.2.6 <a href="#document-property---tracking">Document Property - Tracking</a></li>
+</ul></li><li>6.2.3 <a href="#products-property">Products Property</a></li>
+<li>6.2.4 <a href="#statements-property">Statements Property</a></li>
 </ul></li></ul></li><li>7. <a href="#tests">Tests</a><ul>
-<li>7.1 <a href="#mandatory-tests">Mandatory Tests</a></li>
-<li>7.2 <a href="#recommended-tests">Recommended Tests</a></li>
-<li>7.3 <a href="#informative-tests">Informative Tests</a></li>
-</ul></li><li>8. <a href="#safety-security-and-data-protection">Safety, Security and Data Protection</a></li>
+<li>7.1 <a href="#mandatory-tests">Mandatory Tests</a><ul>
+<li>7.1.1 <a href="#unique-product-ids">Unique Product IDs</a></li>
+<li>7.1.2 <a href="#undefined-product-references">Undefined Product References</a></li>
+<li>7.1.3 <a href="#multiple-statements-for-a-product">Multiple Statements for a Product</a></li>
+<li>7.1.4 <a href="#circular-relationships">Circular Relationships</a></li>
+<li>7.1.5 <a href="#inconsistent-tracking">Inconsistent Tracking</a></li>
+</ul></li><li>7.2 <a href="#recommended-tests">Recommended Tests</a><ul>
+<li>7.2.1 <a href="#product-outlives-its-base">Product Outlives its Base</a></li>
+<li>7.2.2 <a href="#product-without-life-cycle">Product without Life Cycle</a></li>
+<li>7.2.3 <a href="#statement-updated-after-the-document">Statement Updated after the Document</a></li>
+</ul></li><li>7.3 <a href="#informative-tests">Informative Tests</a><ul>
+<li>7.3.1 <a href="#component-without-security-support">Component without Security Support</a></li>
+<li>7.3.2 <a href="#end-of-life-reached">End-of-Life Reached</a></li>
+</ul></li></ul></li><li>8. <a href="#safety-security-and-data-protection">Safety, Security and Data Protection</a></li>
 <li>9. <a href="#conformance">Conformance</a><ul>
 <li>9.1 <a href="#conformance-targets">Conformance Targets</a><ul>
-<li>9.1.1 <a href="#conformance-clause-1-tbc">Conformance Clause 1: TBC</a></li>
+<li>9.1.1 <a href="#conformance-clause-1-shell-information">Conformance Clause 1: Shell Information</a></li>
+<li>9.1.2 <a href="#conformance-clause-2-producer">Conformance Clause 2: Producer</a></li>
+<li>9.1.3 <a href="#conformance-clause-3-consumer">Conformance Clause 3: Consumer</a></li>
+<li>9.1.4 <a href="#conformance-clause-4-viewer">Conformance Clause 4: Viewer</a></li>
+<li>9.1.5 <a href="#conformance-clause-5-matcher">Conformance Clause 5: Matcher</a></li>
+<li>9.1.6 <a href="#conformance-clause-6-validator-basic">Conformance Clause 6: Validator Basic</a></li>
+<li>9.1.7 <a href="#conformance-clause-7-validator-extended">Conformance Clause 7: Validator Extended</a></li>
+<li>9.1.8 <a href="#conformance-clause-8-validator-full">Conformance Clause 8: Validator Full</a></li>
+<li>9.1.9 <a href="#conformance-clause-9-library">Conformance Clause 9: Library</a></li>
+<li>9.1.10 <a href="#conformance-clause-10-library-with-basic-validation">Conformance Clause 10: Library with Basic Validation</a></li>
+<li>9.1.11 <a href="#conformance-clause-11-library-with-extended-validation">Conformance Clause 11: Library with Extended Validation</a></li>
+<li>9.1.12 <a href="#conformance-clause-12-library-with-full-validation">Conformance Clause 12: Library with Full Validation</a></li>
+<li>9.1.13 <a href="#conformance-clause-13-differ">Conformance Clause 13: Differ</a></li>
+<li>9.1.14 <a href="#conformance-clause-14-comparator">Conformance Clause 14: Comparator</a></li>
+<li>9.1.15 <a href="#conformance-clause-15-sorter">Conformance Clause 15: Sorter</a></li>
 </ul></li></ul></li><li>Annex A. <a href="#annex-a">License, Document Status and Notices</a><ul>
 <li>A.1 <a href="#document-status">Document Status</a></li>
 <li>A.2 <a href="#license-and-notices">License and Notices</a></li>
@@ -472,12 +522,22 @@ Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/eox-shell-v1.0.
 </ul>
 </div>
 <h1 id="scope">1. Scope <a id='scope'></a></h1>
-<p>TBC</p>
+<p>This specification defines the OpenEoX Shell Schema - a machine-readable JSON format for standalone statements of product life cycle information. An OpenEoX Shell document binds OpenEoX Core information [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] to the products it applies to. It identifies these products so that they can be
+matched against an inventory, relates them to other products, and states who publishes the information, which revision of it the document is, and where the policies behind it are found.</p>
+<p>The document level meta-data, the notes, the references, and the product identification reuse definitions of CSAF 2.1 [<a href="#CSAF-v2.1">CSAF-v2.1</a>], so that producers and consumers of security advisories find familiar terms.</p>
+<p>The following topics are out of scope of this document:</p>
+<ul>
+<li>The life cycle milestones and their semantics: OpenEoX Core defines them.</li>
+<li>The distribution, discovery, and retrieval of OpenEoX information, including subscriptions: OpenEoX API addresses them.</li>
+<li>The embedding of OpenEoX information into documents of other formats: the respective formats address it.</li>
+</ul>
 <hr />
 <h1 id="definitions-and-acronyms">2. Definitions and Acronyms <a id='definitions-and-acronyms'></a></h1>
 <h2 id="abbreviations-and-acronyms">2.1 Abbreviations and Acronyms <a id='abbreviations-and-acronyms'></a></h2>
 <p>This document uses the following abbreviations and acronyms:</p>
 <ul>
+<li>CPE: Common Platform Enumeration.</li>
+<li>CSAF: Common Security Advisory Framework.</li>
 <li>EoL: End-of-Life.<br />
 </li>
 <li>EoS: End-of-Sales.<br />
@@ -485,6 +545,8 @@ Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/eox-shell-v1.0.
 <li>EoSSec: End-of-Security-Support.</li>
 <li>EoX: End-of-X.</li>
 <li>GA: General Availability.</li>
+<li>PURL: Package URL.</li>
+<li>SKU: Stock Keeping Unit.</li>
 </ul>
 <hr />
 <h2 id="definitions">2.2 Definitions <a id='definitions'></a></h2>
@@ -591,89 +653,101 @@ Product Life Cycle
 <dd>
 describes for a product type (software, hardware, managed service and other deliverables) the model it can be associated with. It can contain definitions of various support models (different levels of maintenance) in association to the product versioning convention.
 </dd>
-<dt id="def:openeox-core-basic-validator">
-OpenEoX Core Basic Validator
+<dt id="def:openeox-shell-basic-validator">
+OpenEoX Shell Basic Validator
 </dt>
 <dd>
 A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.
 </dd>
-<dt id="def:openeox-core-comparator">
-OpenEoX Core Comparator
+<dt id="def:openeox-shell-comparator">
+OpenEoX Shell Comparator
 </dt>
 <dd>
-A program that compares OpenEoX Core Information and returns the newer one.
+A program that compares two revisions of OpenEoX Shell Information and returns the newer one.
 </dd>
-<dt id="def:openeox-core-consumer">
-OpenEoX Core Consumer
+<dt id="def:openeox-shell-consumer">
+OpenEoX Shell Consumer
 </dt>
 <dd>
-A program that reads and interprets OpenEoX Core Information.
+A program that reads and interprets OpenEoX Shell Information.
 </dd>
-<dt id="def:openeox-core-differ">
-OpenEoX Core Differ
+<dt id="def:openeox-shell-differ">
+OpenEoX Shell Differ
 </dt>
 <dd>
-A program that compares OpenEoX Core Information and calculates the changes.
+A program that compares OpenEoX Shell Information and calculates the changes.
 </dd>
-<dt id="def:openeox-core-extended-validator">
-OpenEoX Core Extended Validator
+<dt id="def:openeox-shell-extended-validator">
+OpenEoX Shell Extended Validator
 </dt>
 <dd>
-A OpenEoX Core Basic Validator that additionally performs recommended tests.
+An OpenEoX Shell Basic Validator that additionally performs recommended tests.
 </dd>
-<dt id="def:openeox-core-full-validator">
-OpenEoX Core Full Validator
+<dt id="def:openeox-shell-full-validator">
+OpenEoX Shell Full Validator
 </dt>
 <dd>
-A OpenEoX Core Extended Validator that additionally performs guidance tests.
+An OpenEoX Shell Extended Validator that additionally performs informative tests.
 </dd>
-<dt id="def:openeox-core-information">
-OpenEoX Core Information
+<dt id="def:openeox-shell-information">
+OpenEoX Shell Information
 </dt>
 <dd>
-An EoX information in the format defined by this document.
+Statements of life cycle information for identified products in the format defined by this document.
 </dd>
-<dt id="def:openeox-core-library">
-OpenEoX Core Library
+<dt id="def:openeox-shell-library">
+OpenEoX Shell Library
 </dt>
 <dd>
-A library that implements OpenEoX Core data capabilities.
+A library that implements OpenEoX Shell data capabilities.
 </dd>
-<dt id="def:openeox-core-library-with-basic-validation">
-OpenEoX Core Library with Basic Validation
+<dt id="def:openeox-shell-library-with-basic-validation">
+OpenEoX Shell Library with Basic Validation
 </dt>
 <dd>
-A OpenEoX Core Library that also satisfies the conformance target “OpenEoX Core Basic Validator”.
+An OpenEoX Shell Library that also satisfies the conformance target “OpenEoX Shell Basic Validator”.
 </dd>
-<dt id="def:openeox-core-library-with-extended-validation">
-OpenEoX Core Library with Extended Validation
+<dt id="def:openeox-shell-library-with-extended-validation">
+OpenEoX Shell Library with Extended Validation
 </dt>
 <dd>
-A OpenEoX Core Library that also satisfies the conformance target “OpenEoX Core Extended Validator”.
+An OpenEoX Shell Library that also satisfies the conformance target “OpenEoX Shell Extended Validator”.
 </dd>
-<dt id="def:openeox-core-library-with-full-validation">
-OpenEoX Core Library with Full Validation
+<dt id="def:openeox-shell-library-with-full-validation">
+OpenEoX Shell Library with Full Validation
 </dt>
 <dd>
-A OpenEoX Core Library that also satisfies the conformance target “OpenEoX Core Full Validator”.
+An OpenEoX Shell Library that also satisfies the conformance target “OpenEoX Shell Full Validator”.
 </dd>
-<dt id="def:openeox-core-merger">
-OpenEoX Core Merger
+<dt id="def:openeox-shell-matcher">
+OpenEoX Shell Matcher
 </dt>
 <dd>
-A program that combines OpenEoX Core Information.
+A program that finds the statements of OpenEoX Shell Information for a product given by one of its identifiers.
 </dd>
-<dt id="def:openeox-core-producer">
-OpenEoX Core Producer
+<dt id="def:openeox-shell-producer">
+OpenEoX Shell Producer
 </dt>
 <dd>
-A program which emits output in the OpenEoX Core format.
+A program which emits output in the OpenEoX Shell format.
 </dd>
-<dt id="def:openeox-core-sorter">
-OpenEoX Core Sorter
+<dt id="def:openeox-shell-sorter">
+OpenEoX Shell Sorter
 </dt>
 <dd>
-A program that sorts OpenEoX Core Information from newest to oldest or vice versa.
+A program that sorts OpenEoX Shell Information from newest to oldest or vice versa.
+</dd>
+<dt id="def:openeox-shell-viewer">
+OpenEoX Shell Viewer
+</dt>
+<dd>
+A program that reads OpenEoX Shell Information and displays its statements with the products they apply to.
+</dd>
+<dt id="def:openeox-statement">
+OpenEoX Statement
+</dt>
+<dd>
+The life cycle information of one or more identified products, as OpenEoX Core information bound to these products.
 </dd>
 <dt id="def:redactable-property">
 Redactable Property
@@ -871,27 +945,611 @@ regulations.</p>
 <h2 id="vendor">5.7 Vendor <a id='vendor'></a></h2>
 <p>Vendor refers to the community, individual, or organization that created or maintains a product (software, hardware, managed service and other deliverables). This includes, but is not limited to, open-source software and hardware providers.</p>
 <h1 id="schema-elements">6. Schema Elements <a id='schema-elements'></a></h1>
-<p>TBC</p>
+<p>The OpenEoX Shell schema describes how to represent OpenEoX Shell information as a JSON document.</p>
+<p>The OpenEoX Shell schema Version 1.0 builds on the JSON Schema draft 2020-12 rules extended by the format validation enforcement (see <a href="#format-validation">4.1.5</a>), as defined by the meta schema of OpenEoX Core:</p>
+<pre><code>  &quot;$schema&quot;: &quot;https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json&quot;,</code></pre>
+<p>The schema identifier is:</p>
+<pre><code>  &quot;$id&quot;: &quot;https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json&quot;,</code></pre>
+<p>The schema references the OpenEoX Core schema [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] for the life cycle information of a statement:</p>
+<pre><code>  https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json</code></pre>
+<p>The schema reuses definitions of the CSAF 2.1 JSON schema [<a href="#CSAF-v2.1">CSAF-v2.1</a>] instead of defining them anew:</p>
+<pre><code>  https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json</code></pre>
+<p>A reused definition has the syntax and semantics given for it in [<a href="#CSAF-v2.1">CSAF-v2.1</a>]. Each subsection that documents a reused definition names its JSON path in the CSAF schema. Requirements of [<a href="#CSAF-v2.1">CSAF-v2.1</a>] that relate a reused definition to other parts of a CSAF document, for example to the product
+tree or to the vulnerabilities, do not apply. This document states the corresponding requirements for OpenEoX Shell where they are needed.</p>
+<p>The further documentation of the schema is organized via Definitions and Properties.</p>
+<ul>
+<li>Definitions provide types that extend the JSON schema model</li>
+<li>Properties use these types to support assembling OpenEoX Shell information</li>
+</ul>
+<p>Types and properties together provide the vocabulary for the domain specific language supporting OpenEoX information.</p>
 <h2 id="schema-elements---definitions">6.1 Definitions <a id='schema-elements---definitions'></a></h2>
-<p>TBC</p>
-<h2 id="properties">6.2 Properties <a id='properties'></a></h2>
-<p>TBC</p>
-<h3 id="schema-property">6.2.1 Schema Property <a id='schema-property'></a></h3>
-<p>The OpenEoX Core Schema (<code>$schema</code>) of value type <code>string</code> and <code>const</code> specifies the schema the JSON object must be valid against. The single valid value for this <code>const</code> is:</p>
-<pre><code>  https://docs.oasis-open.org/openeox/v1.0/schema/shell.json</code></pre>
+<p>The definitions (<code>$defs</code>) introduce the following domain specific types into the OpenEoX Shell language: Product ID (<code>product_id_t</code>), Product (<code>product_t</code>), Relationship (<code>relationship_t</code>), and Statement (<code>statement_t</code>). The definition <code>schema_t</code> holds the value of the schema
+property (see <a href="#schema-property">6.2.1</a>).</p>
+<pre><code>  &quot;$defs&quot;: {
+    &quot;product_id_t&quot;: {
+      // ...
+    },
+    &quot;product_t&quot;: {
+      // ...
+    },
+    &quot;relationship_t&quot;: {
+      // ...
+    },
+    &quot;schema_t&quot;: {
+      // ...
+    },
+    &quot;statement_t&quot;: {
+      // ...
+    }
+  },</code></pre>
+<h3 id="product-id-type">6.1.1 Product ID Type <a id='product-id-type'></a></h3>
+<p>Product ID (<code>product_id_t</code>) of value type <code>string</code> with at least one character is a reference token for a product. It identifies a product within the document, so that statements, notes, and relationships can refer to it. The type reuses the CSAF definition:</p>
+<pre><code>  /$defs/product_id_t</code></pre>
+<p>There is no predefined or required format for a product ID as long as it uniquely identifies a product in the context of the current document (see <a href="#unique-product-ids">7.1.1</a>).</p>
+<p><em>Examples 1:</em><a id='product-id-type-eg-1'></a><a id='sec-6-1-1-eg-1'></a><a id='example-1'></a></p>
+<pre><code>  OS-9
+  PLATFORM-4.14
+  DOCK-D1-FW-A07</code></pre>
+<h3 id="product-type">6.1.2 Product Type <a id='product-type'></a></h3>
+<p>Product (<code>product_t</code>) of value type <code>object</code> contains the information to identify a product and how it relates to other products. The properties <code>category</code>, <code>name</code>, <code>product_id</code>, <code>product_identification_helper</code>, and <code>vendor</code> are mandatory. The properties
+<code>relationships</code> and <code>version</code> are optional.</p>
+<pre><code>    &quot;properties&quot;: {
+      &quot;category&quot;: {
+        // ...
+      },
+      &quot;name&quot;: {
+        // ...
+      },
+      &quot;product_id&quot;: {
+        // ...
+      },
+      &quot;product_identification_helper&quot;: {
+        // ...
+      },
+      &quot;relationships&quot;: {
+        // ...
+      },
+      &quot;vendor&quot;: {
+        // ...
+      },
+      &quot;version&quot;: {
+        // ...
+      }
+    },</code></pre>
+<h4 id="product-property---category">6.1.2.1 Product Property - Category <a id='product-property---category'></a></h4>
+<p>Product category (<code>category</code>) of value type <code>string</code> and <code>enum</code> states whether the product is hardware or software. Valid values are:</p>
+<pre><code>  hardware
+  software</code></pre>
 <blockquote>
-<p>This value allows for tools to identify that a JSON document is meant to be valid against this schema. Tools can use that to support users by automatically checking whether the OpenEoX Core Object adheres to the JSON schema identified by this URL.</p>
+<p>A product delivered as hardware with software is represented as two products: the software relates to the hardware with the relationship category <code>installed_on</code> (see <a href="#relationship-type">6.1.3</a>).</p>
 </blockquote>
+<h4 id="product-property---name">6.1.2.2 Product Property - Name <a id='product-property---name'></a></h4>
+<p>Product name (<code>name</code>) of value type <code>string</code> with at least one character contains the name of the product without its version.</p>
+<p><em>Examples 1:</em><a id='product-property---name-eg-1'></a><a id='sec-6-1-2-2-eg-1'></a><a id='example-2'></a></p>
+<pre><code>  Example Platform
+  Example Docking Station D1</code></pre>
+<h4 id="product-property---product-id">6.1.2.3 Product Property - Product ID <a id='product-property---product-id'></a></h4>
+<p>Product ID (<code>product_id</code>) of value type <code>product_id_t</code> holds the reference token of the product.</p>
+<h4 id="product-property---product-identification-helper">6.1.2.4 Product Property - Product Identification Helper <a id='product-property---product-identification-helper'></a></h4>
+<p>Product identification helper (<code>product_identification_helper</code>) of value type <code>object</code> contains at least one identifier that lets a consumer match the product against an inventory. It reuses the CSAF definition:</p>
+<pre><code>  /$defs/full_product_name_t/properties/product_identification_helper</code></pre>
+<p>and requires at least one of its properties: <code>cpe</code>, <code>hashes</code>, <code>model_numbers</code>, <code>purls</code>, <code>sbom_urls</code>, <code>serial_numbers</code>, <code>skus</code>, or <code>x_generic_uris</code>.</p>
+<p>An OpenEoX Shell Producer SHOULD provide the most specific identifiers available for the product.</p>
+<blockquote>
+<p>Identifiers such as CPE [<a href="#CPE-2.3">CPE-2.3</a>] and PURL [<a href="#PURL">PURL</a>] let a consumer map a component found in an inventory or a bill of materials to the product and thus to its life cycle.</p>
+</blockquote>
+<p><em>Example 1:</em><a id='product-property---product-identification-helper-eg-1'></a><a id='sec-6-1-2-4-eg-1'></a><a id='example-3'></a></p>
+<pre><code>  &quot;product_identification_helper&quot;: {
+    &quot;cpe&quot;: &quot;cpe:2.3:a:example:example_platform:4.14:*:*:*:*:*:*:*&quot;,
+    &quot;purls&quot;: [
+      &quot;pkg:generic/example/platform@4.14&quot;
+    ]
+  }</code></pre>
+<h4 id="product-property---relationships">6.1.2.5 Product Property - Relationships <a id='product-property---relationships'></a></h4>
+<p>List of relationships (<code>relationships</code>) of value type <code>array</code> with at least one unique item of type <code>relationship_t</code> contains the relationships from this product to other products (see <a href="#relationship-type">6.1.3</a>).</p>
+<h4 id="product-property---vendor">6.1.2.6 Product Property - Vendor <a id='product-property---vendor'></a></h4>
+<p>Vendor name (<code>vendor</code>) of value type <code>string</code> with at least one character contains the name of the vendor or service provider of the product.</p>
+<blockquote>
+<p>The vendor of a product can differ from the publisher of the document (see <a href="#document-property">6.2.2</a>), for example when a service provider publishes life cycle information on behalf of vendors.</p>
+</blockquote>
+<h4 id="product-property---version">6.1.2.7 Product Property - Version <a id='product-property---version'></a></h4>
+<p>Product version (<code>version</code>) of value type <code>string</code> with at least one character contains the version or release of the product.</p>
+<p>A product without version is the product as such, in all its versions. A statement for it states the life cycle of the product as such, for example an end of sales that does not depend on the version. Statements for versions of the same product state the life cycle of these versions.</p>
+<p><em>Examples 1:</em><a id='product-property---version-eg-1'></a><a id='sec-6-1-2-7-eg-1'></a><a id='example-4'></a></p>
+<pre><code>  4.14
+  A07</code></pre>
+<h3 id="relationship-type">6.1.3 Relationship Type <a id='relationship-type'></a></h3>
+<p>Relationship (<code>relationship_t</code>) of value type <code>object</code> contains a relationship from the product that holds it (the source) to another product (the target). The properties <code>category</code> and <code>product_reference</code> are mandatory, the property <code>document_url</code> is optional.</p>
+<pre><code>    &quot;properties&quot;: {
+      &quot;category&quot;: {
+        // ...
+      },
+      &quot;document_url&quot;: {
+        // ...
+      },
+      &quot;product_reference&quot;: {
+        // ...
+      }
+    },</code></pre>
+<h4 id="relationship-property---category">6.1.3.1 Relationship Property - Category <a id='relationship-property---category'></a></h4>
+<p>Relationship category (<code>category</code>) of value type <code>string</code> and <code>enum</code> defines the category of the relationship from the source to the target. Valid values are:</p>
+<pre><code>  based_on
+  default_component_of
+  external_component_of
+  installed_on
+  installed_with
+  optional_component_of</code></pre>
+<p>The value <code>based_on</code> indicates that the source is built on the target and therefore depends on the life cycle of the target. An OpenEoX Shell Producer SHOULD NOT state a life cycle for the source that ends later than the life cycle of the target (see <a href="#product-outlives-its-base">7.2.1</a>).</p>
+<p>The other values have the semantics of the relationship categories of a product path in [<a href="#CSAF-v2.1">CSAF-v2.1</a>]:</p>
+<pre><code>  /product_tree/product_paths[]/subpaths[]/category</code></pre>
+<p>with the source in the role of the previous product and the target in the role of the next product.</p>
+<p><em>Example 1:</em><a id='relationship-property---category-eg-1'></a><a id='sec-6-1-3-1-eg-1'></a><a id='example-5'></a></p>
+<pre><code>  &quot;relationships&quot;: [
+    {
+      &quot;category&quot;: &quot;installed_on&quot;,
+      &quot;product_reference&quot;: &quot;DOCK-D1&quot;
+    }
+  ]</code></pre>
+<blockquote>
+<p>The firmware holding this relationship is installed on the hardware with the product ID <code>DOCK-D1</code>.</p>
+</blockquote>
+<h4 id="relationship-property---document-url">6.1.3.2 Relationship Property - Document URL <a id='relationship-property---document-url'></a></h4>
+<p>Document URL (<code>document_url</code>) of value type <code>string</code> with format <code>uri</code> contains the URL of the OpenEoX Shell document that holds the target. Without it, the target is a product of the current document.</p>
+<p>An OpenEoX Shell Consumer MAY retrieve the referenced document. An OpenEoX Shell Consumer MUST NOT treat a failed retrieval as an indication that the current document is invalid.</p>
+<h4 id="relationship-property---product-reference">6.1.3.3 Relationship Property - Product Reference <a id='relationship-property---product-reference'></a></h4>
+<p>Product reference (<code>product_reference</code>) of value type <code>product_id_t</code> holds the product ID of the target: in the document given by <code>document_url</code>, or else in the current document.</p>
+<h3 id="statement-type">6.1.4 Statement Type <a id='statement-type'></a></h3>
+<p>Statement (<code>statement_t</code>) of value type <code>object</code> contains the life cycle information of the referenced products. The properties <code>core</code> and <code>product_ids</code> are mandatory, the properties <code>notes</code> and <code>references</code> are optional.</p>
+<pre><code>    &quot;properties&quot;: {
+      &quot;core&quot;: {
+        // ...
+      },
+      &quot;notes&quot;: {
+        // ...
+      },
+      &quot;product_ids&quot;: {
+        // ...
+      },
+      &quot;references&quot;: {
+        // ...
+      }
+    },</code></pre>
+<h4 id="statement-property---core">6.1.4.1 Statement Property - Core <a id='statement-property---core'></a></h4>
+<p>Core (<code>core</code>) of value type <code>object</code> contains the life cycle information of the referenced products as OpenEoX Core information. It MUST be valid against the OpenEoX Core schema [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>]:</p>
+<pre><code>  https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json</code></pre>
+<p>The semantics of its properties, including the value <code>tba</code>, are defined in [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>].</p>
+<h4 id="statement-property---notes">6.1.4.2 Statement Property - Notes <a id='statement-property---notes'></a></h4>
+<p>Notes (<code>notes</code>) of value type <code>array</code> contain notes about the life cycle of the referenced products, for example the support phases a product passes through before its end of security support. The property reuses the CSAF definition:</p>
+<pre><code>  /$defs/notes_t</code></pre>
+<p>The product IDs of a note (<code>product_ids</code>) MUST refer to products of the current document (see <a href="#undefined-product-references">7.1.2</a>). A note MUST NOT use group IDs (<code>group_ids</code>), as an OpenEoX Shell document has no product groups.</p>
+<h4 id="statement-property---product-ids">6.1.4.3 Statement Property - Product IDs <a id='statement-property---product-ids'></a></h4>
+<p>List of product IDs (<code>product_ids</code>) of value type <code>array</code> with at least one unique item of type <code>product_id_t</code> specifies the products the life cycle information applies to. Each product ID MUST refer to a product of the current document (see <a href="#undefined-product-references">7.1.2</a>). A product MUST
+NOT be referenced by more than one statement (see <a href="#multiple-statements-for-a-product">7.1.3</a>).</p>
+<blockquote>
+<p>One statement for several products states that they share their life cycle, for example several versions of a product, or hardware and the firmware installed on it.</p>
+</blockquote>
+<h4 id="statement-property---references">6.1.4.4 Statement Property - References <a id='statement-property---references'></a></h4>
+<p>References (<code>references</code>) of value type <code>array</code> contain references to further information on the life cycle of the referenced products, for example a product specific support policy. The property reuses the CSAF definition:</p>
+<pre><code>  /$defs/references_t</code></pre>
+<h2 id="properties">6.2 Properties <a id='properties'></a></h2>
+<p>The following subsections document the properties of an OpenEoX Shell JSON document. The properties <code>$schema</code>, <code>document</code>, <code>products</code>, and <code>statements</code> are mandatory.</p>
+<pre><code>  &quot;properties&quot;: {
+    &quot;$schema&quot;: {
+      // ...
+    },
+    &quot;document&quot;: {
+      // ...
+    },
+    &quot;products&quot;: {
+      // ...
+    },
+    &quot;statements&quot;: {
+      // ...
+    }
+  },</code></pre>
+<h3 id="schema-property">6.2.1 Schema Property <a id='schema-property'></a></h3>
+<p>The OpenEoX Shell Schema (<code>$schema</code>) of value type <code>string</code> and <code>const</code> specifies the schema the JSON object must be valid against. The single valid value for this <code>const</code> is:</p>
+<pre><code>  https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json</code></pre>
+<blockquote>
+<p>This value allows for tools to identify that a JSON document is meant to be valid against this schema. Tools can use that to support users by automatically checking whether the OpenEoX Shell document adheres to the JSON schema identified by this URL.</p>
+</blockquote>
+<h3 id="document-property">6.2.2 Document Property <a id='document-property'></a></h3>
+<p>Document level meta-data (<code>document</code>) of value type <code>object</code> captures who states the life cycle information, which revision of it the document is, and where the policies behind it are found. The properties <code>publisher</code>, <code>title</code>, and <code>tracking</code> are mandatory. The properties
+<code>lang</code>, <code>notes</code>, and <code>references</code> are optional.</p>
+<pre><code>    &quot;document&quot;: {
+      &quot;lang&quot;: {
+        // ...
+      },
+      &quot;notes&quot;: {
+        // ...
+      },
+      &quot;publisher&quot;: {
+        // ...
+      },
+      &quot;references&quot;: {
+        // ...
+      },
+      &quot;title&quot;: {
+        // ...
+      },
+      &quot;tracking&quot;: {
+        // ...
+      }
+    },</code></pre>
+<h4 id="document-property---language">6.2.2.1 Document Property - Language <a id='document-property---language'></a></h4>
+<p>Document language (<code>lang</code>) of value type <code>string</code> identifies the language used by the document. The property reuses the CSAF definition:</p>
+<pre><code>  /$defs/lang_t</code></pre>
+<h4 id="document-property---notes">6.2.2.2 Document Property - Notes <a id='document-property---notes'></a></h4>
+<p>Document notes (<code>notes</code>) of value type <code>array</code> contain notes about the document as a whole, for example a summary of the support policy or a legal disclaimer. The property reuses the CSAF definition:</p>
+<pre><code>  /$defs/notes_t</code></pre>
+<p>The requirements for the product IDs and group IDs of a note given in <a href="#statement-property---notes">6.1.4.2</a> apply.</p>
+<h4 id="document-property---publisher">6.2.2.3 Document Property - Publisher <a id='document-property---publisher'></a></h4>
+<p>Publisher (<code>publisher</code>) of value type <code>object</code> provides information about the publisher of the document: its category, name, and namespace, and optionally its contact details and issuing authority. The property reuses the CSAF definition:</p>
+<pre><code>  /properties/document/properties/publisher</code></pre>
+<p><em>Example 1:</em><a id='document-property---publisher-eg-1'></a><a id='sec-6-2-2-3-eg-1'></a><a id='example-6'></a></p>
+<pre><code>  &quot;publisher&quot;: {
+    &quot;category&quot;: &quot;vendor&quot;,
+    &quot;name&quot;: &quot;Example Company&quot;,
+    &quot;namespace&quot;: &quot;https://example.com&quot;
+  }</code></pre>
+<h4 id="document-property---references">6.2.2.4 Document Property - References <a id='document-property---references'></a></h4>
+<p>Document references (<code>references</code>) of value type <code>array</code> contain references to further information, for example the life cycle policy the document is based on. The property reuses the CSAF definition:</p>
+<pre><code>  /$defs/references_t</code></pre>
+<h4 id="document-property---title">6.2.2.5 Document Property - Title <a id='document-property---title'></a></h4>
+<p>Title of this document (<code>title</code>) of value type <code>string</code> with at least one character SHOULD be a canonical name for the document, and sufficiently unique to distinguish it from similar documents.</p>
+<p><em>Example 1:</em><a id='document-property---title-eg-1'></a><a id='sec-6-2-2-5-eg-1'></a><a id='example-7'></a></p>
+<pre><code>  Lifecycle of Example Platform 4</code></pre>
+<h4 id="document-property---tracking">6.2.2.6 Document Property - Tracking <a id='document-property---tracking'></a></h4>
+<p>Tracking (<code>tracking</code>) of value type <code>object</code> contains the information needed to track the document: its ID, version, status, initial and current release date, and revision history. The property reuses the CSAF definition:</p>
+<pre><code>  /properties/document/properties/tracking</code></pre>
+<p>The ID of the tracking together with the namespace of the publisher identifies the document. Whenever an OpenEoX Shell Producer publishes a changed document, it MUST increase the version and add an item for that version to the revision history. The version MUST equal the latest version in the revision history, and the current release date
+MUST NOT be earlier than the initial release date (see <a href="#inconsistent-tracking">7.1.5</a>).</p>
+<blockquote>
+<p>The tracking lets a consumer tell which revision of the life cycle information it holds, and which document a newer revision replaces.</p>
+</blockquote>
+<h3 id="products-property">6.2.3 Products Property <a id='products-property'></a></h3>
+<p>List of products (<code>products</code>) of value type <code>array</code> with at least one item of type <code>product_t</code> contains the products of the document. A product SHOULD be referenced by a statement or be the target of a relationship (see <a href="#product-without-life-cycle">7.2.2</a>). The product IDs of the products MUST be
+unique (see <a href="#unique-product-ids">7.1.1</a>).</p>
+<h3 id="statements-property">6.2.4 Statements Property <a id='statements-property'></a></h3>
+<p>List of statements (<code>statements</code>) of value type <code>array</code> with at least one item of type <code>statement_t</code> contains the statements of the document (see <a href="#statement-type">6.1.4</a>).</p>
+<p><em>Example 1:</em><a id='statements-property-eg-1'></a><a id='sec-6-2-4-eg-1'></a><a id='example-8'></a></p>
+<pre><code>  &quot;statements&quot;: [
+    {
+      &quot;core&quot;: {
+        &quot;$schema&quot;: &quot;https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json&quot;,
+        &quot;end_of_life&quot;: &quot;2028-01-31T23:59:59Z&quot;,
+        &quot;end_of_security_support&quot;: &quot;2027-07-31T23:59:59Z&quot;,
+        &quot;general_availability&quot;: &quot;2026-06-15T00:00:00Z&quot;,
+        &quot;last_updated&quot;: &quot;2026-06-15T00:00:00Z&quot;
+      },
+      &quot;product_ids&quot;: [
+        &quot;PLATFORM-4.15&quot;
+      ]
+    }
+  ]</code></pre>
 <h1 id="tests">7. Tests <a id='tests'></a></h1>
 <p>The following subsections list a number of tests which all will have a short description and an excerpt of an example which fails the test.</p>
+<p>The tests of OpenEoX Core [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] apply to the OpenEoX Core information of each statement in addition: a failed mandatory, recommended, or informative test of OpenEoX Core is handled as a failed test of the same group of this document. The relevant path for these tests is:</p>
+<pre><code>  /statements[]/core</code></pre>
 <h2 id="mandatory-tests">7.1 Mandatory Tests <a id='mandatory-tests'></a></h2>
 <p>Mandatory tests MUST NOT fail at a valid OpenEoX Shell Information. A program MUST handle a test failure as an error.</p>
+<h3 id="unique-product-ids">7.1.1 Unique Product IDs <a id='unique-product-ids'></a></h3>
+<p>It MUST be tested that each product ID is defined only once in the document.</p>
+<p>The relevant path for this test is:</p>
+<pre><code>  /products[]/product_id</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='unique-product-ids-eg-1'></a><a id='sec-7-1-1-eg-1'></a><a id='example-9'></a></p>
+<pre><code>  &quot;products&quot;: [
+    {
+      // ...
+      &quot;product_id&quot;: &quot;A&quot;,
+      // ...
+    },
+    {
+      // ...
+      &quot;product_id&quot;: &quot;A&quot;,
+      // ...
+    }
+  ]</code></pre>
+<blockquote>
+<p>The product ID <code>A</code> is defined twice.</p>
+</blockquote>
+<h3 id="undefined-product-references">7.1.2 Undefined Product References <a id='undefined-product-references'></a></h3>
+<p>For each reference to a product within the document, it MUST be tested that the product is defined in the document. A relationship with a document URL refers to a product of another document and MUST be skipped. It MUST be tested as well that no note uses group IDs, as an OpenEoX Shell document has no product groups.</p>
+<p>The relevant paths for this test are:</p>
+<pre><code>  /document/notes[]/group_ids
+  /document/notes[]/product_ids[]
+  /products[]/relationships[]/product_reference
+  /statements[]/notes[]/group_ids
+  /statements[]/notes[]/product_ids[]
+  /statements[]/product_ids[]</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='undefined-product-references-eg-1'></a><a id='sec-7-1-2-eg-1'></a><a id='example-10'></a></p>
+<pre><code>  &quot;products&quot;: [
+    {
+      // ...
+      &quot;product_id&quot;: &quot;A&quot;,
+      // ...
+    }
+  ],
+  &quot;statements&quot;: [
+    {
+      // ...
+      &quot;product_ids&quot;: [
+        &quot;A&quot;,
+        &quot;B&quot;
+      ]
+    }
+  ]</code></pre>
+<blockquote>
+<p>The statement refers to the product ID <code>B</code>, which the document does not define.</p>
+</blockquote>
+<h3 id="multiple-statements-for-a-product">7.1.3 Multiple Statements for a Product <a id='multiple-statements-for-a-product'></a></h3>
+<p>It MUST be tested that each product is referenced by at most one statement.</p>
+<p>The relevant path for this test is:</p>
+<pre><code>  /statements[]/product_ids[]</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='multiple-statements-for-a-product-eg-1'></a><a id='sec-7-1-3-eg-1'></a><a id='example-11'></a></p>
+<pre><code>  &quot;statements&quot;: [
+    {
+      // ...
+      &quot;product_ids&quot;: [
+        &quot;A&quot;,
+        &quot;B&quot;
+      ]
+    },
+    {
+      // ...
+      &quot;product_ids&quot;: [
+        &quot;B&quot;
+      ]
+    }
+  ]</code></pre>
+<blockquote>
+<p>The product <code>B</code> is referenced by two statements, so the document states two life cycles for it.</p>
+</blockquote>
+<h3 id="circular-relationships">7.1.4 Circular Relationships <a id='circular-relationships'></a></h3>
+<p>It MUST be tested that no product is related to itself, directly or through the relationships of other products of the document. Relationships with a document URL MUST be skipped.</p>
+<p>The relevant path for this test is:</p>
+<pre><code>  /products[]/relationships[]/product_reference</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='circular-relationships-eg-1'></a><a id='sec-7-1-4-eg-1'></a><a id='example-12'></a></p>
+<pre><code>  &quot;products&quot;: [
+    {
+      // ...
+      &quot;product_id&quot;: &quot;A&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;category&quot;: &quot;based_on&quot;,
+          &quot;product_reference&quot;: &quot;B&quot;
+        }
+      ],
+      // ...
+    },
+    {
+      // ...
+      &quot;product_id&quot;: &quot;B&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;category&quot;: &quot;installed_on&quot;,
+          &quot;product_reference&quot;: &quot;A&quot;
+        }
+      ],
+      // ...
+    }
+  ]</code></pre>
+<blockquote>
+<p>The product <code>A</code> is based on <code>B</code>, which is installed on <code>A</code>.</p>
+</blockquote>
+<h3 id="inconsistent-tracking">7.1.5 Inconsistent Tracking <a id='inconsistent-tracking'></a></h3>
+<p>It MUST be tested that the version of the document equals the latest version in its revision history, and that the current release date is not earlier than the initial release date. The versions MUST be compared as defined for the version type (<code>version_t</code>) in [<a href="#CSAF-v2.1">CSAF-v2.1</a>]. As the timestamps might use
+different timezones, the sorting MUST take timezones into account.</p>
+<p>The relevant paths for this test are:</p>
+<pre><code>  /document/tracking/current_release_date
+  /document/tracking/version</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='inconsistent-tracking-eg-1'></a><a id='sec-7-1-5-eg-1'></a><a id='example-13'></a></p>
+<pre><code>  &quot;tracking&quot;: {
+    // ...
+    &quot;revision_history&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-11-01T00:00:00Z&quot;,
+        &quot;number&quot;: &quot;1&quot;,
+        &quot;summary&quot;: &quot;Initial version.&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2026-12-16T00:00:00Z&quot;,
+        &quot;number&quot;: &quot;2&quot;,
+        &quot;summary&quot;: &quot;Dates corrected.&quot;
+      }
+    ],
+    // ...
+    &quot;version&quot;: &quot;1&quot;
+  }</code></pre>
+<blockquote>
+<p>The latest version in the revision history is <code>2</code>, but the document states the version <code>1</code>.</p>
+</blockquote>
 <h2 id="recommended-tests">7.2 Recommended Tests <a id='recommended-tests'></a></h2>
 <p>Recommended tests SHOULD NOT fail at a valid OpenEoX Shell Information without a good reason. Failing such a test does not make the OpenEoX Shell Information invalid. These tests may include information about features which are still supported but expected to be deprecated in a future version of OpenEoX. A program MUST handle a test failure
 as a warning.</p>
+<h3 id="product-outlives-its-base">7.2.1 Product Outlives its Base <a id='product-outlives-its-base'></a></h3>
+<p>For each relationship of the category <code>based_on</code> to a product of the document, where both products are referenced by a statement, it MUST be tested that the end of security support and the end of life of the source are not later than those of the target. As the timestamps might use different timezones, the sorting MUST take
+timezones into account. A comparison with the value <code>tba</code> on either side MUST be skipped.</p>
+<p>The relevant paths for this test are:</p>
+<pre><code>  /statements[]/core/end_of_life
+  /statements[]/core/end_of_security_support</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='product-outlives-its-base-eg-1'></a><a id='sec-7-2-1-eg-1'></a><a id='example-14'></a></p>
+<pre><code>  &quot;products&quot;: [
+    {
+      // ...
+      &quot;product_id&quot;: &quot;BASE&quot;,
+      // ...
+    },
+    {
+      // ...
+      &quot;product_id&quot;: &quot;APP&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;category&quot;: &quot;based_on&quot;,
+          &quot;product_reference&quot;: &quot;BASE&quot;
+        }
+      ],
+      // ...
+    }
+  ],
+  &quot;statements&quot;: [
+    {
+      &quot;core&quot;: {
+        // ...
+        &quot;end_of_life&quot;: &quot;2030-12-31T23:59:59Z&quot;,
+        // ...
+      },
+      &quot;product_ids&quot;: [
+        &quot;BASE&quot;
+      ]
+    },
+    {
+      &quot;core&quot;: {
+        // ...
+        &quot;end_of_life&quot;: &quot;2031-12-31T23:59:59Z&quot;,
+        // ...
+      },
+      &quot;product_ids&quot;: [
+        &quot;APP&quot;
+      ]
+    }
+  ]</code></pre>
+<blockquote>
+<p>The product <code>APP</code> reaches its end of life a year after the product <code>BASE</code> it is based on.</p>
+</blockquote>
+<h3 id="product-without-life-cycle">7.2.2 Product without Life Cycle <a id='product-without-life-cycle'></a></h3>
+<p>It MUST be tested that each product is referenced by a statement or is the target of a relationship within the document.</p>
+<p>The relevant path for this test is:</p>
+<pre><code>  /products[]/product_id</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='product-without-life-cycle-eg-1'></a><a id='sec-7-2-2-eg-1'></a><a id='example-15'></a></p>
+<pre><code>  &quot;products&quot;: [
+    {
+      // ...
+      &quot;product_id&quot;: &quot;A&quot;,
+      // ...
+    },
+    {
+      // ...
+      &quot;product_id&quot;: &quot;B&quot;,
+      // ...
+    }
+  ],
+  &quot;statements&quot;: [
+    {
+      // ...
+      &quot;product_ids&quot;: [
+        &quot;A&quot;
+      ]
+    }
+  ]</code></pre>
+<blockquote>
+<p>The product <code>B</code> has no life cycle in the document and no other product relates to it.</p>
+</blockquote>
+<h3 id="statement-updated-after-the-document">7.2.3 Statement Updated after the Document <a id='statement-updated-after-the-document'></a></h3>
+<p>For each statement, it MUST be tested that its timestamp of last change is not later than the current release date of the document. As the timestamps might use different timezones, the sorting MUST take timezones into account.</p>
+<p>The relevant path for this test is:</p>
+<pre><code>  /statements[]/core/last_updated</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='statement-updated-after-the-document-eg-1'></a><a id='sec-7-2-3-eg-1'></a><a id='example-16'></a></p>
+<pre><code>  &quot;document&quot;: {
+    // ...
+    &quot;tracking&quot;: {
+      &quot;current_release_date&quot;: &quot;2026-12-16T00:00:00Z&quot;,
+      // ...
+    }
+  },
+  // ...
+  &quot;statements&quot;: [
+    {
+      &quot;core&quot;: {
+        // ...
+        &quot;last_updated&quot;: &quot;2026-12-17T00:00:00Z&quot;
+      },
+      // ...
+    }
+  ]</code></pre>
+<blockquote>
+<p>The life cycle information was updated a day after the release of the document that contains it.</p>
+</blockquote>
 <h2 id="informative-tests">7.3 Informative Tests <a id='informative-tests'></a></h2>
-<p>Informative tests provide insights in common mistakes and bad practices. They MAY fail at a valid OpenEoX Shell Information. It is up to the issuing party to decide whether this was an intended behavior and can be ignore or should be treated. These tests MAY include information about recommended usage. A program MUST handle a test failure
-as a information.</p>
+<p>Informative tests provide insights in common mistakes and bad practices. They MAY fail at a valid OpenEoX Shell Information. It is up to the issuing party to decide whether this was an intended behavior and can be ignored or should be treated. These tests MAY include information about recommended usage. A program MUST handle a test failure
+as an information.</p>
+<h3 id="component-without-security-support">7.3.1 Component without Security Support <a id='component-without-security-support'></a></h3>
+<p>For each relationship of the category <code>default_component_of</code> to a product of the document, where both products are referenced by a statement, it MUST be tested that the end of security support of the source is not earlier than that of the target. As the timestamps might use different timezones, the sorting MUST take timezones
+into account. A comparison with the value <code>tba</code> on either side MUST be skipped.</p>
+<p>The relevant path for this test is:</p>
+<pre><code>  /statements[]/core/end_of_security_support</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='component-without-security-support-eg-1'></a><a id='sec-7-3-1-eg-1'></a><a id='example-17'></a></p>
+<pre><code>  &quot;products&quot;: [
+    {
+      &quot;category&quot;: &quot;hardware&quot;,
+      // ...
+      &quot;product_id&quot;: &quot;BOX&quot;,
+      // ...
+    },
+    {
+      &quot;category&quot;: &quot;hardware&quot;,
+      // ...
+      &quot;product_id&quot;: &quot;PART&quot;,
+      &quot;relationships&quot;: [
+        {
+          &quot;category&quot;: &quot;default_component_of&quot;,
+          &quot;product_reference&quot;: &quot;BOX&quot;
+        }
+      ],
+      // ...
+    }
+  ],
+  &quot;statements&quot;: [
+    {
+      &quot;core&quot;: {
+        // ...
+        &quot;end_of_security_support&quot;: &quot;2030-06-30T23:59:59Z&quot;,
+        // ...
+      },
+      &quot;product_ids&quot;: [
+        &quot;BOX&quot;
+      ]
+    },
+    {
+      &quot;core&quot;: {
+        // ...
+        &quot;end_of_security_support&quot;: &quot;2028-06-30T23:59:59Z&quot;,
+        // ...
+      },
+      &quot;product_ids&quot;: [
+        &quot;PART&quot;
+      ]
+    }
+  ]</code></pre>
+<blockquote>
+<p>The part <code>PART</code> of the product <code>BOX</code> loses its security support two years before the product does.</p>
+</blockquote>
+<h3 id="end-of-life-reached">7.3.2 End-of-Life Reached <a id='end-of-life-reached'></a></h3>
+<p>For each statement, it MUST be tested that its end of life is later than the current release date of the document. As the timestamps might use different timezones, the sorting MUST take timezones into account. The test MUST be skipped if the end of life is <code>tba</code>.</p>
+<p>The relevant path for this test is:</p>
+<pre><code>  /statements[]/core/end_of_life</code></pre>
+<p><em>Example 1 (which fails the test):</em><a id='end-of-life-reached-eg-1'></a><a id='sec-7-3-2-eg-1'></a><a id='example-18'></a></p>
+<pre><code>  &quot;document&quot;: {
+    // ...
+    &quot;tracking&quot;: {
+      &quot;current_release_date&quot;: &quot;2026-12-16T00:00:00Z&quot;,
+      // ...
+    }
+  },
+  // ...
+  &quot;statements&quot;: [
+    {
+      &quot;core&quot;: {
+        // ...
+        &quot;end_of_life&quot;: &quot;2026-06-30T23:59:59Z&quot;,
+        // ...
+      },
+      // ...
+    }
+  ]</code></pre>
+<blockquote>
+<p>The product had reached its end of life when the document was released. Such a statement is valid and useful, for example to list all products of a vendor that reached their End-of-Life.</p>
+</blockquote>
 <h1 id="safety-security-and-data-protection">8. Safety, Security and Data Protection <a id='safety-security-and-data-protection'></a></h1>
 <p>All safety, security, and data protection requirements relevant to the context in which OpenEoX information items are used MUST be translated into, and consistently enforced through, OpenEoX implementations and processes.</p>
 <p>OpenEoX information items are based on JSON, thus the security considerations of [<a href="#RFC8259">RFC8259</a>] apply and are repeated here as service for the reader:</p>
@@ -900,6 +1558,13 @@ as a information.</p>
 <p>Since JSON’s syntax is borrowed from JavaScript, it is possible to use that language’s <code>eval()</code> function to parse most JSON texts (but not all; certain characters such as <code>U+2028 LINE SEPARATOR</code> and <code>U+2029 PARAGRAPH SEPARATOR</code> are legal in JSON but not JavaScript). This generally constitutes an unacceptable
 security risk, since the text could contain executable code along with data declarations. The same consideration applies to the use of eval()-like functions in any other programming language in which JSON texts conform to that language’s syntax.</p>
 </blockquote>
+<p>OpenEoX Shell adds the following considerations.</p>
+<p><strong>Retrieval of referenced documents:</strong> A relationship can carry the URL of another OpenEoX Shell document (see <a href="#relationship-property---document-url">6.1.3.2</a>). An OpenEoX Shell Consumer that retrieves such a document fetches a URL chosen by the producer of the current document. It SHOULD restrict the retrieval to
+the schemes and destinations its deployment permits, for example to <code>https</code> and to hosts outside of internal networks. It SHOULD limit the size of and the time for a retrieval. It MUST limit the number of references it follows from one document to the next.</p>
+<p><strong>Trust in the publisher:</strong> The publisher property states who publishes the document, but does not prove it. An OpenEoX Shell Consumer SHOULD establish the authenticity and integrity of a document, through the channel it retrieved the document from or through a signature, before it relies on the life cycle information, for
+example for a compliance decision.</p>
+<p><strong>Sensitive identifiers:</strong> Identifiers such as serial numbers can reveal which devices an organization operates. An OpenEoX Shell Producer SHOULD NOT publish serial numbers of individual devices in a document meant for a wider audience than the owner of these devices. An OpenEoX Shell Consumer that matches an inventory against
+OpenEoX Shell information SHOULD NOT disclose the inventory, for example by sending its identifiers to a remote service, without the consent of the owner of the inventory.</p>
 <hr />
 <h1 id="conformance">9. Conformance <a id='conformance'></a></h1>
 <p>The single subsection of this section lists the conformance targets and clauses. The clauses directly corresponding to the targets are listed in separate sub-subsections of the target list subsection.</p>
@@ -908,9 +1573,192 @@ security risk, since the text could contain executable code along with data decl
 </blockquote>
 <h2 id="conformance-targets">9.1 Conformance Targets <a id='conformance-targets'></a></h2>
 <p>This document defines requirements for the file format and for certain software components that interact with it. The entities (“conformance targets”) for which this document defines requirements are:</p>
-<p>TBC</p>
-<h3 id="conformance-clause-1-tbc">9.1.1 Conformance Clause 1: TBC <a id='conformance-clause-1-tbc'></a></h3>
-<p>TBC</p>
+<ul>
+<li><strong>Shell Information</strong>: Statements of life cycle information for identified products in the format defined by this document.</li>
+<li><strong>Producer</strong>: A program which emits output in the OpenEoX Shell format.</li>
+<li><strong>Consumer</strong>: A program that reads and interprets Shell Information.</li>
+<li><strong>Viewer</strong>: A Consumer that reads Shell Information and displays its statements with the products they apply to.</li>
+<li><strong>Matcher</strong>: A Consumer that finds the statements for a product given by one of its identifiers.</li>
+<li><strong>Validator Basic</strong>: A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.</li>
+<li><strong>Validator Extended</strong>: A Validator Basic that additionally performs recommended tests.</li>
+<li><strong>Validator Full</strong>: A Validator Extended that additionally performs informative tests.</li>
+<li><strong>Library</strong>: A library that implements OpenEoX Shell data capabilities.</li>
+<li><strong>Library with Basic Validation</strong>: A Library that also satisfies the conformance target “Validator Basic”.</li>
+<li><strong>Library with Extended Validation</strong>: A Library that also satisfies the conformance target “Validator Extended”.</li>
+<li><strong>Library with Full Validation</strong>: A Library that also satisfies the conformance target “Validator Full”.</li>
+<li><strong>Differ</strong>: A program that compares Shell Information and calculates the changes.</li>
+<li><strong>Comparator</strong>: A program that compares two revisions of Shell Information and returns the newer one.</li>
+<li><strong>Sorter</strong>: A program that sorts Shell Information from newest to oldest or vice versa.</li>
+</ul>
+<p>When advertising or mentioning the conformance targets, they SHOULD be prefixed with “OpenEoX Shell” to avoid ambiguity as other parts of the OpenEoX specification define similar conformance targets. For example, a “Viewer” from this specification SHALL be called “OpenEoX Shell Viewer”.</p>
+<h3 id="conformance-clause-1-shell-information">9.1.1 Conformance Clause 1: Shell Information <a id='conformance-clause-1-shell-information'></a></h3>
+<p>A text file or data stream satisfies the “Shell Information” conformance profile if it:</p>
+<ul>
+<li>conforms to the syntax and semantics defined in section <a href="#format-validation">4.1.5</a>.</li>
+<li>conforms to the syntax and semantics defined in section <a href="#date-and-time">4.1.6</a>.</li>
+<li>conforms to the syntax and semantics defined in section <a href="#schema-elements">6</a>.</li>
+<li>does not fail any mandatory test defined in section <a href="#mandatory-tests">7.1</a>.</li>
+<li>contains in each statement OpenEoX Core information that satisfies the “EoX Core Information” conformance profile of [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>].</li>
+</ul>
+<h3 id="conformance-clause-2-producer">9.1.2 Conformance Clause 2: Producer <a id='conformance-clause-2-producer'></a></h3>
+<p>A program satisfies the “Producer” conformance profile if the program:</p>
+<ul>
+<li>produces output in the OpenEoX Shell format, according to the conformance profile “Shell Information”.</li>
+<li>satisfies those normative requirements in section <a href="#schema-elements">6</a> and <a href="#safety-security-and-data-protection">8</a> that are designated as applying to OpenEoX Shell Producers.</li>
+<li>satisfies the “Producer” conformance profile of [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] for the OpenEoX Core information it emits.</li>
+</ul>
+<h3 id="conformance-clause-3-consumer">9.1.3 Conformance Clause 3: Consumer <a id='conformance-clause-3-consumer'></a></h3>
+<p>A processor satisfies the “Consumer” conformance profile if the processor:</p>
+<ul>
+<li>reads Shell Information and interprets it according to the semantics defined in section <a href="#schema-elements">6</a>.</li>
+<li>satisfies those normative requirements in section <a href="#schema-elements">6</a> and <a href="#safety-security-and-data-protection">8</a> that are designated as applying to OpenEoX Shell Consumers.</li>
+<li>satisfies the “Consumer” conformance profile of [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] for the OpenEoX Core information it reads.</li>
+</ul>
+<h3 id="conformance-clause-4-viewer">9.1.4 Conformance Clause 4: Viewer <a id='conformance-clause-4-viewer'></a></h3>
+<p>A viewer satisfies the “Viewer” conformance profile if the viewer fulfills the following two groups of requirements:</p>
+<p>The viewer:</p>
+<ul>
+<li>satisfies the “Consumer” conformance profile.</li>
+<li>satisfies the “Viewer” conformance profile of [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] for the OpenEoX Core information of each statement.</li>
+<li>satisfies the normative requirements given below.</li>
+</ul>
+<p>The viewer:</p>
+<ul>
+<li>MUST display the title, the publisher name, the version, and the current release date of the document.</li>
+<li>MUST display for each statement the name, vendor, and version of each product it applies to.</li>
+<li>MUST indicate for a product without version that the statement applies to the product as such, in all its versions.</li>
+<li>SHOULD display the relationships of a product, and for a relationship with a document URL that the target is a product of another document.</li>
+</ul>
+<blockquote>
+<p>A tool MAY provide an option to display the identifiers of a product.</p>
+</blockquote>
+<h3 id="conformance-clause-5-matcher">9.1.5 Conformance Clause 5: Matcher <a id='conformance-clause-5-matcher'></a></h3>
+<p>A program satisfies the “Matcher” conformance profile if the program:</p>
+<ul>
+<li>satisfies the “Consumer” conformance profile.</li>
+<li>provides a function that takes one or more identifiers of the kinds of the product identification helper (see <a href="#product-property---product-identification-helper">6.1.2.4</a>) and returns each statement that applies to a product with an identical identifier, together with that product.</li>
+<li>reports which identifiers matched no product.</li>
+</ul>
+<p>A Matcher MAY provide further matching algorithms, for example CPE name matching or the matching of PURLs without qualifiers, if it indicates for each result which algorithm produced it.</p>
+<h3 id="conformance-clause-6-validator-basic">9.1.6 Conformance Clause 6: Validator Basic <a id='conformance-clause-6-validator-basic'></a></h3>
+<p>A program satisfies the “Validator Basic” conformance profile if the program:</p>
+<ul>
+<li>reads JSON objects and performs a check against the JSON schema.</li>
+<li>performs all mandatory tests as given in section <a href="#mandatory-tests">7.1</a>.</li>
+<li>performs all mandatory tests of [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] on the OpenEoX Core information of each statement.</li>
+<li>does not change the Shell Information.</li>
+</ul>
+<p>A Validator Basic MAY provide one or more additional functions:</p>
+<ul>
+<li>Only run one or more selected mandatory tests.</li>
+<li>Apply quick fixes as specified in the standard.</li>
+<li>Apply additional quick fixes as implemented by the vendor.</li>
+</ul>
+<h3 id="conformance-clause-7-validator-extended">9.1.7 Conformance Clause 7: Validator Extended <a id='conformance-clause-7-validator-extended'></a></h3>
+<p>A Validator Basic satisfies the “Validator Extended” conformance profile if the Validator Basic:</p>
+<ul>
+<li>satisfies the “Validator Basic” conformance profile.</li>
+<li>additionally performs all recommended tests as given in section <a href="#recommended-tests">7.2</a>.</li>
+<li>additionally performs all recommended tests of [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] on the OpenEoX Core information of each statement.</li>
+<li>provides a function that allows to specify tests for which test results of warning are reported as error.</li>
+</ul>
+<p>A Validator Extended MAY provide an additional function to only run one or more selected recommended tests.</p>
+<h3 id="conformance-clause-8-validator-full">9.1.8 Conformance Clause 8: Validator Full <a id='conformance-clause-8-validator-full'></a></h3>
+<p>A Validator Extended satisfies the “Validator Full” conformance profile if the Validator Extended:</p>
+<ul>
+<li>satisfies the “Validator Extended” conformance profile.</li>
+<li>additionally performs all informative tests as given in section <a href="#informative-tests">7.3</a>.</li>
+<li>additionally performs all informative tests of [<a href="#OpenEoX-Core-v1.0">OpenEoX-Core-v1.0</a>] on the OpenEoX Core information of each statement.</li>
+<li>provides a function that allows to specify tests for which test results of information are reported as warning.</li>
+<li>provides a function that allows to specify tests for which test results of information are reported as error.</li>
+</ul>
+<p>A Validator Full MAY provide an additional function to only run one or more selected informative tests.</p>
+<h3 id="conformance-clause-9-library">9.1.9 Conformance Clause 9: Library <a id='conformance-clause-9-library'></a></h3>
+<p>A library satisfies the “Library” conformance profile if the library:</p>
+<ul>
+<li>implements all elements as data structures conforming to the syntax and semantics defined in sections <a href="#format-validation">4.1.5</a>, <a href="#date-and-time">4.1.6</a> and <a href="#schema-elements">6</a>.</li>
+<li>checks all elements according to the patterns provided in the JSON schema.</li>
+<li>has a function that reads Shell Information into the data structure from a
+<ul>
+<li>file system.</li>
+<li>URL.</li>
+<li>data stream.</li>
+</ul></li>
+<li>provides function for sorting the keys and sorts the keys automatically on output.</li>
+<li>has a function that outputs the data structure as Shell Information
+<ul>
+<li>on the file system.</li>
+<li>as string.</li>
+<li>into a data stream.</li>
+</ul></li>
+<li>provides a function that returns the statement that applies to a given product ID.</li>
+</ul>
+<p>The library MAY implement an option to retrieve the keys unsorted.</p>
+<h3 id="conformance-clause-10-library-with-basic-validation">9.1.10 Conformance Clause 10: Library with Basic Validation <a id='conformance-clause-10-library-with-basic-validation'></a></h3>
+<p>A Library satisfies the “Library with Basic Validation” conformance profile if the Library:</p>
+<ul>
+<li>satisfies the “Library” conformance profile.</li>
+<li>satisfies the “Validator Basic” conformance profile.</li>
+<li>validates the Shell Information before output according to the “Validator Basic” and presents the validation result accordingly.</li>
+<li>provides a function to validate the data structure in its current state according to the “Validator Basic” and presents the validation result accordingly.</li>
+</ul>
+<p>A Library does not satisfy the “Library with Basic Validation” conformance profile if the Library uses an external library or program for the “Validator Basic” part and does not enforce its presence.</p>
+<h3 id="conformance-clause-11-library-with-extended-validation">9.1.11 Conformance Clause 11: Library with Extended Validation <a id='conformance-clause-11-library-with-extended-validation'></a></h3>
+<p>A Library satisfies the “Library with Extended Validation” conformance profile if the Library:</p>
+<ul>
+<li>satisfies the “Library” conformance profile.</li>
+<li>satisfies the “Validator Extended” conformance profile.</li>
+<li>validates the Shell Information before output according to the “Validator Extended” and presents the validation result accordingly.</li>
+<li>provides a function to validate the data structure in its current state according to the “Validator Extended” and presents the validation result accordingly.</li>
+</ul>
+<p>A Library does not satisfy the “Library with Extended Validation” conformance profile if the Library uses an external library or program for the “Validator Extended” part and does not enforce its presence.</p>
+<h3 id="conformance-clause-12-library-with-full-validation">9.1.12 Conformance Clause 12: Library with Full Validation <a id='conformance-clause-12-library-with-full-validation'></a></h3>
+<p>A Library satisfies the “Library with Full Validation” conformance profile if the Library:</p>
+<ul>
+<li>satisfies the “Library” conformance profile.</li>
+<li>satisfies the “Validator Full” conformance profile.</li>
+<li>validates the Shell Information before output according to the “Validator Full” and presents the validation result accordingly.</li>
+<li>provides a function to validate the data structure in its current state according to the “Validator Full” and presents the validation result accordingly.</li>
+</ul>
+<p>A Library does not satisfy the “Library with Full Validation” conformance profile if the Library uses an external library or program for the “Validator Full” part and does not enforce its presence.</p>
+<h3 id="conformance-clause-13-differ">9.1.13 Conformance Clause 13: Differ <a id='conformance-clause-13-differ'></a></h3>
+<p>A program satisfies the “Differ” conformance profile if the program:</p>
+<ul>
+<li>satisfies the “Consumer” conformance profile.</li>
+<li>calculates the difference between two Shell Information JSON objects and presents it as JSON Diff.</li>
+</ul>
+<p>A Differ MAY choose to make that information also available in other data formats.</p>
+<blockquote>
+<p>A Differ that matches products and statements by their product IDs presents the changes of life cycles per product rather than per position in a list.</p>
+</blockquote>
+<h3 id="conformance-clause-14-comparator">9.1.14 Conformance Clause 14: Comparator <a id='conformance-clause-14-comparator'></a></h3>
+<p>A program satisfies the “Comparator” conformance profile if the program:</p>
+<ul>
+<li>satisfies the “Consumer” conformance profile.</li>
+<li>provides a function to compare two revisions <code>a</code> and <code>b</code> of the same document, identified by the namespace of the publisher and the ID of the tracking, based on their version <code>/document/tracking/version</code> and returns:
+<ul>
+<li><code>-1</code> if the version of <code>a</code> is lower than the version of <code>b</code></li>
+<li><code>0</code> if the versions are equal</li>
+<li><code>1</code> if the version of <code>a</code> is higher than the version of <code>b</code></li>
+</ul></li>
+<li>provides a function to compare two such revisions <code>a</code> and <code>b</code> and returns:
+<ul>
+<li><code>b</code> if the version of <code>a</code> is lower than the version of <code>b</code></li>
+<li><code>a</code> otherwise</li>
+</ul></li>
+<li>compares the versions as defined for the version type (<code>version_t</code>) in [<a href="#CSAF-v2.1">CSAF-v2.1</a>].</li>
+<li>reports an error instead of a result if <code>a</code> and <code>b</code> are not revisions of the same document.</li>
+</ul>
+<p>A Comparator MAY choose to make that information also available in other data formats.</p>
+<h3 id="conformance-clause-15-sorter">9.1.15 Conformance Clause 15: Sorter <a id='conformance-clause-15-sorter'></a></h3>
+<p>A program satisfies the “Sorter” conformance profile if the program:</p>
+<ul>
+<li>satisfies the “Consumer” conformance profile.</li>
+<li>provides a function to sort an arbitrary number of Shell Information objects by their current release date <code>/document/tracking/current_release_date</code> descending (default).</li>
+<li>provides a function to sort an arbitrary number of Shell Information objects by their current release date ascending.</li>
+<li>takes timezones into account.</li>
+</ul>
+<p>A Sorter MAY choose to make that information also available in other data formats.</p>
 <hr />
 <h1 id="annex-a">Annex A. License, Document Status and Notices <a id='annex-a'></a></h1>
 <p>(This annex forms an integral part of this Specification.)</p>
@@ -952,6 +1800,8 @@ href="https://www.oasis-open.org/policies-guidelines/trademark/">https://www.oas
 While any hyperlinks included in this section were valid at the time of publication, OASIS cannot guarantee their long term validity.</p>
 <h2 id="normative-references">B.1 Normative References <a id='normative-references'></a></h2>
 <p>The following documents are referenced in such a way that some or all of their content constitutes requirements of this document.</p>
+<p><strong>[</strong><span id="CSAF-v2.1" class="anchor"></span><strong>CSAF-v2.1]</strong> <em>Common Security Advisory Framework Version 2.1</em>. Edited by Stefan Hagen and Thomas Schmidt. 09 November 2026. OASIS Committee Specification 01. https://docs.oasis-open.org/csaf/csaf/v2.1/cs01/csaf-v2.1-cs01.html. Latest stage:
+https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html.</p>
 <p><strong>[</strong><span id="ECMA-262" class="anchor"></span><strong>ECMA-262]</strong> <em>ECMAScript® 2024 Language Specification</em>, ECMA-262, 15th edition, June 2024, <a href="https://262.ecma-international.org/15.0/" class="uri">https://262.ecma-international.org/15.0/</a></p>
 <p><strong>[</strong><span id="ISO8601-1" class="anchor"></span><strong>ISO8601-1]</strong> <em>Date and time — Representations for information interchangePart 1: Basic rules</em>, International Standard, ISO 8601-1:2019(E), February 25, 2019, <a href="https://www.iso.org/standard/70907.html"
 class="uri">https://www.iso.org/standard/70907.html</a>.</p>
@@ -963,6 +1813,8 @@ class="uri">https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-vali
 class="uri">https://json-schema.org/draft/2019-09/json-schema-hypermedia.html</a>.</p>
 <p><strong>[</strong><span id="Relative-JSON-Pointers" class="anchor"></span><strong>Relative-JSON-Pointers]</strong> <em>Relative JSON Pointers</em>, draft-bhutton-relative-json-pointer-00, December 2020, <a href="https://datatracker.ietf.org/doc/html/draft-bhutton-relative-json-pointer-00"
 class="uri">https://datatracker.ietf.org/doc/html/draft-bhutton-relative-json-pointer-00</a>.</p>
+<p><strong>[</strong><span id="OpenEoX-Core-v1.0" class="anchor"></span><strong>OpenEoX-Core-v1.0]</strong> <em>OpenEoX Core Schema Version 1.0</em>. Edited by Jautau White, Stefan Hagen, and Thomas Schmidt. 16 December 2026. OASIS Committee Specification Draft 02.
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.html. Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.html.</p>
 <p><strong>[</strong><span id="RFC2119" class="anchor"></span><strong>RFC2119]</strong> Bradner, S., “Key words for use in RFCs to Indicate Requirement Levels”, BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <a href="https://www.rfc-editor.org/info/rfc2119" class="uri">https://www.rfc-editor.org/info/rfc2119</a>.</p>
 <p><strong>[</strong><span id="RFC3339" class="anchor"></span><strong>RFC3339]</strong> Klyne, G. and C. Newman, “Date and Time on the Internet: Timestamps”, RFC 3339, DOI 10.17487/RFC3339, July 2002, <a href="https://www.rfc-editor.org/info/rfc3339" class="uri">https://www.rfc-editor.org/info/rfc3339</a>.</p>
 <p><strong>[</strong><span id="RFC4180" class="anchor"></span><strong>RFC4180]</strong> Shafranovich, Y., “Common Format and MIME Type for Comma-Separated Values (CSV) Files”, RFC 4180, DOI 10.17487/RFC4180, October 2005, <a href="https://www.rfc-editor.org/info/rfc4180" class="uri">https://www.rfc-editor.org/info/rfc4180</a>.</p>
@@ -975,8 +1827,9 @@ class="uri">https://www.rfc-editor.org/info/rfc7230</a>.</p>
 <p><strong>[</strong><span id="SPDX301" class="anchor"></span><strong>SPDX301]</strong> <em>The System Package Data Exchange® (SPDX®) Specification Version 3.0.1</em>, Linux Foundation and its Contributors, 2024, <a href="https://spdx.github.io/spdx-spec/" class="uri">https://spdx.github.io/spdx-spec/</a>.</p>
 <h2 id="informative-references">B.2 Informative References <a id='informative-references'></a></h2>
 <p>The following referenced documents are not required for the application of this document but may assist the reader with regard to a particular subject area.</p>
-<p><strong>[</strong><span id="CSAF-v2.1" class="anchor"></span><strong>CSAF-v2.1]</strong> <em>Common Security Advisory Framework Version 2.1</em>. Edited by Stefan Hagen, and Thomas Schmidt. 28 May 2025. OASIS Committee Specification Draft 01. https://docs.oasis-open.org/csaf/csaf/v2.1/csd01/csaf-v2.1-csd01.html. Latest stage:
-https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html.</p>
+<p><strong>[</strong><span id="CPE-2.3" class="anchor"></span><strong>CPE-2.3]</strong> Cheikes, B., Waltermire, D., and K. Scarfone, <em>Common Platform Enumeration: Naming Specification Version 2.3</em>, NIST Interagency Report 7695, August 2011, <a href="https://doi.org/10.6028/NIST.IR.7695"
+class="uri">https://doi.org/10.6028/NIST.IR.7695</a>.</p>
+<p><strong>[</strong><span id="PURL" class="anchor"></span><strong>PURL]</strong> <em>Package URL (PURL) specification</em>, <a href="https://github.com/package-url/purl-spec" class="uri">https://github.com/package-url/purl-spec</a>.</p>
 <h1 id="acknowledgments">Appendix 1. Acknowledgments <a id='acknowledgments'></a></h1>
 <p>(This appendix does not form an integral part of this Specification and is informational.)</p>
 <p>The following individuals were members of the OASIS OpenEoX Technical Committee during the creation of this specification and their contributions are gratefully acknowledged:</p>

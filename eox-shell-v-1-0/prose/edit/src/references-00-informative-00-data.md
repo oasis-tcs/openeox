@@ -1,2 +1,5 @@
-CSAF-v2.1
-:    _Common Security Advisory Framework Version 2.1_. Edited by Stefan Hagen, and Thomas Schmidt. 28 May 2025. OASIS Committee Specification Draft 01. https://docs.oasis-open.org/csaf/csaf/v2.1/csd01/csaf-v2.1-csd01.html. Latest stage: https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html.
+CPE-2.3
+:    Cheikes, B., Waltermire, D., and K. Scarfone, _Common Platform Enumeration: Naming Specification Version 2.3_, NIST Interagency Report 7695, August 2011, <https://doi.org/10.6028/NIST.IR.7695>.
+
+PURL
+:    _Package URL (PURL) specification_, <https://github.com/package-url/purl-spec>.

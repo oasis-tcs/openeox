@@ -70,4 +70,4 @@ channels:
     page-break-l1: true
 
 pi:
-  json-schema: ../../schema/eox-shell.json
+  json-schema: ../../schema/shell.json

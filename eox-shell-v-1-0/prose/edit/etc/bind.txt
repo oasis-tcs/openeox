@@ -25,13 +25,30 @@ taxonomy.md
 
 schema-elements-00.md
 schema-elements-01-definitions.md
+schema-elements-01-defs-01-product-id.md
+schema-elements-01-defs-02-product.md
+schema-elements-01-defs-03-relationship.md
+schema-elements-01-defs-04-statement.md
 schema-elements-02-properties.md
 schema-elements-02-props-01-schema.md
+schema-elements-02-props-02-document.md
+schema-elements-02-props-03-products.md
+schema-elements-02-props-04-statements.md
 
 tests-00.md
 tests-01-mandatory.md
+tests-01-mndtr-01-unique-product-ids.md
+tests-01-mndtr-02-undefined-product-references.md
+tests-01-mndtr-03-multiple-statements-for-a-product.md
+tests-01-mndtr-04-circular-relationships.md
+tests-01-mndtr-05-inconsistent-tracking.md
 tests-02-recommended.md
+tests-02-rcmmndd-01-product-outlives-its-base.md
+tests-02-rcmmndd-02-product-without-life-cycle.md
+tests-02-rcmmndd-03-statement-updated-after-the-document.md
 tests-03-informative.md
+tests-03-nfrmtv-01-component-without-security-support.md
+tests-03-nfrmtv-02-end-of-life-reached.md
 
 safety-security-and-data-protection.md
 

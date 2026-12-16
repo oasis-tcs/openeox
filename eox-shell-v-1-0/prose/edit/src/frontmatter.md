@@ -48,21 +48,20 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Sec
 
 This prose specification is one component of a Work Product that also includes:
 
-- OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/eox-shell.json. \
-Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json.
-- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
+- OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/shell.json. \
+Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json.
+- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
 ### Declared JSON namespaces
 
-- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json>
-- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json>
+- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json>
 
 ### Abstract
 
-The OpenEoX Shell Schema defines the shell schemata for the OpenEoX unified machine-readable approach to
-managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and
-End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.
+The OpenEoX Shell Schema defines a machine-readable format for standalone statements of product life cycle information:
+it binds OpenEoX Core information to identified products, relates these products to each other, and states who publishes
+the information and which revision of it a document is.
 
 ### Citation Format
 

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json",
+  "document": {
+    "lang": "en",
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Company",
+      "namespace": "https://example.com"
+    },
+    "title": "Lifecycle of Example Tool 2",
+    "tracking": {
+      "current_release_date": "2026-12-16T00:00:00Z",
+      "id": "example-eox-tool-2",
+      "initial_release_date": "2026-12-16T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-12-16T00:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "products": [
+    {
+      "category": "software",
+      "name": "Example Tool",
+      "product_id": "TOOL-2",
+      "product_identification_helper": {
+        "purls": [
+          "pkg:generic/example/tool@2"
+        ]
+      },
+      "vendor": "Example Company",
+      "version": "2"
+    }
+  ],
+  "statements": [
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "2028-12-31T23:59:59Z",
+        "end_of_security_support": "2028-06-30T23:59:59Z",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "TOOL-2"
+      ]
+    }
+  ]
+}

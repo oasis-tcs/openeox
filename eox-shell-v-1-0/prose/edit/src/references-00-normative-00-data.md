@@ -1,3 +1,6 @@
+CSAF-v2.1
+:    _Common Security Advisory Framework Version 2.1_. Edited by Stefan Hagen and Thomas Schmidt. 09 November 2026. OASIS Committee Specification 01. https://docs.oasis-open.org/csaf/csaf/v2.1/cs01/csaf-v2.1-cs01.html. Latest stage: https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html.
+
 ECMA-262
 :    _ECMAScript® 2024 Language Specification_, ECMA-262, 15th edition, June 2024, <https://262.ecma-international.org/15.0/>
 
@@ -15,6 +18,9 @@ JSON-Hyper-Schema
 
 Relative-JSON-Pointers
 :    _Relative JSON Pointers_, draft-bhutton-relative-json-pointer-00, December 2020, <https://datatracker.ietf.org/doc/html/draft-bhutton-relative-json-pointer-00>.
+
+OpenEoX-Core-v1.0
+:    _OpenEoX Core Schema Version 1.0_. Edited by Jautau White, Stefan Hagen, and Thomas Schmidt. 16 December 2026. OASIS Committee Specification Draft 02. https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.html. Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.html.
 
 RFC2119
 :    Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <https://www.rfc-editor.org/info/rfc2119>.
