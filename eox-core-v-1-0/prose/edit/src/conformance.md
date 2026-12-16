@@ -19,7 +19,7 @@ The entities ("conformance targets") for which this document defines requirement
 - **Viewer Recommending Actions**: A Viewer that provides actionable interpretations by mapping life cycle events to recommended actions.
 - **Validator Basic**: A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.
 - **Validator Extended**: A Validator Basic that additionally performs recommended tests.
-- **Validator Full**: A Validator Extended that additionally performs guidance tests.
+- **Validator Full**: A Validator Extended that additionally performs informative tests.
 - **Library**: A library that implements OpenEoX Core data capabilities.
 - **Library with Basic Validation**: A Library that also satisfies the conformance target "Validator Basic".
 - **Library with Extended Validation**: A Library that also satisfies the conformance target "Validator Extended".
@@ -137,11 +137,11 @@ A Validator Extended MAY provide an additional function to only run one or more 
 A Validator Extended satisfies the "Validator Full" conformance profile if the Validator Extended:
 
 - satisfies the "Validator Extended" conformance profile.
-- additionally performs all guidance tests as given in section [sec](#informative-tests).
+- additionally performs all informative tests as given in section [sec](#informative-tests).
 - provides a function that allows to specify tests for which test results of information are reported as warning.
 - provides a function that allows to specify tests for which test results of information are reported as error.
 
-A Validator Full MAY provide an additional function to only run one or more selected guidance tests.
+A Validator Full MAY provide an additional function to only run one or more selected informative tests.
 
 ### Conformance Clause 9: Library
 
@@ -192,7 +192,7 @@ Library uses an external library or program for the "Validator Extended" part an
 
 ### Conformance Clause 12: Library with Full Validation
 
-A Library satisfies the "Library with Extended Validation" conformance profile if the Library:
+A Library satisfies the "Library with Full Validation" conformance profile if the Library:
 
 - satisfies the "Library" conformance profile.
 - satisfies the "Validator Full" conformance profile.
