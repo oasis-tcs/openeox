@@ -5,19 +5,21 @@
 
 # OpenEoX Core Schema Version 1.0
 
-## Committee Specification Draft 01
+## Committee Specification Draft 02
 
-## 13 July 2026
+## 16 December 2026
 
 ### This Stage
+
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.md (Authoritative) \
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.html \
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.pdf
+
+### Previous Stage
 
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.md (Authoritative) \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.html \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.pdf
-
-### Previous Stage
-
-N/A
 
 ### Latest Stage
 
@@ -48,9 +50,9 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Sec
 
 This prose specification is one component of a Work Product that also includes:
 
-- OpenEoX Core JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/core.json. \
+- OpenEoX Core JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/core.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json.
-- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
+- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
 ### Declared JSON namespaces
@@ -71,9 +73,9 @@ When referencing this document, the following citation format should be used:
 
 _OpenEoX Core Schema Version 1.0_.
 Edited by Jautau White, Stefan Hagen, and Thomas Schmidt.
-13 July 2026.
-OASIS Committee Specification Draft 01.
-https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.html. \
+16 December 2026.
+OASIS Committee Specification Draft 02.
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.html. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.html
 
 ### Related Work
