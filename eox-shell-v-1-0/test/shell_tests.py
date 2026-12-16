@@ -71,7 +71,7 @@ def notes(doc: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
         yield from ((f'/statements/{si}/notes/{i}', n) for i, n in enumerate(statement.get('notes', [])))
 
 
-@test('7.1.1', 'mandatory', 'Unique product IDs')
+@test('7.1.1', 'mandatory', 'Unique Product IDs')
 def unique_product_ids(doc: dict[str, Any]) -> Iterator[str]:
     seen: set[str] = set()
     for i, product in enumerate(doc.get('products', [])):
@@ -80,7 +80,7 @@ def unique_product_ids(doc: dict[str, Any]) -> Iterator[str]:
         seen.add(product['product_id'])
 
 
-@test('7.1.2', 'mandatory', 'Undefined product references')
+@test('7.1.2', 'mandatory', 'Undefined Product References')
 def undefined_references(doc: dict[str, Any]) -> Iterator[str]:
     known = products(doc)
     for si, statement in enumerate(doc.get('statements', [])):
@@ -99,7 +99,7 @@ def undefined_references(doc: dict[str, Any]) -> Iterator[str]:
             yield f'{path}/group_ids: a Shell document has no product groups'
 
 
-@test('7.1.3', 'mandatory', 'Multiple statements for a product')
+@test('7.1.3', 'mandatory', 'Multiple Statements for a Product')
 def multiple_statements(doc: dict[str, Any]) -> Iterator[str]:
     first: dict[str, int] = {}
     for si, statement in enumerate(doc.get('statements', [])):
@@ -109,7 +109,7 @@ def multiple_statements(doc: dict[str, Any]) -> Iterator[str]:
             first.setdefault(pid, si)
 
 
-@test('7.1.4', 'mandatory', 'Circular relationships')
+@test('7.1.4', 'mandatory', 'Circular Relationships')
 def circular_relationships(doc: dict[str, Any]) -> Iterator[str]:
     edges: dict[str, set[str]] = {}
     for source, _, target in local_relationships(doc):
@@ -137,7 +137,7 @@ def version_key(number: str) -> tuple[int, ...]:
     return tuple(int(part) for part in core.split('.') if part.isdigit())
 
 
-@test('7.1.5', 'mandatory', 'Inconsistent tracking')
+@test('7.1.5', 'mandatory', 'Inconsistent Tracking')
 def inconsistent_tracking(doc: dict[str, Any]) -> Iterator[str]:
     tracking = doc.get('document', {}).get('tracking', {})
     initial, current = when(tracking.get('initial_release_date')), when(tracking.get('current_release_date'))
@@ -150,7 +150,7 @@ def inconsistent_tracking(doc: dict[str, Any]) -> Iterator[str]:
             yield f'/document/tracking/version: {tracking.get("version")!r}, but the latest revision is {latest["number"]!r}'
 
 
-@test('7.2.1', 'recommended', 'Product outlives its base')
+@test('7.2.1', 'recommended', 'Product Outlives its Base')
 def outlives_base(doc: dict[str, Any]) -> Iterator[str]:
     lifecycle = statement_of(doc)
     for source, category, target in local_relationships(doc):
@@ -162,7 +162,7 @@ def outlives_base(doc: dict[str, Any]) -> Iterator[str]:
                 yield f'{source!r}: its {field} is later than that of {target!r}, which it is based on'
 
 
-@test('7.2.2', 'recommended', 'Product without lifecycle')
+@test('7.2.2', 'recommended', 'Product without Life Cycle')
 def without_lifecycle(doc: dict[str, Any]) -> Iterator[str]:
     covered = set(statement_of(doc)) | {target for _, _, target in local_relationships(doc)}
     for i, product in enumerate(doc.get('products', [])):
@@ -170,7 +170,7 @@ def without_lifecycle(doc: dict[str, Any]) -> Iterator[str]:
             yield f'/products/{i}: {product["product_id"]!r} is in no statement and no relationship refers to it'
 
 
-@test('7.2.3', 'recommended', 'Statement updated after the document')
+@test('7.2.3', 'recommended', 'Statement Updated after the Document')
 def updated_after_document(doc: dict[str, Any]) -> Iterator[str]:
     current = when(doc.get('document', {}).get('tracking', {}).get('current_release_date'))
     for si, statement in enumerate(doc.get('statements', [])):
@@ -179,7 +179,7 @@ def updated_after_document(doc: dict[str, Any]) -> Iterator[str]:
             yield f'/statements/{si}/core/last_updated: later than the current_release_date of the document'
 
 
-@test('7.3.1', 'informative', 'Component without security support')
+@test('7.3.1', 'informative', 'Component without Security Support')
 def component_without_security_support(doc: dict[str, Any]) -> Iterator[str]:
     lifecycle = statement_of(doc)
     for source, category, target in local_relationships(doc):
@@ -190,7 +190,7 @@ def component_without_security_support(doc: dict[str, Any]) -> Iterator[str]:
             yield f'{source!r}: its security support ends before that of {target!r}, which it is a component of'
 
 
-@test('7.3.2', 'informative', 'End-of-Life reached')
+@test('7.3.2', 'informative', 'End-of-Life Reached')
 def end_of_life_reached(doc: dict[str, Any]) -> Iterator[str]:
     current = when(doc.get('document', {}).get('tracking', {}).get('current_release_date'))
     for si, statement in enumerate(doc.get('statements', [])):

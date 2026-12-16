@@ -14,47 +14,53 @@ Product Life Cycle
 :    describes for a product type (software, hardware, managed service and other deliverables) the model it can be associated with.
 It can contain definitions of various support models (different levels of maintenance) in association to the product versioning convention.
 
-OpenEoX Core Basic Validator
+OpenEoX Shell Basic Validator
 :    A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.
 
-OpenEoX Core Comparator
-:    A program that compares OpenEoX Core Information and returns the newer one.
+OpenEoX Shell Comparator
+:    A program that compares two revisions of OpenEoX Shell Information and returns the newer one.
 
-OpenEoX Core Consumer
-:    A program that reads and interprets OpenEoX Core Information.
+OpenEoX Shell Consumer
+:    A program that reads and interprets OpenEoX Shell Information.
 
-OpenEoX Core Differ
-:    A program that compares OpenEoX Core Information and calculates the changes.
+OpenEoX Shell Differ
+:    A program that compares OpenEoX Shell Information and calculates the changes.
 
-OpenEoX Core Extended Validator
-:    A OpenEoX Core Basic Validator that additionally performs recommended tests.
+OpenEoX Shell Extended Validator
+:    An OpenEoX Shell Basic Validator that additionally performs recommended tests.
 
-OpenEoX Core Full Validator
-:    A OpenEoX Core Extended Validator that additionally performs guidance tests.
+OpenEoX Shell Full Validator
+:    An OpenEoX Shell Extended Validator that additionally performs informative tests.
 
-OpenEoX Core Information
-:    An EoX information in the format defined by this document.
+OpenEoX Shell Information
+:    Statements of life cycle information for identified products in the format defined by this document.
 
-OpenEoX Core Library
-:    A library that implements OpenEoX Core data capabilities.
+OpenEoX Shell Library
+:    A library that implements OpenEoX Shell data capabilities.
 
-OpenEoX Core Library with Basic Validation
-:    A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Basic Validator".
+OpenEoX Shell Library with Basic Validation
+:    An OpenEoX Shell Library that also satisfies the conformance target "OpenEoX Shell Basic Validator".
 
-OpenEoX Core Library with Extended Validation
-:    A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Extended Validator".
+OpenEoX Shell Library with Extended Validation
+:    An OpenEoX Shell Library that also satisfies the conformance target "OpenEoX Shell Extended Validator".
 
-OpenEoX Core Library with Full Validation
-:    A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Full Validator".
+OpenEoX Shell Library with Full Validation
+:    An OpenEoX Shell Library that also satisfies the conformance target "OpenEoX Shell Full Validator".
 
-OpenEoX Core Merger
-:    A program that combines OpenEoX Core Information.
+OpenEoX Shell Matcher
+:    A program that finds the statements of OpenEoX Shell Information for a product given by one of its identifiers.
 
-OpenEoX Core Producer
-:    A program which emits output in the OpenEoX Core format.
+OpenEoX Shell Producer
+:    A program which emits output in the OpenEoX Shell format.
 
-OpenEoX Core Sorter
-:    A program that sorts OpenEoX Core Information from newest to oldest or vice versa.
+OpenEoX Shell Sorter
+:    A program that sorts OpenEoX Shell Information from newest to oldest or vice versa.
+
+OpenEoX Shell Viewer
+:    A program that reads OpenEoX Shell Information and displays its statements with the products they apply to.
+
+OpenEoX Statement
+:    The life cycle information of one or more identified products, as OpenEoX Core information bound to these products.
 
 Redactable Property
 :    property that potentially contains sensitive information that a OpenEoX Producer might wish to redact.
