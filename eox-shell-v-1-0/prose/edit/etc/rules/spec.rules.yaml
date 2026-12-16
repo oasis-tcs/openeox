@@ -1,0 +1,176 @@
+meta:
+  name: eox-shell-spec-rules
+  description: >-
+    OpenEoX Shell 1.0 specification-level quality rules.
+    Extends the shared OASIS baseline (oasis.rules.yaml) and adds OpenEoX Shell-specific checks.
+    Run with: nide quality --rules etc/rules/spec.rules.yaml
+  extends: oasis
+
+context:
+  tc-name: openeox
+  spec-name: eox-shell
+  spec-version: "1.0"
+  stage: csd01
+  doc-url-base: https://docs.oasis-open.org/openeox/eox-shell/v1.0
+
+rules:
+
+  # ── OpenEoX Shell 1.0 spec-specific checks ────────────────────────────────
+
+  - id: EOX-SHELL-TITLE
+    severity: BLOCKER
+    description: The document title must identify the OpenEoX Shell Schema by name
+    check:
+      type: section-present
+      pattern: 'OpenEoX Shell Schema'
+      flags: IGNORECASE
+
+  - id: EOX-SHELL-STAGE-HEADING
+    severity: WARN
+    description: >-
+      A publication-stage heading (Committee Specification Draft, Committee
+      Specification, Candidate OASIS Standard, or OASIS Standard) must appear in the front matter.
+    check:
+      type: section-present
+      pattern: 'Committee Specification Draft|Committee Specification|Candidate OASIS Standard|OASIS Standard'
+      flags: IGNORECASE
+
+  - id: EOX-SHELL-THIS-STAGE
+    severity: BLOCKER
+    description: A 'This stage' heading must be present in the front matter
+    check:
+      type: section-present
+      pattern: 'This stage'
+      flags: IGNORECASE
+
+  - id: EOX-SHELL-LATEST-STAGE
+    severity: WARN
+    description: A 'Latest stage' heading must be present in the front matter
+    check:
+      type: section-present
+      pattern: 'Latest stage'
+      flags: IGNORECASE
+
+  - id: EOX-SHELL-DOC-URL
+    severity: WARN
+    description: >-
+      The document must reference its canonical docs.oasis-open.org URL
+      (https://docs.oasis-open.org/openeox/eox-shell/...).
+    check:
+      type: any-match
+      target: prose
+      pattern: 'docs\.oasis-open\.org/openeox/eox-shell'
+      flags: IGNORECASE
+
+  - id: EOX-SHELL-TC-LINK
+    severity: WARN
+    description: The front matter must link to the OpenEoX TC page
+    check:
+      type: any-match
+      target: links
+      pattern: 'oasis-open\.org.*openeox'
+      flags: IGNORECASE
+
+  - id: EOX-SHELL-INTRODUCTION
+    severity: BLOCKER
+    description: An Introduction section must be present
+    check:
+      type: section-present
+      pattern: '^Introduction'
+
+  - id: EOX-SHELL-DEFINITIONS
+    severity: BLOCKER
+    description: A Definitions and Acronyms section must be present
+    check:
+      type: section-present
+      pattern: '^Definitions and Acronyms'
+
+  - id: EOX-SHELL-NORMATIVE-REFS
+    severity: BLOCKER
+    description: A Normative References section must be present
+    check:
+      type: section-present
+      pattern: 'Normative References'
+
+  - id: EOX-SHELL-INFORMATIVE-REFS
+    severity: WARN
+    description: An Informative References section must be present
+    check:
+      type: section-present
+      pattern: 'Informative References'
+
+  - id: EOX-SHELL-TAXONOMY
+    severity: WARN
+    description: A Taxonomy section must be present
+    check:
+      type: section-present
+      pattern: '^Taxonomy'
+
+  - id: EOX-SHELL-SCHEMA-ELEMENTS
+    severity: BLOCKER
+    description: A Schema Elements section must be present
+    check:
+      type: section-present
+      pattern: 'Schema.?Elements'
+
+  - id: EOX-SHELL-TESTS
+    severity: WARN
+    description: A Tests section must be present
+    check:
+      type: section-present
+      pattern: '^Tests'
+
+  - id: EOX-SHELL-MANDATORY-TESTS
+    severity: WARN
+    description: A Mandatory Tests section must be present under Tests
+    check:
+      type: section-present
+      pattern: '^Mandatory Tests$'
+
+  - id: EOX-SHELL-RECOMMENDED-TESTS
+    severity: WARN
+    description: A Recommended Tests section must be present under Tests
+    check:
+      type: section-present
+      pattern: '^Recommended Tests$'
+
+  - id: EOX-SHELL-INFORMATIVE-TESTS
+    severity: WARN
+    description: An Informative Tests section must be present under Tests
+    check:
+      type: section-present
+      pattern: '^Informative Tests$'
+
+  - id: EOX-SHELL-DESIGN-CONSIDERATIONS
+    severity: WARN
+    description: A Design Considerations section must be present
+    check:
+      type: section-present
+      pattern: 'Design Considerations'
+
+  - id: EOX-SHELL-ACKNOWLEDGMENTS
+    severity: WARN
+    description: An Acknowledgments appendix should be present.
+    check:
+      type: section-present
+      pattern: 'Acknowledgments?$'
+      flags: IGNORECASE
+
+  - id: EOX-SHELL-REVISION-HISTORY
+    severity: WARN
+    description: A Revision History should be present.
+    check:
+      type: section-present
+      pattern: '^Revision History$'
+      flags: IGNORECASE
+
+  # Note: references-resolve is omitted because the spec uses [cite](#RFC...) links.
+  # Citation fragment IDs are not section labels, so references-resolve would
+  # produce false positives for all citation links.
+
+  - id: EOX-SHELL-PI-LEGACY-SYNTAX
+    severity: WARN
+    description: No fenced code block PI may use the retired HTML-comment form.
+    check:
+      type: pi
+      mode: deprecated-syntax

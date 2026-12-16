@@ -1,27 +1,21 @@
 #! /usr/bin/env python
-"""Given a target date, bump the version in all relevant places for the next editor revision."""
-import calendar as cal
+"""Given a target date, bump the version in all relevant places for the next editor revision.
+
+The places are the footer of the typst layout (the publication date and the copyright year) and the frontmatter
+(the date heading, the date line of the citation format, and the copyright year).
+Without --commit only the diffs are shown.
+"""
+
 import datetime as dti
 import difflib
-import pathlib
 import os
+import pathlib
+import re
 import sys
+from collections.abc import Callable
 
 ENCODING = 'utf-8'
-ENC_ERRS = 'ignore'
 NL = '\n'
-CB_END = '}'
-COLON = ':'
-COMMA = ','
-DASH = '-'
-DOT = '.'
-FULL_STOP = '.'
-HASH = '#'
-PARA = '§'
-SEMI = ';'
-SPACE = ' '
-CSEP = COMMA + SPACE
-TM = '™'
 
 MONTHS_EN = (
     'January',
@@ -38,349 +32,130 @@ MONTHS_EN = (
     'December',
 )
 
-here = pathlib.Path().absolute()
-tool = pathlib.Path(__file__)
-path = tool.relative_to(here)
-usage = f'usage: {path} [--commit] "DD Month YYYY"'
-
-args = sys.argv[1:]
-
-if not args:
-    print(usage)
-    sys.exit(0)
-
-commit = False
-for slot, arg in enumerate(args):
-    if arg.lower() == '--commit':
-        commit = True
-        del args[slot]
-
-try:
-    DD, Month, YYYY = args[0].split(SPACE)
-except ValueError:
-    print(usage)
-    print(f'ERROR: Parsing date value ({args[0]})')
-    sys.exit(2)
-except IndexError:
-    print(usage)
-    print('ERROR: Not enough arguments')
-    sys.exit(2)
-
-PUB_DAY = DD
-PUB_MONTH_EN = Month.title()
-PUB_YEAR = YYYY
-
-if len(PUB_DAY) != 2:
-    print('ERROR: Day part must be two-digits (zero-padded)')
-    sys.exit(2)
-
-try:
-    d = int(PUB_DAY)
-    if not 1 <= d <= 31:
-        raise ValueError
-except ValueError:
-    print('ERROR: Day part must be an integral number in [1, 31]')
-    sys.exit(2)
-
-if PUB_MONTH_EN not in MONTHS_EN:
-    print(f'ERROR: English month part must be in ({CSEP.join(MONTHS_EN)})')
-    sys.exit(2)
-
-PUB_MONTH = '00'
-for number, name in enumerate(MONTHS_EN, start=1):
-    if PUB_MONTH_EN == name:
-        PUB_MONTH = f'{number :02d}'
-
-if PUB_MONTH == '00':
-    print('ERROR: English month part to %m mapping failed')
-    sys.exit(1)
-
-if len(PUB_YEAR) != 4:
-    print('ERROR: Year part must be four-digits')
-    sys.exit(2)
-
-now = dti.datetime.now(dti.UTC)
-this_year = now.year
-
-try:
-    y = int(PUB_YEAR)
-    if y < this_year - 1:
-        raise ValueError
-except ValueError:
-    print(f'ERROR: Year part must be an integral number >= {this_year - 1}')
-    sys.exit(2)
-
-try:
-    m = int(PUB_MONTH)
-    if not 1 <= m <= 12:
-        raise ValueError
-except ValueError:
-    print('ERROR: Month part must map to an integral number in [1, 12]')
-    sys.exit(1)
-
-_, max_days_of_month = cal.monthrange(y, m)
-if d > max_days_of_month:
-    print(f'ERROR: Day part must be inside days of month [1, {max_days_of_month}]')
-    sys.exit(2)
-
-if not commit:
-    print('INFO: Dry-run only - only diffs are shown and no files changed.')
-    print()
-else:
-    print('INFO: Commit mode - the magical five files will be bumped.')
-    print()
-
-PUB_DATE = f'{PUB_DAY} {PUB_MONTH_EN} {PUB_YEAR}'
-DEBUG = bool(os.getenv('BUMP_DEBUG', ''))
-
-# Configuration and runtime parameter candidates:
-PDF_BOOKMATTER_IN = pathlib.Path('etc/liitos/bookmatter.tex.in')
-PDF_META_YAML = pathlib.Path('etc/liitos/meta.yml')
-PDF_SETUP_IN = pathlib.Path('etc/liitos/setup.tex.in')
+TYP_LAYOUT = pathlib.Path('etc/openeox.typ')
 SRC_FRONTMATTER = pathlib.Path('src/frontmatter.md')
-SRC_HISTORY = pathlib.Path('src/revision-history.md')
 
-any_changes = False
+USAGE = f'usage: {pathlib.Path(__file__).name} [--commit] [--debug] "DD Month YYYY"'
 
-with open(PDF_BOOKMATTER_IN, 'rt', encoding=ENCODING, errors=ENC_ERRS) as source:
-    lines = [line.rstrip(NL) for line in source.readlines()]
-
-bumped = []
-for line in lines:
-    prefix = r'\subsection*{'
-    postfix = r'}\label{pub-date}'
-    # \subsection*{21 January 2026}\label{pub-date}
-    if line.startswith(prefix) and line.endswith(postfix):
-        pub_date = line.replace(prefix, '').replace(postfix, '')
-        DEBUG and print(f'DEBUG: Found prior pub-date ({pub_date})')
-        bumped.append(prefix + PUB_DATE + postfix)
-        DEBUG and print(f'DEBUG: Bumped to ({PUB_DATE})')
-        continue
-
-    prefix = 'Hagen, and Thomas Schmidt. '
-    postfix = '. OASIS Committee Specification'
-    # Hagen, and Thomas Schmidt. 16 July 2025. OASIS Committee Specification
-    if line.startswith(prefix) and line.endswith('. OASIS Committee Specification'):
-        pub_date = line.replace(prefix, '').replace('. OASIS Committee Specification', '')
-        DEBUG and print(f'DEBUG: Found prior pub-date ({pub_date})')
-        bumped.append(prefix + PUB_DATE + '. OASIS Committee Specification')
-        DEBUG and print(f'DEBUG: Bumped to ({PUB_DATE})')
-        continue
-
-    bumped.append(line)
-
-if lines != bumped:
-    if not any_changes:
-        any_changes = True
-    print(f'# - - - 8< - -(( {PDF_BOOKMATTER_IN} )) - - - - - - - - - - - - - - >')
-    print()
-    sys.stdout.writelines(difflib.unified_diff(
-        tuple(line + NL for line in lines),
-        tuple(line + NL for line in bumped),
-        fromfile='bookmatter.tex.in',
-        tofile='bookmatter-bumped.tex.in',
-    ))
-    if commit:
-        with open(PDF_BOOKMATTER_IN, 'wt', encoding=ENCODING, errors=ENC_ERRS) as target:
-            target.write(NL.join(bumped) + NL)
-else:
-    print(f'INFO: No changes to {PDF_BOOKMATTER_IN}')
-
-with open(PDF_META_YAML, 'rt', encoding=ENCODING, errors=ENC_ERRS) as source:
-    lines = [line.rstrip(NL) for line in source.readlines()]
-
-bumped = []
-for line in lines:
-    #    footer_outer_field_normal_pages: 14 Jul 2025 - \theMetaPageNumPrefix { } \thepage { } of \pageref{LastPage}
-    prefix = '    footer_outer_field_normal_pages: '
-    postfix = r' - \theMetaPageNumPrefix { } \thepage { } of \pageref{LastPage}'
-    if line.startswith(prefix) and line.endswith(postfix):
-        pub_date = line.replace(prefix, '').replace(postfix, '')
-        DEBUG and print(f'DEBUG: Found prior pub-date ({pub_date})')
-        bumped.append(prefix + PUB_DATE + postfix)
-        DEBUG and print(f'DEBUG: Bumped to ({PUB_DATE})')
-        continue
-
-    bumped.append(line)
-
-if lines != bumped:
-    if not any_changes:
-        any_changes = True
-    print()
-    print(f'# - - - 8< - -(( {PDF_META_YAML} )) - - - - - - - - - - - - - - - - - - >')
-    print()
-    sys.stdout.writelines(difflib.unified_diff(
-        tuple(line + NL for line in lines),
-        tuple(line + NL for line in bumped),
-        fromfile='meta.yml',
-        tofile='meta-bumped.yml',
-    ))
-    if commit:
-        with open(PDF_META_YAML, 'wt', encoding=ENCODING, errors=ENC_ERRS) as target:
-            target.write(NL.join(bumped) + NL)
-else:
-    print(f'INFO: No changes to {PDF_META_YAML}')
-
-with open(PDF_SETUP_IN, 'rt', encoding=ENCODING, errors=ENC_ERRS) as source:
-    lines = [line.rstrip(NL) for line in source.readlines()]
-
-bumped = []
-for line in lines:
-    prefix = r'  \cfoot*{\upshape{\scriptsize Copyright © OASIS Open '
-    postfix = r'. All Rights Reserved.}}'
-    #   \cfoot*{\upshape{\scriptsize Copyright © OASIS Open 2026. All Rights Reserved.}}
-    if line.startswith(prefix) and line.endswith(postfix):
-        copyright_year = line.replace(prefix, '').replace(postfix, '')
-        DEBUG and print(f'DEBUG: Found prior copyright-year ({copyright_year})')
-        bumped.append(prefix + PUB_YEAR + postfix)
-        DEBUG and print(f'DEBUG: Bumped to ({PUB_YEAR})')
-        continue
-
-    bumped.append(line)
-
-if lines != bumped:
-    if not any_changes:
-        any_changes = True
-    print()
-    print(f'# - - - 8< - -(( {PDF_SETUP_IN} )) - - - - - - - - - - - - - - >')
-    print()
-    sys.stdout.writelines(difflib.unified_diff(
-        tuple(line + NL for line in lines),
-        tuple(line + NL for line in bumped),
-        fromfile='setup.tex.in',
-        tofile='setup-bumped.tex.in',
-    ))
-    if commit:
-        with open(PDF_SETUP_IN, 'wt', encoding=ENCODING, errors=ENC_ERRS) as target:
-            target.write(NL.join(bumped) + NL)
-else:
-    print(f'INFO: No changes to {PDF_SETUP_IN}')
+DATE = r'\d{2} (?:' + '|'.join(MONTHS_EN) + r') \d{4}'
+YEAR = r'\d{4}'
 
 
-with open(SRC_FRONTMATTER, 'rt', encoding=ENCODING, errors=ENC_ERRS) as source:
-    lines = [line.rstrip(NL) for line in source.readlines()]
+class Publication:
+    """The publication date in the forms the targets use."""
 
-bumped = []
-for line in lines:
-    # ## 21 January 2026
-    prefix = '## '
-    postfix = ''
-    if line.startswith(prefix):
-        try:
-            day = line.replace(prefix, '').replace(postfix, '').split(SPACE)[0]
-            int(day)
-            pub_date = line.replace(prefix, '').replace(postfix, '')
-            DEBUG and print(f'DEBUG: Found prior pub-date ({pub_date})')
-            bumped.append(prefix + PUB_DATE + postfix)
-            DEBUG and print(f'DEBUG: Bumped to ({PUB_DATE})')
+    def __init__(self, day: int, month: int, year: int) -> None:
+        self.date = f'{day:02d} {MONTHS_EN[month - 1]} {year}'
+        self.year = str(year)
+
+
+# A rule matches a whole line; its two groups keep the text around the value, the callable makes the new value.
+Rule = tuple[re.Pattern[str], Callable[[Publication], str]]
+
+
+def rules() -> dict[pathlib.Path, list[Rule]]:
+    """The lines to bump per target file."""
+
+    def line(prefix: str, value: str, postfix: str) -> re.Pattern[str]:
+        return re.compile('^(' + re.escape(prefix) + ')' + value + '(' + re.escape(postfix) + ')$')
+
+    def date(pub: Publication) -> str:
+        return pub.date
+
+    def year(pub: Publication) -> str:
+        return pub.year
+
+    return {
+        TYP_LAYOUT: [
+            (line('    text(size: 8pt)[Copyright © OASIS Open ', YEAR, '. All Rights Reserved.],'), year),
+            (line('    text(size: 8pt)[', DATE, ' — Page #counter(page).display()'), date),
+        ],
+        SRC_FRONTMATTER: [
+            (line('## ', DATE, ''), date),
+            (line('', DATE, '.'), date),
+            (line('Copyright &copy; OASIS Open ', YEAR, '. All Rights Reserved.'), year),
+        ],
+    }
+
+
+def parse_date(text: str) -> Publication:
+    """Parse DD Month YYYY (two-digit day, English month name) into a publication; raise ValueError if invalid."""
+    if not re.fullmatch(r'\d{2} [A-Za-z]+ \d{4}', text):
+        raise ValueError(f'date-spec ({text}) must be of the form DD Month YYYY, as in 09 November 2026')
+    day_str, month_name, year_str = text.split(' ')
+    if month_name.title() not in MONTHS_EN:
+        raise ValueError(f'English month part must be in ({", ".join(MONTHS_EN)})')
+    month = MONTHS_EN.index(month_name.title()) + 1
+    day, year = int(day_str), int(year_str)
+    this_year = dti.datetime.now(dti.UTC).year
+    if year < this_year - 1:
+        raise ValueError(f'Year part must be an integral number >= {this_year - 1}')
+    dti.date(year, month, day)  # raises ValueError for a day outside the month
+    return Publication(day, month, year)
+
+
+def bump(lines: list[str], target_rules: list[Rule], pub: Publication, debug: bool = False) -> list[str]:
+    """The lines with every value the rules match replaced by its bumped form."""
+    bumped = []
+    for text in lines:
+        for pattern, value in target_rules:
+            if match := pattern.match(text):
+                new = match.group(1) + value(pub) + match.group(2)
+                if debug:
+                    print(f'DEBUG: {text!r} -> {new!r}')
+                text = new
+                break
+        bumped.append(text)
+    return bumped
+
+
+def main(argv: list[str]) -> int:
+    """Show the diffs of the bump for the date given, and write them with --commit."""
+    flags = {arg.lower() for arg in argv if arg.startswith('--')}
+    args = [arg for arg in argv if not arg.startswith('--')]
+    if not argv:
+        print(USAGE)
+        return 0
+    if flags - {'--commit', '--debug'} or len(args) != 1:
+        print(USAGE)
+        return 2
+    commit = '--commit' in flags
+    debug = '--debug' in flags or bool(os.getenv('BUMP_DEBUG', ''))
+    try:
+        pub = parse_date(args[0].strip())
+    except ValueError as err:
+        print(USAGE)
+        print(f'ERROR: {err}')
+        return 2
+
+    print('INFO: Commit mode - the files will be bumped.' if commit else 'INFO: Dry-run only - no files changed.')
+    any_changes = False
+    for target, target_rules in rules().items():
+        lines = target.read_text(encoding=ENCODING).split(NL)
+        bumped = bump(lines, target_rules, pub, debug)
+        if bumped == lines:
+            print(f'INFO: No changes to {target}')
             continue
-        except ValueError:
-            pass
-
-    # 21 January 2026.
-    prefix = ''
-    postfix = '.'
-    if 11 < len(line) < 19 and line.endswith(postfix):
-        pub_date = line.replace(prefix, '').replace(postfix, '')
-        try:
-            a_day, a_month_name, a_year = pub_date.split(SPACE)
-        except (ValueError, IndexError):
-            bumped.append(line)
-            continue
-        DEBUG and print(f'DEBUG: Found prior pub-date ({pub_date})')
-        bumped.append(prefix + PUB_DATE + postfix)
-        DEBUG and print(f'DEBUG: Bumped to ({PUB_DATE})')
-        continue
-
-    # Copyright &copy; OASIS Open 2026. All Rights Reserved.
-    prefix = 'Copyright &copy; OASIS Open '
-    postfix = '. All Rights Reserved.'
-    if line.startswith(prefix) and line.endswith(postfix):
-        pub_date = line.replace(prefix, '').replace(postfix, '')
-        DEBUG and print(f'DEBUG: Found prior pub-date ({pub_date})')
-        bumped.append(prefix + PUB_YEAR + postfix)
-        DEBUG and print(f'DEBUG: Bumped to ({PUB_DATE})')
-        continue
-
-    bumped.append(line)
-
-if lines != bumped:
-    if not any_changes:
         any_changes = True
+        print(f'\n# - - - 8< - -(( {target} )) - - - - - - - - - - - - - - - - - - >\n')
+        sys.stdout.writelines(
+            difflib.unified_diff(
+                [text + NL for text in lines],
+                [text + NL for text in bumped],
+                fromfile=f'{target}(old)',
+                tofile=f'{target}(new)',
+            )
+        )
+        if commit:
+            target.write_text(NL.join(bumped), encoding=ENCODING)
+
     print()
-    print(f'# - - - 8< - -(( {SRC_FRONTMATTER} )) - - - - - - - - - - - - - - - - - - >')
-    print()
-    sys.stdout.writelines(difflib.unified_diff(
-        tuple(line + NL for line in lines),
-        tuple(line + NL for line in bumped),
-        fromfile='frontmatter.md',
-        tofile='frontmatter-bumped.md',
-    ))
-    if commit:
-        with open(SRC_FRONTMATTER, 'wt', encoding=ENCODING, errors=ENC_ERRS) as target:
-            target.write(NL.join(bumped) + NL)
-else:
-    print(f'INFO: No changes to {SRC_FRONTMATTER}')
+    if any_changes:
+        print('INFO: Bumped - OK' if commit else 'INFO: Dry-Bumped - OK')
+    else:
+        print('INFO: No changes - nothing to commit - OK')
+    return 0
 
-with open(SRC_HISTORY, 'rt', encoding=ENCODING, errors=ENC_ERRS) as source:
-    lines = [line.rstrip(NL) for line in source.readlines()]
 
-bumped = []
-do_amend = True
-past_table = None  # State machine: None -> False -> True -> None
-trigger_prefix = '|:-----------------------------'
-prefix = '| eox-shell-v1.0-wd'
-in_between = f'{PUB_YEAR}{PUB_MONTH}{PUB_DAY}-dev | {PUB_YEAR}-{PUB_MONTH}-{PUB_DAY}'
-stop_token = prefix + in_between
-postfix = ' | Jautau White, Stefan Hagen, and Thomas Schmidt | Editor Revision for TC review     |'
-for line in lines:
-    # | eox-shell-v1.0-wd20250716-dev | 2025-07-16 | Jautau White, Stefan Hagen, and Thomas Schmidt | Editor Revision for TC review     |
-    # <-- append here when past_table is True
-    if line.startswith(trigger_prefix) and past_table is None:
-        past_table = False
-        bumped.append(line)
-        continue
-
-    if line.startswith(prefix) and past_table is False:
-        bumped.append(line)
-        if line.startswith(stop_token):
-            do_amend = False
-        continue
-
-    if not line.strip(SPACE + DASH) and past_table is False:
-        DEBUG and print('DEBUG: Found empty line following revision history table')
-        if do_amend:
-            bumped.append(prefix + in_between + postfix)
-            DEBUG and print(f'DEBUG: Appended with in_between ({in_between})')
-            do_amend = False
-        else:
-            DEBUG and print(f'DEBUG: Did NOT append duplicate ({in_between})')
-        bumped.append(line)
-        continue
-
-    bumped.append(line)
-
-if lines != bumped:
-    if not any_changes:
-        any_changes = True
-    print()
-    print(f'# - - - 8< - -(( {SRC_HISTORY} )) - - - - - - - - - - - - - - - - - - >')
-    print()
-    sys.stdout.writelines(difflib.unified_diff(
-        tuple(line + NL for line in lines),
-        tuple(line + NL for line in bumped),
-        fromfile='revision-history.md',
-        tofile='revision-history-bumped.md',
-    ))
-    if commit:
-        with open(SRC_HISTORY, 'wt', encoding=ENCODING, errors=ENC_ERRS) as target:
-            target.write(NL.join(bumped) + NL)
-        print()
-else:
-    print(f'INFO: No changes to {SRC_HISTORY}')
-
-print()
-if any_changes:
-    print('INFO: Bumped - OK') if commit else print('INFO: Dry-Bumped - OK')
-else:
-    print('INFO: No changes - no commit - OK') if commit else print('INFO: No dry-changes - nothing would be committed - OK')
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
