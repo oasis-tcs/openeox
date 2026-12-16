@@ -30,7 +30,7 @@ items remain responsible for ensuring the intended semantics in the relevant
 product context.
 
 OpenEoX Core defines a limited set of high-level semantic checks on relationships
-among life cycle dates within a single EoX Core Information object. Section 7
+among life cycle dates within a single EoX Core Information object. Section [sec](#tests)
 specifies these checks and their categories; the applicable conformance
 requirements specify which tests a conforming validator performs and how
 failures are handled. OpenEoX Core does not define or require checks that need
