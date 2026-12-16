@@ -1,69 +1,69 @@
 
-![OASIS Logo](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
+![](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
 
--------
+---
 
-# OpenEoX Core Schema Version 1.0
+# OpenEoX Core Schema Version 1.0 <a id='openeox-core-schema-version-1-0'></a>
 
-## Committee Specification Draft 01
+## Committee Specification Draft 01 <a id='committee-specification-draft-01'></a>
 
-## 18 February 2026
+## 13 July 2026 <a id='13-july-2026'></a>
 
-### This Version
+### This Stage <a id='this-stage'></a>
 
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.md (Authoritative) \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.html \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.pdf
 
-### Previous Version
+### Previous Stage <a id='previous-stage'></a>
 
 N/A
 
-### Latest Version
+### Latest Stage <a id='latest-stage'></a>
 
 https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.md (Authoritative) \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.html \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.pdf
 
-### Technical Committee
+### Technical Committee <a id='technical-committee'></a>
 
 [OASIS OpenEoX TC](https://www.oasis-open.org/tc-openeox/)
 
-### Chairs
-Justin Murphy (justin.murphy@mail.cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov) \
-Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/) \
+### Chairs <a id='chairs'></a>
 
-### Secretaries
+Justin Murphy (justin.murphy@cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov) \
+Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/)
+
+### Secretaries <a id='secretaries'></a>
 
 Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
 
-### Editors
+### Editors <a id='editors'></a>
 
-Jautau White (jaywhite@microsoft.com), Microsoft Corporation \
+Jautau White (jaywhite@microsoft.com), [Microsoft Corporation](https://microsoft.com/) \
 Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/) \
 Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Security (BSI) Germany](https://www.bsi.bund.de/)
 
-### Additional Artifacts
+### Additional Artifacts <a id='additional-artifacts'></a>
 
 This prose specification is one component of a Work Product that also includes:
 
-* OpenEoX Core JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/eox-core.json. \
-Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json.
-* OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
+- OpenEoX Core JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/core.json. \
+Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json.
+- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
-### Declared JSON namespaces
+### Declared JSON namespaces <a id='declared-json-namespaces'></a>
 
-* [https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json](https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json)
-* [https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json](https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json)
+- <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json>
+- <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json>
 
-### Abstract
+### Abstract <a id='abstract'></a>
 
-The OpenEoX Core Schema defines the core schema for the OpenEoX unified machine-readable approach to
-managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and
-End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.
+The OpenEoX Core Schema defines the core schema for the OpenEoX unified machine-readable approach to managing and sharing General Availability (GA),
+End-of-Sales (EoS), End-of-Life (EoL), and End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.
 
-### Citation Format
+### Citation Format <a id='citation-format'></a>
 
 When referencing this document, the following citation format should be used:
 
@@ -71,12 +71,12 @@ When referencing this document, the following citation format should be used:
 
 _OpenEoX Core Schema Version 1.0_.
 Edited by Jautau White, Stefan Hagen, and Thomas Schmidt.
-18 February 2026.
+13 July 2026.
 OASIS Committee Specification Draft 01.
-https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.html.\
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.html. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.html
 
-### Related Work
+### Related Work <a id='related-work'></a>
 
 This document replaces or supersedes:
 
@@ -86,7 +86,7 @@ This document is related to:
 
 N/A
 
-## License, Document Status, and Notices
+## License, Document Status, and Notices <a id='license-document-status-and-notices'></a>
 
 Copyright &copy; OASIS Open 2026. All Rights Reserved.
 
@@ -153,40 +153,54 @@ which contains the License, Document Status and Notices.
 8. [Safety, Security and Data Protection](#safety-security-and-data-protection)  
 9. [Conformance](#conformance)  
 	9.1 [Conformance Targets](#conformance-targets)  
-		9.1.1 [Conformance Clause 1: OpenEoX Core Information](#conformance-clause-1-openeox-core-information)  
-		9.1.2 [Conformance Clause 2: OpenEoX Core Producer](#conformance-clause-2-openeox-core-producer)  
-		9.1.3 [Conformance Clause 3: OpenEoX Core Consumer](#conformance-clause-3-openeox-core-consumer)  
-		9.1.4 [Conformance Clause 4: OpenEoX Core Basic Validator](#conformance-clause-4-openeox-core-basic-validator)  
-		9.1.5 [Conformance Clause 5: OpenEoX Core Extended Validator](#conformance-clause-5-openeox-core-extended-validator)  
-		9.1.6 [Conformance Clause 6: OpenEoX Core Full Validator](#conformance-clause-6-openeox-core-full-validator)  
-		9.1.7 [Conformance Clause 7: OpenEoX Core Library](#conformance-clause-7-openeox-core-library)  
-		9.1.8 [Conformance Clause 8: OpenEoX Core Library with Basic Validation](#conformance-clause-8-openeox-core-library-with-basic-validation)  
-		9.1.9 [Conformance Clause 9: OpenEoX Core Library with Extended Validation](#conformance-clause-9-openeox-core-library-with-extended-validation)  
-		9.1.10 [Conformance Clause 10: OpenEoX Core Library with Full Validation](#conformance-clause-10-openeox-core-library-with-full-validation)  
-		9.1.11 [Conformance Clause 11: OpenEoX Core Differ](#conformance-clause-11-openeox-core-differ)  
-		9.1.12 [Conformance Clause 12: OpenEoX Core Comparator](#conformance-clause-12-openeox-core-comparator)  
-		9.1.13 [Conformance Clause 13: OpenEoX Core Sorter](#conformance-clause-13-openeox-core-sorter)  
-		9.1.14 [Conformance Clause 14: OpenEoX Core Merger](#conformance-clause-14-openeox-core-merger)  
+		9.1.1 [Conformance Clause 1: EoX Core Information](#conformance-clause-1-eox-core-information)  
+		9.1.2 [Conformance Clause 2: Producer](#conformance-clause-2-producer)  
+		9.1.3 [Conformance Clause 3: Consumer](#conformance-clause-3-consumer)  
+		9.1.4 [Conformance Clause 4: Viewer](#conformance-clause-4-viewer)  
+		9.1.5 [Conformance Clause 5: Viewer Recommending Actions](#conformance-clause-5-viewer-recommending-actions)  
+		9.1.6 [Conformance Clause 6: Validator Basic](#conformance-clause-6-validator-basic)  
+		9.1.7 [Conformance Clause 7: Validator Extended](#conformance-clause-7-validator-extended)  
+		9.1.8 [Conformance Clause 8: Validator Full](#conformance-clause-8-validator-full)  
+		9.1.9 [Conformance Clause 9: Library](#conformance-clause-9-library)  
+		9.1.10 [Conformance Clause 10: Library with Basic Validation](#conformance-clause-10-library-with-basic-validation)  
+		9.1.11 [Conformance Clause 11: Library with Extended Validation](#conformance-clause-11-library-with-extended-validation)  
+		9.1.12 [Conformance Clause 12: Library with Full Validation](#conformance-clause-12-library-with-full-validation)  
+		9.1.13 [Conformance Clause 13: Differ](#conformance-clause-13-differ)  
+		9.1.14 [Conformance Clause 14: Comparator](#conformance-clause-14-comparator)  
+		9.1.15 [Conformance Clause 15: Sorter](#conformance-clause-15-sorter)  
+		9.1.16 [Conformance Clause 16: Merger](#conformance-clause-16-merger)  
 
-Annex A [License, Document Status and Notices](#annex-a)  
-A.1. [Document Status](#document-status)  
-A.2. [License and Notices](#license-and-notices)  
-Annex B [References](#references)  
+Annex A. [License, Document Status and Notices](#annex-a)  
+	A.1 [Document Status](#document-status)  
+	A.2 [License and Notices](#license-and-notices)  
+Annex B. [References](#references)  
 	B.1 [Normative References](#normative-references)  
 	B.2 [Informative References](#informative-references)  
-Appendix 1 [Acknowledgments](#acknowledgments)  
- [Leadership](#leadership)  
+Appendix 1. [Acknowledgments](#acknowledgments)  
+	 [Leadership](#leadership)  
 	 [Special Thanks](#special-thanks)  
 	 [Participants](#participants)  
-Appendix 2 [Changes From Previous Version](#changes-from-previous-version)  
- [Revision History](#revision-history)  
+Appendix 2. [Changes From Previous Version](#changes-from-previous-version)  
+	 [Revision History](#revision-history)  
+
+
 -------
 
 # 1. Scope <a id='scope'></a>
 
-TODO: add scope (see [#165](https://github.com/oasis-tcs/openeox/issues/165))
+This specification defines the OpenEoX Core Schema - a minimal, machine-readable JSON format for
+representing product life cycle milestone information for commercial and open source software and hardware products.
+The schema provides a common vocabulary for four key life cycle events: General Availability (GA),
+End-of-Sales (EoS), End-of-Life (EoL), and End-of-Security-Support (EoSSec).
 
--------
+The OpenEoX Core Schema is designed to be imported by or integrated into other standards, specifications,
+and product-specific implementations, enabling consistent and interoperable exchange of
+life cycle information across vendor ecosystems and consumer applications.
+
+Product identification - the binding of life cycle milestone information to a specific product -
+is addressed by complementary specifications such as OpenEoX Shell and is therefore out of scope of this document.
+
+---
 
 # 2. Definitions and Acronyms <a id='definitions-and-acronyms'></a>
 
@@ -194,13 +208,13 @@ TODO: add scope (see [#165](https://github.com/oasis-tcs/openeox/issues/165))
 
 This document uses the following abbreviations and acronyms:
 
-* EoL: End-of-Life.  
-* EoS: End-of-Sales.  
-* EoSSec: End-of-Security-Support.
-* EoX: End-of-X.
-* GA: General Availability.
+- EoL: End-of-Life.  
+- EoS: End-of-Sales.  
+- EoSSec: End-of-Security-Support.
+- EoX: End-of-X.
+- GA: General Availability.
 
-------
+---
 
 ## 2.2 Definitions <a id='definitions'></a>
 
@@ -208,81 +222,114 @@ This document uses the following abbreviations and acronyms:
 
 This document uses the following terms defined elsewhere:
 
-<dl>
-  <dt id="def;embedded-link-csaf-v2-1">Embedded Link [CSAF-v2.1]</dt>
-  <dd>syntactic construct which enables a message string to refer to a location mentioned in the document.</dd>
-  <dt id="def;empty-array-csaf-v2-1">Empty Array: [CSAF-v2.1]</dt>
-  <dd>array that contains no elements, and so has a length of zero.</dd>
-  <dt id="def;empty-object-csaf-v2-1">Empty Object [CSAF-v2.1]</dt>
-  <dd>object that contains no properties.</dd>
-  <dt id="def;empty-string-csaf-v2-1">Empty String [CSAF-v2.1]</dt>
-  <dd>string that contains no characters, and so has a length of zero.</dd>
-  <dt id="def;end-user-csaf-v2-1">(End) User [CSAF-v2.1]</dt>
-  <dd>person who uses the information in a document to investigate, triage, or resolve results.</dd>
-  <dt id="def;product-csaf-v2-1">Product [CSAF-v2.1]</dt>
-  <dd>is any deliverable (e.g. software, hardware, specification, or service) which can be referred to with a name.
-      This applies regardless of the origin, the license model, or the mode of distribution of the deliverable.</dd>
-  <dt id="def;property-csaf-v2-1">Property [CSAF-v2.1]</dt>
-  <dd>attribute of an object consisting of a name and a value associated with the name.</dd>
-  <dt id="def;triage-csaf-v2-1">Triage [CSAF-v2.1]</dt>
-  <dd>decide whether a result indicates a problem that needs to be corrected.</dd>
-  <dt id="def;user-csaf-v2-1">User [CSAF-v2.1]</dt>
-  <dd>see end user.</dd>
-  <dt id="def;vendor-csaf-v2-1">Vendor [CSAF-v2.1]</dt>
-  <dd>the community, individual, or organization that created or maintains a product (including open source software and hardware providers).</dd>
-  <dt id="def;white-space-csaf-v2-1">White Space [CSAF-v2.1]</dt>
-  <dd>code point used to improve text readability or token separation as defined in section 12.2 of <a href="#ECMA-262">cite</a>.</dd>
-</dl>
+Embedded Link [CSAF-v2.1]
+:    syntactic construct which enables a message string to refer to a location mentioned in the document.  
+
+Empty Array: [CSAF-v2.1]
+:    array that contains no elements, and so has a length of zero.
+
+Empty Object [CSAF-v2.1]
+:    object that contains no properties.
+
+Empty String [CSAF-v2.1]
+:    string that contains no characters, and so has a length of zero.
+
+(End) User [CSAF-v2.1]
+:    person who uses the information in a document to investigate, triage, or resolve results.
+
+Product [CSAF-v2.1]
+:    is any deliverable (e.g. software, hardware, specification, or service) which can be referred to with a name.
+This applies regardless of the origin, the license model, or the mode of distribution of the deliverable.
+
+Property [CSAF-v2.1]
+:    attribute of an object consisting of a name and a value associated with the name.
+
+Triage [CSAF-v2.1]
+:    decide whether a result indicates a problem that needs to be corrected.
+
+User [CSAF-v2.1]
+:    see end user.
+
+Vendor [CSAF-v2.1]
+:    the community, individual, or organization that created or maintains a product (including open source software and hardware providers).
+
+White Space [CSAF-v2.1]
+:    code point used to improve text readability or token separation as defined in section 12.2 of \[[ECMA-262](#ECMA-262)\].
 
 ### 2.2.2 Terms Defined in this Document <a id='terms-defined-in-this-document'></a>
 
 This document defines the following terms:
 
-<dl>
-  <dt id="def;end-of-life-eol">End-of-Life (EoL)</dt>
-  <dd>indicates the last day when the particular product (or the product version/release) is officially supported in any way by the vendor.</dd>
-  <dt id="def;end-of-sales-eos">End-of-Sales (EoS)</dt>
-  <dd>indicates the last day when a particular product (or the product version/release) may be ordered by customers from vendor sales channels.</dd>
-  <dt id="def;end-of-security-support-eossec">End-of-Security-Support (EoSSec)</dt>
-  <dd>indicates the last day when the vendor has committed to providing security remediations for the particular product (or the product version/release).</dd>
-  <dt id="def;general-availability-ga">General Availability (GA)</dt>
-  <dd>indicates the first day when the particular product (or the product version/release) is officially launched and made accessible to the general public or through its intended distribution channels.</dd>
-  <dt id="def;product-life-cycle">Product Life Cycle</dt>
-  <dd>describes for a product type (software, hardware, managed service and other deliverables) the model it can be associated with.
-      It can contain definitions of various support models (different levels of maintenance) in association to the product versioning convention.</dd>
-  <dt id="def;openeox-core-basic-validator">OpenEoX Core Basic Validator</dt>
-  <dd>A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.</dd>
-  <dt id="def;openeox-core-comparator">OpenEoX Core Comparator</dt>
-  <dd>A program that compares OpenEoX Core Information and returns the newer one.</dd>
-  <dt id="def;openeox-core-consumer">OpenEoX Core Consumer</dt>
-  <dd>A program that reads and interprets OpenEoX Core Information.</dd>
-  <dt id="def;openeox-core-differ">OpenEoX Core Differ</dt>
-  <dd>A program that compares OpenEoX Core Information and calculates the changes.</dd>
-  <dt id="def;openeox-core-extended-validator">OpenEoX Core Extended Validator</dt>
-  <dd>A OpenEoX Core Basic Validator that additionally performs recommended tests.</dd>
-  <dt id="def;openeox-core-full-validator">OpenEoX Core Full Validator</dt>
-  <dd>A OpenEoX Core Extended Validator that additionally performs guidance tests.</dd>
-  <dt id="def;openeox-core-information">OpenEoX Core Information</dt>
-  <dd>An EoX information in the format defined by this document.</dd>
-  <dt id="def;openeox-core-library">OpenEoX Core Library</dt>
-  <dd>A library that implements OpenEoX Core data capabilities.</dd>
-  <dt id="def;openeox-core-library-with-basic-validation">OpenEoX Core Library with Basic Validation</dt>
-  <dd>A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Basic Validator".</dd>
-  <dt id="def;openeox-core-library-with-extended-validation">OpenEoX Core Library with Extended Validation</dt>
-  <dd>A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Extended Validator".</dd>
-  <dt id="def;openeox-core-library-with-full-validation">OpenEoX Core Library with Full Validation</dt>
-  <dd>A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Full Validator".</dd>
-  <dt id="def;openeox-core-merger">OpenEoX Core Merger</dt>
-  <dd>A program that combines OpenEoX Core Information.</dd>
-  <dt id="def;openeox-core-producer">OpenEoX Core Producer</dt>
-  <dd>A program which emits output in the OpenEoX Core format.</dd>
-  <dt id="def;openeox-core-sorter">OpenEoX Core Sorter</dt>
-  <dd>A program that sorts OpenEoX Core Information from newest to oldest or vice versa.</dd>
-  <dt id="def;redactable-property">Redactable Property</dt>
-  <dd>property that potentially contains sensitive information that a OpenEoX Producer might wish to redact.</dd>
-  <dt id="def;taxonomy">Taxonomy</dt>
-  <dd>classification of product life cycle stages into a set of categories.</dd>
-</dl>
+Comparator
+:    A program that compares EoX Core Information and returns the newer one.
+
+Consumer
+:    A program that reads and interprets EoX Core Information.
+
+End-of-Life (EoL)
+:    indicates the last day when the particular product (or the product version/release) is officially supported in any way by the vendor.
+
+End-of-Sales (EoS)
+:    indicates the last day when a particular product (or the product version/release) may be ordered by customers from vendor sales channels.
+
+End-of-Security-Support (EoSSec)
+:    indicates the last day when the vendor has committed to providing security remediations for the particular product (or the product version/release).
+
+EoX Core Information
+:    Information about end-of-anything in the format defined by this document.
+
+Differ
+:    A program that compares EoX Core Information and calculates the changes.
+
+General Availability (GA)
+:    indicates the first day when the particular product (or the product version/release) is officially launched and made accessible to the general public or through its intended distribution channels.
+
+Library
+:    A library that implements OpenEoX Core data capabilities.
+
+Library with Basic Validation
+:    A Library that also satisfies the conformance target "Validator Basic".
+
+Library with Extended Validation
+:    A Library that also satisfies the conformance target "Validator Extended".
+
+Library with Full Validation
+:    A Library that also satisfies the conformance target "Validator Full".
+
+Merger
+:    A program that combines EoX Core Information.
+
+Producer
+:    A program which emits output in the OpenEoX Core format.
+
+Product Life Cycle
+:    describes for a product type (software, hardware, managed service and other deliverables) the model it can be associated with.
+It can contain definitions of various support models (different levels of maintenance) in association to the product versioning convention.
+
+Redactable Property
+:    property that potentially contains sensitive information that an EoX Producer might wish to redact.
+
+Sorter
+:    A program that sorts EoX Core Information from newest to oldest or vice versa.
+
+Taxonomy
+:    classification of product life cycle stages into a set of categories.
+
+Validator Basic
+:    A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.
+
+Validator Extended
+:    A Validator Basic that additionally performs recommended tests.
+
+Validator Full
+:    A Validator Extended that additionally performs guidance tests.
+
+Viewer
+:    A Consumer that reads EoX Core Information, displays a list of the results it contains,
+and allows an end user to view each result in the context of the artifact in which it occurs.
+
+Viewer Recommending Actions
+:    A Viewer that provides actionable interpretations by mapping life cycle events to recommended actions.
 
 # 3. Document Conventions <a id='document-conventions'></a>
 
@@ -314,7 +361,7 @@ All other text is normative unless otherwise labeled e.g. like the following inf
 > This is a pure informative comment that may be present, because the information conveyed is deemed useful advice or
 > common pitfalls learned from implementer or operator experience and often given including the rationale.
 
--------
+---
 
 # 4. Introduction <a id='introduction'></a>
 
@@ -434,7 +481,7 @@ The latter enables separation of concerns as it allows other standards, specific
 and product-specific implementations to import and reference the OpenEoX Core schema.
 This enables consistency and interoperability across different implementations.
 
-The OpenEoX Core schema is defined at <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json>
+The OpenEoX Core schema is defined at <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json>
 
 The schema elements and their expected usage patterns are detailed in subsequent sections.
 
@@ -454,8 +501,7 @@ The OpenEoX Core schema is designed to be self-contained with minimal external d
 OpenEoX information items SHOULD only contain members where the value is an OpenEoX life cycle date.
 The use of placeholders or `null` values is discouraged and any compliant OpenEoX implementation SHOULD ignore such members.
 
-> In combination, these to preceding requirements maximize clarity and simplify automation.
-<!-- TODO(sthagen): Where and when did we decide on date references, like v25 will be end-of-support when v27 is GA? -->
+> In combination, these two preceding requirements maximize clarity and simplify automation.
 
 OpenEoX information items SHOULD NOT contain additional properties in themselves or as part of
 referenced schema instances.
@@ -518,12 +564,12 @@ The format validation is enforced by setting the corresponding vocabulary as req
 This standard uses the `date-time` format as defined in JSON Schema Draft 2020-12 Section 7.3.1.
 In accordance with \[[RFC3339](#RFC3339)\] and \[[ISO8601-1](#ISO8601-1)\], the following rules apply:
 
-* The letter `T` separating the date and time SHALL be upper case.
-* The separator between date and time MUST be the letter `T`.
-* The letter `Z` indicating the timezone UTC SHALL be upper case.
-* Fractions of seconds are allowed as specified in the standards mention above with the full stop (`.`) as separator.
-* Empty timezones MUST NOT be used.
-* The ABNF of \[[RFC3339](#RFC3339)\], section 5.6 applies.
+- The letter `T` separating the date and time SHALL be upper case.
+- The separator between date and time MUST be the letter `T`.
+- The letter `Z` indicating the timezone UTC SHALL be upper case.
+- Fractions of seconds are allowed as specified in the standards mentioned above with the full stop (`.`) as separator.
+- Empty timezones MUST NOT be used.
+- The ABNF of \[[RFC3339](#RFC3339)\], section 5.6 applies.
 
 In contrast to the aforementioned standards, leap seconds MUST NOT be used.
 
@@ -535,11 +581,11 @@ In contrast to the aforementioned standards, leap seconds MUST NOT be used.
 
 The list of changes from the previous version and any revision history can be found in [Appendix 2](#revision-history).
 
-------
+---
 
 # 5. Taxonomy <a id='taxonomy'></a>
 
-The following subsections describe the taxonomy defining and explaining all terms the standard is build upon.
+The following subsections describe the taxonomy defining and explaining all terms the standard is built upon.
 
 ## 5.1 End-of-Life <a id='end-of-life'></a>
 
@@ -604,18 +650,15 @@ enforcement (see [4.1.5](#format-validation)).
 The schema identifier is:
 
 ```
-  "$id": "https://docs.oasis-open.org/openeox/v1.0/schema/core.json",
+  "$id": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
 ```
 
 The further documentation of the schema is organized via Definitions and Properties.
 
-* Definitions provide types that extend the JSON schema model
-* Properties use these types to support assembling OpenEoX core information
+- Definitions provide types that extend the JSON schema model
+- Properties use these types to support assembling OpenEoX core information
 
 Types and properties together provide the vocabulary for the domain specific language supporting OpenEoX information.
-
-The four mandatory properties are `$schema`, `end_of_life`, `end_of_security_support`, and `last_updated`.
-The additional property, `end_of_sales`, is optional.
 
 ## 6.1 Definitions <a id='schema-elements---definitions'></a>
 
@@ -652,7 +695,7 @@ In any semantic interpretation, the value `tba` MUST be treated as 'not yet anno
 
 ## 6.2 Properties <a id='properties'></a>
 
-The following subsections document the five properties of a OpenEoX Core JSON.
+The following subsections document the six properties of an OpenEoX Core JSON document.
 The four mandatory properties are `$schema`, `end_of_life`, `end_of_security_support`, and `last_updated`.
 The properties `end_of_sales` and `general_availability` are optional.
 
@@ -662,7 +705,7 @@ The OpenEoX Core Schema (`$schema`) of value type `string` and `const` specifies
 The single valid value for this `const` is:
 
 ```
-  https://docs.oasis-open.org/openeox/v1.0/schema/core.json
+  https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json
 ```
 
 > This value allows for tools to identify that a JSON document is meant to be valid against this schema.
@@ -690,11 +733,11 @@ is officially launched and made accessible to the general public or through its 
 
 The following special cases are defined:
 
-* If the value of `general_availability` is equal to the value of `end_of_security_support`, this implies that the product is not supported.
+- If the value of `general_availability` is equal to the value of `end_of_security_support`, this implies that the product is not supported.
   However, the product may be before its EoL.
-* If a product is sunset (in terms of EoL) before its GA,
+- If a product is sunset (in terms of EoL) before its GA,
   the `general_availability` entry SHALL be removed and just the EoL entry kept in the OpenEoX record.
-* If the value of `general_availability` is equal to the value of `end_of_life`,
+- If the value of `general_availability` is equal to the value of `end_of_life`,
   this implies that the product was published but is not maintained at all.
   
   > An example could be the publication of source code as open source without the intend to maintain it.
@@ -711,12 +754,12 @@ The following subsections list a number of tests which all will have a short des
 
 ## 7.1 Mandatory Tests <a id='mandatory-tests'></a>
 
-Mandatory tests MUST NOT fail at a valid OpenEoX Core Information.
+Mandatory tests MUST NOT fail at a valid EoX Core Information.
 A program MUST handle a test failure as an error.
 
 ### 7.1.1 Inconsistent EoL Date <a id='inconsistent-eol-date'></a>
 
-It MUST be tested that the `end_of_life` is later than or equal to any other date value in the OpenEoX Core Information.
+It MUST be tested that the `end_of_life` is later than or equal to any other date value in the EoX Core Information.
 The property `last_updated` is ignored in this test.
 As the timestamps might use different timezones, the sorting MUST take timezones into account.
 Except for `end_of_life`, any property of type `eox_timestamp_t` with value `tba` MUST be ignored in the comparison.
@@ -765,7 +808,7 @@ The relevant path for this test is:
 
 ### 7.1.3 Inconsistent GA Date <a id='inconsistent-ga-date'></a>
 
-It MUST be tested that the `general_availability` is earlier than or equal to any other date value in the OpenEoX Core Information.
+It MUST be tested that the `general_availability` is earlier than or equal to any other date value in the EoX Core Information.
 The property `last_updated` is ignored in this test.
 As the timestamps might use different timezones, the sorting MUST take timezones into account.
 The test MUST be skipped if the value of `general_availability` is `tba`.
@@ -792,8 +835,8 @@ The relevant path for this test is:
 
 ## 7.2 Recommended Tests <a id='recommended-tests'></a>
 
-Recommended tests SHOULD NOT fail at a valid OpenEoX Core Information without a good reason.
-Failing such a test does not make the OpenEoX Core Information invalid.
+Recommended tests SHOULD NOT fail at a valid EoX Core Information without a good reason.
+Failing such a test does not make the EoX Core Information invalid.
 These tests may include information about features which are still supported but expected to be deprecated in a future version of OpenEoX.
 A program MUST handle a test failure as a warning.
 
@@ -852,7 +895,7 @@ The relevant path for this test is:
 ## 7.3 Informative Tests <a id='informative-tests'></a>
 
 Informative tests provide insights in common mistakes and bad practices.
-They MAY fail at a valid OpenEoX Core Information.
+They MAY fail at a valid EoX Core Information.
 It is up to the issuing party to decide whether this was an intended behavior and can be ignore or should be treated.
 These tests MAY include information about recommended usage.
 A program MUST handle a test failure as a information.
@@ -898,7 +941,7 @@ are repeated here as service for the reader:
 > This generally constitutes an unacceptable security risk, since the text could contain executable code along with data declarations.
 > The same consideration applies to the use of eval()-like functions in any other programming language in which JSON texts conform to that language's syntax.
 
--------
+---
 
 # 9. Conformance <a id='conformance'></a>
 
@@ -913,217 +956,274 @@ The clauses directly corresponding to the targets are listed in separate sub-sub
 This document defines requirements for the file format and for certain software components that interact with it.
 The entities ("conformance targets") for which this document defines requirements are:
 
-* **OpenEoX Core Information**: An EoX information in the format defined by this document.
-* **OpenEoX Core Producer**: A program which emits output in the OpenEoX Core format.
-* **OpenEoX Core Consumer**: A program that reads and interprets OpenEoX Core Information.
-* **OpenEoX Core Basic Validator**: A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.
-* **OpenEoX Core Extended Validator**: A OpenEoX Core Basic Validator that additionally performs recommended tests.
-* **OpenEoX Core Full Validator**: A OpenEoX Core Extended Validator that additionally performs guidance tests.
-* **OpenEoX Core Library**: A library that implements OpenEoX Core data capabilities.
-* **OpenEoX Core Library with Basic Validation**: A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Basic Validator".
-* **OpenEoX Core Library with Extended Validation**: A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Extended Validator".
-* **OpenEoX Core Library with Full Validation**: A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Full Validator".
-* **OpenEoX Core Differ**: A program that compares OpenEoX Core Information and calculates the changes.
-* **OpenEoX Core Comparator**: A program that compares OpenEoX Core Information and returns the newer one.
-* **OpenEoX Core Sorter**: A program that sorts OpenEoX Core Information from newest to oldest or vice versa.
-* **OpenEoX Core Merger**: A program that combines OpenEoX Core Information.
+- **EoX Core Information**: Information about end-of-anything in the format defined by this document.
+- **Producer**: A program which emits output in the OpenEoX Core format.
+- **Consumer**: A program that reads and interprets EoX Core Information.
+- **Viewer**: An Consumer that reads EoX Core Information, displays a list of the results it contains,
+  and allows an end user to view each result in the context of the artifact in which it occurs.
+- **Viewer Recommending Actions**: A Viewer that provides actionable interpretations by mapping life cycle events to recommended actions.
+- **Validator Basic**: A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.
+- **Validator Extended**: A Validator Basic that additionally performs recommended tests.
+- **Validator Full**: A Validator Extended that additionally performs guidance tests.
+- **Library**: A library that implements OpenEoX Core data capabilities.
+- **Library with Basic Validation**: A Library that also satisfies the conformance target "Validator Basic".
+- **Library with Extended Validation**: A Library that also satisfies the conformance target "Validator Extended".
+- **Library with Full Validation**: A Library that also satisfies the conformance target "Validator Full".
+- **Differ**: A program that compares EoX Core Information and calculates the changes.
+- **Comparator**: A program that compares EoX Core Information and returns the newer one.
+- **Sorter**: A program that sorts EoX Core Information from newest to oldest or vice versa.
+- **Merger**: A program that combines EoX Core Information.
 
-### 9.1.1 Conformance Clause 1: OpenEoX Core Information <a id='conformance-clause-1-openeox-core-information'></a>
+When advertising or mentioning the conformance targets, they SHOULD be prefixed with "OpenEoX Core" to avoid ambiguity
+as other parts of the OpenEoX specification might define similar conformance targets.
+For example, a "Viewer" from this specification SHALL be called "OpenEoX Viewer".
+This does not apply for the EoX Core Information as this term is common over all parts of the specification.
 
-A text file or data stream satisfies the "OpenEoX Core Information" conformance profile if it:
+### 9.1.1 Conformance Clause 1: EoX Core Information <a id='conformance-clause-1-eox-core-information'></a>
 
-* conforms to the syntax and semantics defined in section [4.1.5](#format-validation).
-* conforms to the syntax and semantics defined in section [4.1.6](#date-and-time).
-* conforms to the syntax and semantics defined in section [6](#schema-elements).
-* does not fail any mandatory test defined in section [7.1](#mandatory-tests).
+A text file or data stream satisfies the "EoX Core Information" conformance profile if it:
 
-### 9.1.2 Conformance Clause 2: OpenEoX Core Producer <a id='conformance-clause-2-openeox-core-producer'></a>
+- conforms to the syntax and semantics defined in section [4.1.5](#format-validation).
+- conforms to the syntax and semantics defined in section [4.1.6](#date-and-time).
+- conforms to the syntax and semantics defined in section [6](#schema-elements).
+- does not fail any mandatory test defined in section [7.1](#mandatory-tests).
 
-A program satisfies the "OpenEoX Core Producer" conformance profile if the program:
+### 9.1.2 Conformance Clause 2: Producer <a id='conformance-clause-2-producer'></a>
 
-* produces output in the OpenEoX Core format, according to the conformance profile "OpenEoX Core Information".
-* satisfies those normative requirements in section [6](#schema-elements) and
-  [8](#safety-security-and-data-protection) that are designated as applying to OpenEoX Producers.
+A program satisfies the "Producer" conformance profile if the program:
 
-### 9.1.3 Conformance Clause 3: OpenEoX Core Consumer <a id='conformance-clause-3-openeox-core-consumer'></a>
+- produces output in the OpenEoX Core format, according to the conformance profile "EoX Core Information".
+- satisfies those normative requirements in section [6](#schema-elements) and
+  [8](#safety-security-and-data-protection) that are designated as applying to EoX Producers.
 
-A processor satisfies the "OpenEoX Core Consumer" conformance profile if the processor:
+### 9.1.3 Conformance Clause 3: Consumer <a id='conformance-clause-3-consumer'></a>
 
-* reads OpenEoX Core Information and interprets them according to the semantics defined in section [6](#schema-elements).
-* satisfies those normative requirements in section [6](#schema-elements) and
-  [8](#safety-security-and-data-protection) that are designated as applying to OpenEoX Consumers.
+A processor satisfies the "Consumer" conformance profile if the processor:
 
-### 9.1.4 Conformance Clause 4: OpenEoX Core Basic Validator <a id='conformance-clause-4-openeox-core-basic-validator'></a>
+- reads EoX Core Information and interprets them according to the semantics defined in section [6](#schema-elements).
+- satisfies those normative requirements in section [6](#schema-elements) and
+  [8](#safety-security-and-data-protection) that are designated as applying to EoX Consumers.
 
-A program satisfies the "OpenEoX Core Basic Validator" conformance profile if the program:
+### 9.1.4 Conformance Clause 4: Viewer <a id='conformance-clause-4-viewer'></a>
 
-* reads JSON objects and performs a check against the JSON schema.
-* performs all mandatory tests as given in section [7.1](#mandatory-tests).
-* does not change the OpenEoX Core Information.
+A viewer satisfies the "Viewer" conformance profile if the viewer fulfills the following two groups of requirements:
 
-A OpenEoX Core Basic Validator MAY provide one or more additional functions:
+The viewer:
 
-* Only run one or more selected mandatory tests.
-* Apply quick fixes as specified in the standard.
-* Apply additional quick fixes as implemented by the vendor.
+- satisfies the "Consumer" conformance profile.
+- satisfies the normative requirements given below.
 
-### 9.1.5 Conformance Clause 5: OpenEoX Core Extended Validator <a id='conformance-clause-5-openeox-core-extended-validator'></a>
+For each value of type `/$defs/eox_timestamp_t` that does not conform to \[[RFC3339](#RFC3339)\] the viewer:
 
-A OpenEoX Core Basic Validator satisfies the "OpenEoX Core Extended Validator" conformance profile if the OpenEoX Core Basic Validator:
+- SHOULD output the raw string value if the value is not `tba`.
+- SHOULD display a value that is understandable to the user as a replacement for the technical value `tba`.
 
-* satisfies the "OpenEoX Core Basic Validator" conformance profile.
-* additionally performs all recommended tests as given in section [7.2](#recommended-tests).
-* provides a function that allows to specify tests for which test results of warning are reported as error.
+> A tool MAY provide an option to suppress dates with value `tba`.
 
-A OpenEoX Core Extended Validator MAY provide an additional function to only run one or more selected recommended tests.
+### 9.1.5 Conformance Clause 5: Viewer Recommending Actions <a id='conformance-clause-5-viewer-recommending-actions'></a>
 
-### 9.1.6 Conformance Clause 6: OpenEoX Core Full Validator <a id='conformance-clause-6-openeox-core-full-validator'></a>
+A viewer satisfies the "Viewer Recommending Actions" conformance profile if the viewer fulfills the following groups of requirements:
 
-A OpenEoX Core Extended Validator satisfies the "OpenEoX Core Full Validator" conformance profile if the OpenEoX Core Extended Validator:
+The viewer:
 
-* satisfies the "OpenEoX Core Extended Validator" conformance profile.
-* additionally performs all guidance tests as given in section [7.3](#informative-tests).
-* provides a function that allows to specify tests for which test results of information are reported as warning.
-* provides a function that allows to specify tests for which test results of information are reported as error.
+- satisfies the "Viewer" conformance profile.
+- provides an interpretation view for each life cycle event that additionally answers:
+  1. at what date the event occurs.
+  2. what lifecycle state changes at that date.
+  3. which actions are needed.
+  
+  > For this specification, the first two answers are directly derived from property semantics and their values.
+  > The third answer (needed actions) is not explicitly represented by a dedicated EoX Core property and therefore
+  > requires a defined action mapping by specification, profile, implementation, or deployment policy.
 
-A OpenEoX Core Full Validator MAY provide an additional function to only run one or more selected guidance tests.
+- still provides the date and change interpretation, if no action mapping is available.
 
-### 9.1.7 Conformance Clause 7: OpenEoX Core Library <a id='conformance-clause-7-openeox-core-library'></a>
+The Viewer Recommending Actions SHOULD:
 
-A library satisfies the "OpenEoX Core Library" conformance profile if the library:
+- indicate that the action is not specified by this specification, if no action mapping is available.
 
-* implements all elements as data structures conforming to the syntax and semantics defined in sections
+- use the following action mapping as default:
+
+  - EoS: Product can no longer be ordered from vendor sales channels.
+    _Recommended action_: evaluate and initiate replacement procurement plans for successor offerings.
+  - EoSSec: Vendor no longer commits to security remediations.
+    _Recommended action_: complete upgrade or migration to a supported product version and apply risk treatment until migration is complete.
+  - EoL: All vendor support ends.
+    _Recommended action_: complete replacement or decommissioning of affected deployments.
+
+An Viewer Recommending Actions MAY use different action mappings or expand on the recommended actions.  
+
+### 9.1.6 Conformance Clause 6: Validator Basic <a id='conformance-clause-6-validator-basic'></a>
+
+A program satisfies the "Validator Basic" conformance profile if the program:
+
+- reads JSON objects and performs a check against the JSON schema.
+- performs all mandatory tests as given in section [7.1](#mandatory-tests).
+- does not change the EoX Core Information.
+
+A Validator Basic MAY provide one or more additional functions:
+
+- Only run one or more selected mandatory tests.
+- Apply quick fixes as specified in the standard.
+- Apply additional quick fixes as implemented by the vendor.
+
+### 9.1.7 Conformance Clause 7: Validator Extended <a id='conformance-clause-7-validator-extended'></a>
+
+A Validator Basic satisfies the "Validator Extended" conformance profile if the Validator Basic:
+
+- satisfies the "Validator Basic" conformance profile.
+- additionally performs all recommended tests as given in section [7.2](#recommended-tests).
+- provides a function that allows to specify tests for which test results of warning are reported as error.
+
+A Validator Extended MAY provide an additional function to only run one or more selected recommended tests.
+
+### 9.1.8 Conformance Clause 8: Validator Full <a id='conformance-clause-8-validator-full'></a>
+
+A Validator Extended satisfies the "Validator Full" conformance profile if the Validator Extended:
+
+- satisfies the "Validator Extended" conformance profile.
+- additionally performs all guidance tests as given in section [7.3](#informative-tests).
+- provides a function that allows to specify tests for which test results of information are reported as warning.
+- provides a function that allows to specify tests for which test results of information are reported as error.
+
+A Validator Full MAY provide an additional function to only run one or more selected guidance tests.
+
+### 9.1.9 Conformance Clause 9: Library <a id='conformance-clause-9-library'></a>
+
+A library satisfies the "Library" conformance profile if the library:
+
+- implements all elements as data structures conforming to the syntax and semantics defined in sections
   [4.1.5](#format-validation), [4.1.6](#date-and-time) and [6](#schema-elements).
-* checks all elements according to the patterns provided in the JSON schema.
-* has a function that reads OpenEoX Core Information into the data structure from a
-  * file system.
-  * URL.
-  * data stream.
-* provides function for sorting the keys and sorts the keys automatically on output.
-* has a function that outputs the data structure as OpenEoX Core Information
-  * on the file system.
-  * as string.
-  * into a data stream.
+- checks all elements according to the patterns provided in the JSON schema.
+- has a function that reads EoX Core Information into the data structure from a
+  - file system.
+  - URL.
+  - data stream.
+- provides function for sorting the keys and sorts the keys automatically on output.
+- has a function that outputs the data structure as EoX Core Information
+  - on the file system.
+  - as string.
+  - into a data stream.
 
 The library MAY implement an option to retrieve the keys unsorted.
 
-### 9.1.8 Conformance Clause 8: OpenEoX Core Library with Basic Validation <a id='conformance-clause-8-openeox-core-library-with-basic-validation'></a>
--1
-A OpenEoX Core Library satisfies the "OpenEoX Core Library with Basic Validation" conformance profile if the OpenEoX Core Library:
+### 9.1.10 Conformance Clause 10: Library with Basic Validation <a id='conformance-clause-10-library-with-basic-validation'></a>
 
-* satisfies the "OpenEoX Core Library" conformance profile.
-* satisfies the "OpenEoX Core Basic Validator" conformance profile.
-* validates the OpenEoX Core Information before output according to the "OpenEoX Core Basic Validator" and
+A Library satisfies the "Library with Basic Validation" conformance profile if the Library:
+
+- satisfies the "Library" conformance profile.
+- satisfies the "Validator Basic" conformance profile.
+- validates the EoX Core Information before output according to the "Validator Basic" and
   presents the validation result accordingly.
-* provide a function to validate the data structure in its current state according to the "OpenEoX Core Basic Validator"
+- provide a function to validate the data structure in its current state according to the "Validator Basic"
   and presents the validation result accordingly.
 
-A OpenEoX Core Library does not satisfies the "OpenEoX Core Library with Basic Validation" conformance profile if the OpenEoX Core
-Library uses an external library or program for the "OpenEoX Core Basic Validator" part and does not enforce its presence.
+A Library does not satisfies the "Library with Basic Validation" conformance profile if the EoX Core
+Library uses an external library or program for the "Validator Basic" part and does not enforce its presence.
 
-### 9.1.9 Conformance Clause 9: OpenEoX Core Library with Extended Validation <a id='conformance-clause-9-openeox-core-library-with-extended-validation'></a>
+### 9.1.11 Conformance Clause 11: Library with Extended Validation <a id='conformance-clause-11-library-with-extended-validation'></a>
 
-A OpenEoX Core Library satisfies the "OpenEoX Core Library with Extended Validation" conformance profile if the OpenEoX Core Library:
+A Library satisfies the "Library with Extended Validation" conformance profile if the Library:
 
-* satisfies the "OpenEoX Core Library" conformance profile.
-* satisfies the "OpenEoX Core Extended Validator" conformance profile.
-* validates the OpenEoX Core Information before output according to the "OpenEoX Core Extended Validator" and
+- satisfies the "Library" conformance profile.
+- satisfies the "Validator Extended" conformance profile.
+- validates the EoX Core Information before output according to the "Validator Extended" and
   presents the validation result accordingly.
-* provide a function to validate the data structure in its current state according to the "OpenEoX Core Extended Validator"
+- provide a function to validate the data structure in its current state according to the "Validator Extended"
   and presents the validation result accordingly.
 
-A OpenEoX Core Library does not satisfies the "OpenEoX Core Library with Extended Validation" conformance profile if the OpenEoX Core
-Library uses an external library or program for the "OpenEoX Core Extended Validator" part and does not enforce its presence.
+A Library does not satisfies the "Library with Extended Validation" conformance profile if the EoX Core
+Library uses an external library or program for the "Validator Extended" part and does not enforce its presence.
 
-### 9.1.10 Conformance Clause 10: OpenEoX Core Library with Full Validation <a id='conformance-clause-10-openeox-core-library-with-full-validation'></a>
+### 9.1.12 Conformance Clause 12: Library with Full Validation <a id='conformance-clause-12-library-with-full-validation'></a>
 
-A OpenEoX Core Library satisfies the "OpenEoX Core Library with Extended Validation" conformance profile if the OpenEoX Core Library:
+A Library satisfies the "Library with Extended Validation" conformance profile if the Library:
 
-* satisfies the "OpenEoX Core Library" conformance profile.
-* satisfies the "OpenEoX Core Full Validator" conformance profile.
-* validates the OpenEoX Core Information before output according to the "OpenEoX Core Full Validator" and
+- satisfies the "Library" conformance profile.
+- satisfies the "Validator Full" conformance profile.
+- validates the EoX Core Information before output according to the "Validator Full" and
   presents the validation result accordingly.
-* provide a function to validate the data structure in its current state according to the "OpenEoX Core Full Validator" and
+- provide a function to validate the data structure in its current state according to the "Validator Full" and
   presents the validation result accordingly.
 
-A OpenEoX Core Library does not satisfies the "OpenEoX Core Library with Full Validation" conformance profile if the OpenEoX Core
-Library uses an external library or program for the "OpenEoX Core Full Validator" part and does not enforce its presence.
+A Library does not satisfies the "Library with Full Validation" conformance profile if the EoX Core
+Library uses an external library or program for the "Validator Full" part and does not enforce its presence.
 
-### 9.1.11 Conformance Clause 11: OpenEoX Core Differ <a id='conformance-clause-11-openeox-core-differ'></a>
+### 9.1.13 Conformance Clause 13: Differ <a id='conformance-clause-13-differ'></a>
 
-A program satisfies the "OpenEoX Core Differ" conformance profile if the program:
+A program satisfies the "Differ" conformance profile if the program:
 
-* satisfies the "OpenEoX Core Consumer" conformance profile.
-* calculates the difference between two OpenEoX Core Information JSON Objects and presents it as JSON Diff.
+- satisfies the "Consumer" conformance profile.
+- calculates the difference between two EoX Core Information JSON Objects and presents it as JSON Diff.
 
-A OpenEoX Core Differ MAY choose to make that information also available in other data formats.
+A Differ MAY choose to make that information also available in other data formats.
 
-### 9.1.12 Conformance Clause 12: OpenEoX Core Comparator <a id='conformance-clause-12-openeox-core-comparator'></a>
+### 9.1.14 Conformance Clause 14: Comparator <a id='conformance-clause-14-comparator'></a>
 
-A program satisfies the "OpenEoX Core Comparator" conformance profile if the program:
+A program satisfies the "Comparator" conformance profile if the program:
 
-* satisfies the "OpenEoX Core Consumer" conformance profile.
-* provides a function to compares two OpenEoX Core Information Objects `a` and `b` based on their `last_updated` value and returns:
-  * `-1` if `a["last_updated"] < b["last_updated"]`
-  * `0` if `a["last_updated"] = b["last_updated"]`
-  * `1` if `a["last_updated"] > b["last_updated"]`
-* provides a function to compares two OpenEoX Core Information Objects `a` and `b` based on their `last_updated` value and returns:
-  * `b` if `a["last_updated"] < b["last_updated"]`
-  * `a` if `a["last_updated"] = b["last_updated"]`
-  * `a` if `a["last_updated"] > b["last_updated"]`
-* takes timezones into account.
+- satisfies the "Consumer" conformance profile.
+- provides a function to compares two EoX Core Information Objects `a` and `b` based on their `last_updated` value and returns:
+  - `-1` if `a["last_updated"] < b["last_updated"]`
+  - `0` if `a["last_updated"] = b["last_updated"]`
+  - `1` if `a["last_updated"] > b["last_updated"]`
+- provides a function to compares two EoX Core Information Objects `a` and `b` based on their `last_updated` value and returns:
+  - `b` if `a["last_updated"] < b["last_updated"]`
+  - `a` if `a["last_updated"] = b["last_updated"]`
+  - `a` if `a["last_updated"] > b["last_updated"]`
+- takes timezones into account.
 
-A OpenEoX Core Comparator MAY choose to make that information also available in other data formats.
+A Comparator MAY choose to make that information also available in other data formats.
 
-### 9.1.13 Conformance Clause 13: OpenEoX Core Sorter <a id='conformance-clause-13-openeox-core-sorter'></a>
+### 9.1.15 Conformance Clause 15: Sorter <a id='conformance-clause-15-sorter'></a>
 
-A program satisfies the "OpenEoX Core Sorter" conformance profile if the program:
+A program satisfies the "Sorter" conformance profile if the program:
 
-* satisfies the "OpenEoX Core Consumer" conformance profile.
-* provides a function to sort an arbitrary number of OpenEoX Core Information Objects `last_updated` value with that value descending (default).
-* provides a function to sort an arbitrary number of OpenEoX Core Information Objects `last_updated` value with that value ascending.
-* takes timezones into account.
+- satisfies the "Consumer" conformance profile.
+- provides a function to sort an arbitrary number of EoX Core Information Objects `last_updated` value with that value descending (default).
+- provides a function to sort an arbitrary number of EoX Core Information Objects `last_updated` value with that value ascending.
+- takes timezones into account.
 
-A OpenEoX Core Sorter MAY choose to make that information also available in other data formats.
+A Sorter MAY choose to make that information also available in other data formats.
 
-### 9.1.14 Conformance Clause 14: OpenEoX Core Merger <a id='conformance-clause-14-openeox-core-merger'></a>
+### 9.1.16 Conformance Clause 16: Merger <a id='conformance-clause-16-merger'></a>
 
-A program satisfies the "OpenEoX Core Merger" conformance profile if the program:
+A program satisfies the "Merger" conformance profile if the program:
 
-* satisfies the "OpenEoX Core Consumer" conformance profile.
-* provides a function to merge OpenEoX Core Information into a single OpenEoX Core Information Object by overwriting all old values
-  of keys present in newer OpenEoX Core Information Objects with the values from newer objects.
+- satisfies the "Consumer" conformance profile.
+- provides a function to merge EoX Core Information into a single EoX Core Information Object by overwriting all old values
+  of keys present in newer EoX Core Information Objects with the values from newer objects.
 
   > This includes the value of `last_updated`.
 
-* provides a function to merge OpenEoX Core Information into a single OpenEoX Core Information Object by overwriting all old values
-  of keys present in newer OpenEoX Core Information Objects with the values from newer objects but treating `tba` as not present during
+- provides a function to merge EoX Core Information into a single EoX Core Information Object by overwriting all old values
+  of keys present in newer EoX Core Information Objects with the values from newer objects but treating `tba` as not present during
   the overwrite process.
 
   > This includes the value of `last_updated`.
   > Ignoring `tba` while overwriting ensures that a date value is never overwritten by `tba`.
 
-* provides a function to merge OpenEoX Core Information into a single OpenEoX Core Information Object by taking the newest as base
-  and iterative appending keys that are not present in that object while iterating over the OpenEoX Core Information from newest to oldest.
+- provides a function to merge EoX Core Information into a single EoX Core Information Object by taking the newest as base
+  and iterative appending keys that are not present in that object while iterating over the EoX Core Information from newest to oldest.
 
   > As `last_updated` is a required field, it is not changed during the process.
   > Values of keys that are inserted are never changed in that process.
 
-* takes timezones into account.
+- takes timezones into account.
 
 A program MAY implement other algorithms than defined here, if and only if, the results are guaranteed to be the same.
 
-A OpenEoX Core Merger MAY choose to make that information also available in other data formats.
+A Merger MAY choose to make that information also available in other data formats.
 
--------
+---
 
 
-# Annex A License, Document Status and Notices <a id='annex-a'></a>
+# Annex A. License, Document Status and Notices <a id='annex-a'></a>
 
 (This annex forms an integral part of this Specification.)
 
 
-## A.1. Document Status <a id='document-status'></a>
+## A.1 Document Status <a id='document-status'></a>
 
 This document was last revised or approved by the OASIS OpenEoX TC on the above date. The level of approval is also listed above. Check the "Latest version" location noted above for possible later revisions of this document. Any other numbered Versions and other technical work produced by the Technical Committee (TC) are listed at <https://groups.oasis-open.org/communities/tc-community-home2?CommunityKey=26350f39-9c7b-4bf2-a422-018dc7d3f5aa>.
 
@@ -1132,7 +1232,7 @@ TC members should send comments on this document to the TC's email list. Others 
 NOTE: any machine-readable content (Computer Language Definitions) declared Normative for this Work Product is provided in separate plain text files. In the event of a discrepancy between any such plain text file and display content in the Work Product's prose narrative document(s), the content in the separate plain text file prevails.
 
 
-## A.2. License and Notices <a id='license-and-notices'></a>
+## A.2 License and Notices <a id='license-and-notices'></a>
 
 <!-- Required section. Do not modify. -->
 
@@ -1158,9 +1258,10 @@ OASIS takes no position regarding the validity or scope of any intellectual prop
 
 The name "OASIS" is a trademark of OASIS, the owner and developer of this document, and should be used only to refer to the organization and its official outputs. OASIS welcomes reference to, and implementation and use of, its documents, while reserving the right to enforce its marks against misleading uses. Please see [https://www.oasis-open.org/policies-guidelines/trademark/](https://www.oasis-open.org/policies-guidelines/trademark/) for guidance.
 
--------
+---
 
-# Annex B References <a id='references'></a>
+
+# Annex B. References <a id='references'></a>
 
 (This annex forms an integral part of this Specification.)
 
@@ -1168,11 +1269,13 @@ This section contains the normative and informative references that are used in 
 
 Normative references are specific (identified by date of publication and/or edition number or version number) and Informative references are either specific or non-specific. For specific references, only the cited version applies. For non-specific references, the latest version of the reference document (including any amendments) applies. While any hyperlinks included in this section were valid at the time of publication, OASIS cannot guarantee their long term validity.
 
+
 ## B.1 Normative References <a id='normative-references'></a>
 
 The following documents are referenced in such a way that some or all of their content constitutes requirements of this document.
 
-**\[**<span id="ECMA-262" class="anchor"></span>**ECMA-262\]** _ECMAScript® 2024 Language Specification_, ECMA-262, 15th edition, June 2024, <https://262.ecma-international.org/15.0/>
+
+**\[**<span id="ECMA-262" class="anchor"></span>**ECMA-262\]** _ECMAScript® 2024 Language Specification_, ECMA-262, 15th edition, June 2024, <https://262.ecma-international.org/15.0/>.
 
 **\[**<span id="ISO8601-1" class="anchor"></span>**ISO8601-1\]** _Date and time — Representations for information interchangePart 1: Basic rules_, International Standard, ISO 8601-1:2019(E), February 25, 2019, <https://www.iso.org/standard/70907.html>.
 
@@ -1202,13 +1305,16 @@ The following documents are referenced in such a way that some or all of their c
 
 **\[**<span id="SPDX301" class="anchor"></span>**SPDX301\]** _The System Package Data Exchange® (SPDX®) Specification Version 3.0.1_, Linux Foundation and its Contributors, 2024, <https://spdx.github.io/spdx-spec/>.
 
+
 ## B.2 Informative References <a id='informative-references'></a>
 
 The following referenced documents are not required for the application of this document but may assist the reader with regard to a particular subject area.
 
+
 **\[**<span id="CSAF-v2.1" class="anchor"></span>**CSAF-v2.1\]** _Common Security Advisory Framework Version 2.1_. Edited by Stefan Hagen, and Thomas Schmidt. 28 May 2025. OASIS Committee Specification Draft 01. https://docs.oasis-open.org/csaf/csaf/v2.1/csd01/csaf-v2.1-csd01.html. Latest stage: https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html.
 
-# Appendix 1 Acknowledgments <a id='acknowledgments'></a>
+
+# Appendix 1. Acknowledgments <a id='acknowledgments'></a>
 
 (This appendix does not form an integral part of this Specification and is informational.)
 
@@ -1218,48 +1324,42 @@ The following individuals were members of the OASIS OpenEoX Technical Committee 
 
 The following individuals have had significant leadership positions during the development of this document, not just this version of the document, and they are gratefully acknowledged:
 
-* Chairs:
-  * Co-Chair, Justin Murphy (justin.murphy@mail.cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov)
-  * Co-Chair, Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/)
+- Chairs:
+  - Co-Chair, Justin Murphy (justin.murphy@cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov)
+  - Co-Chair, Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/)
 
-* Secretaries:
-  * Secretary, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
+- Secretaries:
+  - Secretary, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
 
-* Editors
-  * Editor, Jautau White (jaywhite@microsoft.com), Microsoft Corporation
-  * Editor, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
-  * Editor, Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Security (BSI) Germany](https://www.bsi.bund.de/)
+- Editors
+  - Editor, Jautau White (jaywhite@microsoft.com), [Microsoft Corporation](https://microsoft.com/)
+  - Editor, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
+  - Editor, Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Security (BSI) Germany](https://www.bsi.bund.de/)
 
 ## Special Thanks <a id='special-thanks'></a>
 
 The following individuals have made substantial contributions to this document, not just this version of the document, and their contributions are gratefully acknowledged:
 
-tbd
+- \< Will be filled in at CS01 \>
 
 ## Participants <a id='participants'></a>
 
 The following individuals were members of this committee during the creation of this document, not just this version of the document, and their contributions are gratefully acknowledged:
 
-tbd
+- \< Will be filled in at CS01 \>
 
--------
+---
 
-# Appendix 2 Changes From Previous Version <a id='changes-from-previous-version'></a>
+
+# Appendix 2. Changes From Previous Version <a id='changes-from-previous-version'></a>
 
 (This appendix does not form an integral part of this Specification and is informational.)
 
 N/A.
 
-##  Revision History <a id='revision-history'></a>
 
-| Revision                     | Date       | Editor                                         | Changes Made                      |
-|:-----------------------------|:-----------|:-----------------------------------------------|:----------------------------------|
-| eox-core-v1.0-wd20250716-dev | 2025-07-16 | Jautau White, Stefan Hagen, and Thomas Schmidt | Preparing initial Editor Revision |
-| eox-core-v1.0-wd20250820-dev | 2025-08-20 | Jautau White, Stefan Hagen, and Thomas Schmidt | Editor Revision with first structure |
-| eox-core-v1.0-wd20251119-dev | 2025-11-19 | Jautau White, Stefan Hagen, and Thomas Schmidt | Editor Revision for TC review     |
-| eox-core-v1.0-wd20260121-dev | 2026-01-21 | Jautau White, Stefan Hagen, and Thomas Schmidt | Editor Revision for TC review     |
-| eox-core-v1.0-wd20260218-dev | 2026-02-18 | Jautau White, Stefan Hagen, and Thomas Schmidt | Editor Revision for TC review     |
+## Revision History <a id='revision-history'></a>
 
--------
+Revision tracking is publicly available in the [version control system](https://github.com/oasis-tcs/openeox/commits/main).
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+---

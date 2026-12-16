@@ -1,13 +1,5 @@
-<!--
----
-toc:
-  auto: false
-  label: License and Notices
-  enumerate: A.2.
----
--->
 
-## License and Notices
+## A.2 License and Notices
 
 <!-- Required section. Do not modify. -->
 
@@ -33,4 +25,4 @@ OASIS takes no position regarding the validity or scope of any intellectual prop
 
 The name "OASIS" is a trademark of OASIS, the owner and developer of this document, and should be used only to refer to the organization and its official outputs. OASIS welcomes reference to, and implementation and use of, its documents, while reserving the right to enforce its marks against misleading uses. Please see [https://www.oasis-open.org/policies-guidelines/trademark/](https://www.oasis-open.org/policies-guidelines/trademark/) for guidance.
 
--------
+---

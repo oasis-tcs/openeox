@@ -1,25 +1,27 @@
 
-![OASIS Logo](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
+![](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
 
--------
+---
 
 # OpenEoX Core Schema Version 1.0
 
-## Committee Specification Draft 01
+## Committee Specification Draft 02
 
-## 18 February 2026
+## 16 December 2026
 
-### This Version
+### This Stage
+
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.md (Authoritative) \
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.html \
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.pdf
+
+### Previous Stage
 
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.md (Authoritative) \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.html \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.pdf
 
-### Previous Version
-
-N/A
-
-### Latest Version
+### Latest Stage
 
 https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.md (Authoritative) \
 https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.html \
@@ -30,8 +32,9 @@ https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.pdf
 [OASIS OpenEoX TC](https://www.oasis-open.org/tc-openeox/)
 
 ### Chairs
-Justin Murphy (justin.murphy@mail.cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov) \
-Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/) \
+
+Justin Murphy (justin.murphy@cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov) \
+Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/)
 
 ### Secretaries
 
@@ -39,7 +42,7 @@ Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
 
 ### Editors
 
-Jautau White (jaywhite@microsoft.com), Microsoft Corporation \
+Jautau White (jaywhite@microsoft.com), [Microsoft Corporation](https://microsoft.com/) \
 Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/) \
 Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Security (BSI) Germany](https://www.bsi.bund.de/)
 
@@ -47,21 +50,20 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Sec
 
 This prose specification is one component of a Work Product that also includes:
 
-* OpenEoX Core JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/eox-core.json. \
-Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json.
-* OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
+- OpenEoX Core JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/core.json. \
+Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json.
+- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
 ### Declared JSON namespaces
 
-* [https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json](https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json)
-* [https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json](https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json)
+- <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json>
+- <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json>
 
 ### Abstract
 
-The OpenEoX Core Schema defines the core schema for the OpenEoX unified machine-readable approach to
-managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and
-End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.
+The OpenEoX Core Schema defines the core schema for the OpenEoX unified machine-readable approach to managing and sharing General Availability (GA),
+End-of-Sales (EoS), End-of-Life (EoL), and End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.
 
 ### Citation Format
 
@@ -71,9 +73,9 @@ When referencing this document, the following citation format should be used:
 
 _OpenEoX Core Schema Version 1.0_.
 Edited by Jautau White, Stefan Hagen, and Thomas Schmidt.
-18 February 2026.
-OASIS Committee Specification Draft 01.
-https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/eox-core-v1.0-csd01.html.\
+16 December 2026.
+OASIS Committee Specification Draft 02.
+https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/eox-core-v1.0-csd02.html. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/eox-core-v1.0.html
 
 ### Related Work
