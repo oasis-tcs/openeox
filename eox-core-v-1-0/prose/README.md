@@ -1,20 +1,38 @@
-# The EoX-CORE v1.0 Prose Folder
+# The OpenEoX Core v1.0 Prose Folder
 
-This place offers access to the editable sources of the v1.0 EoX-CORE specification (to be).
+This folder holds the editorial sources and versioned delivery items for the OpenEoX Core v1.0 specification.
 
-In the `share` folder, there are the user facing delivery items that offer layout and navigation
-optimized for online viewing per
+| Subfolder | Purpose                                                                               |
+|:----------|:--------------------------------------------------------------------------------------|
+| `edit/`   | Authoring workspace — sources, configuration, and build tooling; see `edit/README.md` |
+| `share/`  | Versioned delivery items built from `edit/`; see `share/README.md`                    |
+| `media/`  | The OASIS logo as image and as data URL                                               |
 
-- a typical web interface of a version control server (like Codeberg, GitHub, GitLab, or SourceHut) - the Markdown file
-- any typical browser (like Brave, Chrome, Edge, Firefox, or Safari) - the HTML file
+## Delivery formats
 
-Inside the `edit` folder we build these delivery items from the source files (also in Markdown format, but
-split by concerns, verifiable per syntax, and offering clean structural constructs for definition lists etc.
-instead of the specific idioms mixed in for ease of use in specific reading tools).
+We build four delivery channels from the same source:
 
-The `share/eox-core-v1.0-draft.md` file is generated from the source files below `edit/src/` as collected per `edit/etc/bind.txt` through
-the `edit/bin/volatile.py` script.
+- **GFM+** (`eox-core-v1.0-draft.md`) — optimised for reading on version-control web interfaces
+  (Codeberg, GitHub, GitLab, SourceHut, …)
+- **HTML** (`eox-core-v1.0-draft.html`) — standalone file for any browser
+- **PDF** (`eox-core-v1.0-draft.pdf`) — compiled via typst
+- **IR** (`eox-core-v1.0-draft.ir.json`) — nide's channel-neutral internal representation;
+  useful for tooling and diffing
 
-To generate the Markdown version and the HTML user facing delivery item simply call `make` inside the edit folder.
+To build all channels from scratch, pass the quality gate, and verify the manifest, run from `edit/`:
 
-To generate the PDF (experimental) file, call `make render-pdf` in the edit folder.
+    make release
+
+To build incrementally:
+
+    make gfm-plus   # GFM+ and IR
+    make html       # HTML (implies gfm-plus)
+    make pdf        # PDF + typst source + checksums
+    make render     # html and pdf, no cleaning, no gates
+
+To check document completeness against the editorial rules:
+
+    make quality    # per-rule PASS/FAIL/NA report (reads etc/rules/spec.rules.yaml)
+
+Execution of any target that uses non-standard tools will verify the tools are available.
+If an essential tool is missing, make aborts with a message describing what is needed and how to install it.
