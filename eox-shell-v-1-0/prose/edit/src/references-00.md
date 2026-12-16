@@ -1,6 +1,4 @@
-\newpage
-
-# Annex B References
+# Annex B. References
 
 (This annex forms an integral part of this Specification.)
 

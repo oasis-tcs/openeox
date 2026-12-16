@@ -1,69 +1,70 @@
 
-![OASIS Logo](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
+![](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
 
--------
+---
 
-# OpenEoX Shell Schema Version 1.0
+# OpenEoX Shell Schema Version 1.0<a id='openeox-shell-schema-version-1-0'></a>
 
-## Committee Specification Draft 01
+## Committee Specification Draft 01<a id='committee-specification-draft-01'></a>
 
-## 15 March 2026
+## 15 March 2026<a id='15-march-2026'></a>
 
-### This Version
+### This Stage<a id='this-stage'></a>
 
 https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/eox-shell-v1.0-csd01.md (Authoritative) \
 https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/eox-shell-v1.0-csd01.html \
 https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/eox-shell-v1.0-csd01.pdf
 
-### Previous Version
+### Previous Stage<a id='previous-stage'></a>
 
 N/A
 
-### Latest Version
+### Latest Stage<a id='latest-stage'></a>
 
 https://docs.oasis-open.org/openeox/eox-shell/v1.0/eox-shell-v1.0.md (Authoritative) \
 https://docs.oasis-open.org/openeox/eox-shell/v1.0/eox-shell-v1.0.html \
 https://docs.oasis-open.org/openeox/eox-shell/v1.0/eox-shell-v1.0.pdf
 
-### Technical Committee
+### Technical Committee<a id='technical-committee'></a>
 
 [OASIS OpenEoX TC](https://www.oasis-open.org/tc-openeox/)
 
-### Chairs
-Justin Murphy (justin.murphy@mail.cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov) \
-Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/) \
+### Chairs<a id='chairs'></a>
 
-### Secretaries
+Justin Murphy (justin.murphy@cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov) \
+Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/)
+
+### Secretaries<a id='secretaries'></a>
 
 Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
 
-### Editors
+### Editors<a id='editors'></a>
 
-Jautau White (jaywhite@microsoft.com), Microsoft Corporation \
+Jautau White (jaywhite@microsoft.com), [Microsoft Corporation](https://microsoft.com/) \
 Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/) \
 Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Security (BSI) Germany](https://www.bsi.bund.de/)
 
-### Additional Artifacts
+### Additional Artifacts<a id='additional-artifacts'></a>
 
 This prose specification is one component of a Work Product that also includes:
 
-* OpenEoX SHell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/eox-shell.json. \
+- OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/eox-shell.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json.
-* OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
+- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
-### Declared JSON namespaces
+### Declared JSON namespaces<a id='declared-json-namespaces'></a>
 
-* [https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json](https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json)
-* [https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json](https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json)
+- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json>
+- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json>
 
-### Abstract
+### Abstract<a id='abstract'></a>
 
 The OpenEoX Shell Schema defines the shell schemata for the OpenEoX unified machine-readable approach to
 managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and
 End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.
 
-### Citation Format
+### Citation Format<a id='citation-format'></a>
 
 When referencing this document, the following citation format should be used:
 
@@ -73,10 +74,10 @@ _OpenEoX Shell Schema Version 1.0_.
 Edited by Jautau White, Stefan Hagen, and Thomas Schmidt.
 15 March 2026.
 OASIS Committee Specification Draft 01.
-https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/eox-shell-v1.0-csd01.html.\
+https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/eox-shell-v1.0-csd01.html. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/eox-shell-v1.0.html
 
-### Related Work
+### Related Work<a id='related-work'></a>
 
 This document replaces or supersedes:
 
@@ -86,7 +87,7 @@ This document is related to:
 
 N/A
 
-## License, Document Status, and Notices
+## License, Document Status, and Notices<a id='license-document-status-and-notices'></a>
 
 Copyright &copy; OASIS Open 2026. All Rights Reserved.
 
@@ -142,130 +143,159 @@ which contains the License, Document Status and Notices.
 9. [Conformance](#conformance)  
 	9.1 [Conformance Targets](#conformance-targets)  
 		9.1.1 [Conformance Clause 1: TBC](#conformance-clause-1-tbc)  
-Annex A [License, Document Status and Notices](#annex-a)  
-	A.1. [Document Status](#document-status)  
-	A.2. [License and Notices](#license-and-notices)  
-Annex B [References](#references)  
-	B.1. [Normative References](#normative-references)  
-	B.2. [Informative References](#informative-references)  
-Appendix 1 [Acknowledgments](#acknowledgments)  
+
+Annex A. [License, Document Status and Notices](#annex-a)  
+	A.1 [Document Status](#document-status)  
+	A.2 [License and Notices](#license-and-notices)  
+Annex B. [References](#references)  
+	B.1 [Normative References](#normative-references)  
+	B.2 [Informative References](#informative-references)  
+Appendix 1. [Acknowledgments](#acknowledgments)  
 	 [Leadership](#leadership)  
 	 [Special Thanks](#special-thanks)  
 	 [Participants](#participants)  
-Appendix 2 [Changes From Previous Version](#changes-from-previous-version)  
+Appendix 2. [Changes From Previous Version](#changes-from-previous-version)  
 	 [Revision History](#revision-history)  
+
+
 -------
 
-# 1. Scope <a id='scope'></a>
+# 1. Scope<a id='scope'></a>
 
 TBC
 
--------
+---
 
-# 2. Definitions and Acronyms <a id='definitions-and-acronyms'></a>
+# 2. Definitions and Acronyms<a id='definitions-and-acronyms'></a>
 
-## 2.1 Abbreviations and Acronyms <a id='abbreviations-and-acronyms'></a>
+## 2.1 Abbreviations and Acronyms<a id='abbreviations-and-acronyms'></a>
 
 This document uses the following abbreviations and acronyms:
 
-* EoL: End-of-Life.  
-* EoS: End-of-Sales.  
-* EoSSec: End-of-Security-Support.
-* EoX: End-of-X.
-* GA: General Availability.
+- EoL: End-of-Life.  
+- EoS: End-of-Sales.  
+- EoSSec: End-of-Security-Support.
+- EoX: End-of-X.
+- GA: General Availability.
 
-------
+---
 
-## 2.2 Definitions <a id='definitions'></a>
+## 2.2 Definitions<a id='definitions'></a>
 
-### 2.2.1 Terms Defined Elsewhere <a id='terms-defined-elsewhere'></a>
+### 2.2.1 Terms Defined Elsewhere<a id='terms-defined-elsewhere'></a>
 
 This document uses the following terms defined elsewhere:
 
-<dl>
-  <dt id="def;embedded-link-csaf-v2-1">Embedded Link [CSAF-v2.1]</dt>
-  <dd>syntactic construct which enables a message string to refer to a location mentioned in the document.</dd>
-  <dt id="def;empty-array-csaf-v2-1">Empty Array: [CSAF-v2.1]</dt>
-  <dd>array that contains no elements, and so has a length of zero.</dd>
-  <dt id="def;empty-object-csaf-v2-1">Empty Object [CSAF-v2.1]</dt>
-  <dd>object that contains no properties.</dd>
-  <dt id="def;empty-string-csaf-v2-1">Empty String [CSAF-v2.1]</dt>
-  <dd>string that contains no characters, and so has a length of zero.</dd>
-  <dt id="def;end-user-csaf-v2-1">(End) User [CSAF-v2.1]</dt>
-  <dd>person who uses the information in a document to investigate, triage, or resolve results.</dd>
-  <dt id="def;product-csaf-v2-1">Product [CSAF-v2.1]</dt>
-  <dd>is any deliverable (e.g. software, hardware, specification, or service) which can be referred to with a name.
-      This applies regardless of the origin, the license model, or the mode of distribution of the deliverable.</dd>
-  <dt id="def;property-csaf-v2-1">Property [CSAF-v2.1]</dt>
-  <dd>attribute of an object consisting of a name and a value associated with the name.</dd>
-  <dt id="def;triage-csaf-v2-1">Triage [CSAF-v2.1]</dt>
-  <dd>decide whether a result indicates a problem that needs to be corrected.</dd>
-  <dt id="def;user-csaf-v2-1">User [CSAF-v2.1]</dt>
-  <dd>see end user.</dd>
-  <dt id="def;vendor-csaf-v2-1">Vendor [CSAF-v2.1]</dt>
-  <dd>the community, individual, or organization that created or maintains a product (including open source software and hardware providers).</dd>
-  <dt id="def;white-space-csaf-v2-1">White Space [CSAF-v2.1]</dt>
-  <dd>code point used to improve text readability or token separation as defined in section 12.2 of <a href="#ECMA-262">cite</a>.</dd>
-</dl>
+Embedded Link [CSAF-v2.1]
+:    syntactic construct which enables a message string to refer to a location mentioned in the document.  
 
-### 2.2.2 Terms Defined in this Document <a id='terms-defined-in-this-document'></a>
+Empty Array: [CSAF-v2.1]
+:    array that contains no elements, and so has a length of zero.
+
+Empty Object [CSAF-v2.1]
+:    object that contains no properties.
+
+Empty String [CSAF-v2.1]
+:    string that contains no characters, and so has a length of zero.
+
+(End) User [CSAF-v2.1]
+:    person who uses the information in a document to investigate, triage, or resolve results.
+
+Product [CSAF-v2.1]
+:    is any deliverable (e.g. software, hardware, specification, or service) which can be referred to with a name.
+This applies regardless of the origin, the license model, or the mode of distribution of the deliverable.
+
+Property [CSAF-v2.1]
+:    attribute of an object consisting of a name and a value associated with the name.
+
+Triage [CSAF-v2.1]
+:    decide whether a result indicates a problem that needs to be corrected.
+
+User [CSAF-v2.1]
+:    see end user.
+
+Vendor [CSAF-v2.1]
+:    the community, individual, or organization that created or maintains a product (including open source software and hardware providers).
+
+White Space [CSAF-v2.1]
+:    code point used to improve text readability or token separation as defined in section 12.2 of \[[ECMA-262](#ECMA-262)\].
+
+### 2.2.2 Terms Defined in this Document<a id='terms-defined-in-this-document'></a>
 
 This document defines the following terms:
 
-<dl>
-  <dt id="def;end-of-life-eol">End-of-Life (EoL)</dt>
-  <dd>indicates the last day when the particular product (or the product version/release) is officially supported in any way by the vendor.</dd>
-  <dt id="def;end-of-sales-eos">End-of-Sales (EoS)</dt>
-  <dd>indicates the last day when a particular product (or the product version/release) may be ordered by customers from vendor sales channels.</dd>
-  <dt id="def;end-of-security-support-eossec">End-of-Security-Support (EoSSec)</dt>
-  <dd>indicates the last day when the vendor has committed to providing security remediations for the particular product (or the product version/release).</dd>
-  <dt id="def;general-availability-ga">General Availability (GA)</dt>
-  <dd>indicates the first day when the particular product (or the product version/release) is officially launched and made accessible to the general public or through its intended distribution channels.</dd>
-  <dt id="def;product-life-cycle">Product Life Cycle</dt>
-  <dd>describes for a product type (software, hardware, managed service and other deliverables) the model it can be associated with.
-      It can contain definitions of various support models (different levels of maintenance) in association to the product versioning convention.</dd>
-  <dt id="def;openeox-core-basic-validator">OpenEoX Core Basic Validator</dt>
-  <dd>A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.</dd>
-  <dt id="def;openeox-core-comparator">OpenEoX Core Comparator</dt>
-  <dd>A program that compares OpenEoX Core Information and returns the newer one.</dd>
-  <dt id="def;openeox-core-consumer">OpenEoX Core Consumer</dt>
-  <dd>A program that reads and interprets OpenEoX Core Information.</dd>
-  <dt id="def;openeox-core-differ">OpenEoX Core Differ</dt>
-  <dd>A program that compares OpenEoX Core Information and calculates the changes.</dd>
-  <dt id="def;openeox-core-extended-validator">OpenEoX Core Extended Validator</dt>
-  <dd>A OpenEoX Core Basic Validator that additionally performs recommended tests.</dd>
-  <dt id="def;openeox-core-full-validator">OpenEoX Core Full Validator</dt>
-  <dd>A OpenEoX Core Extended Validator that additionally performs guidance tests.</dd>
-  <dt id="def;openeox-core-information">OpenEoX Core Information</dt>
-  <dd>An EoX information in the format defined by this document.</dd>
-  <dt id="def;openeox-core-library">OpenEoX Core Library</dt>
-  <dd>A library that implements OpenEoX Core data capabilities.</dd>
-  <dt id="def;openeox-core-library-with-basic-validation">OpenEoX Core Library with Basic Validation</dt>
-  <dd>A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Basic Validator".</dd>
-  <dt id="def;openeox-core-library-with-extended-validation">OpenEoX Core Library with Extended Validation</dt>
-  <dd>A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Extended Validator".</dd>
-  <dt id="def;openeox-core-library-with-full-validation">OpenEoX Core Library with Full Validation</dt>
-  <dd>A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Full Validator".</dd>
-  <dt id="def;openeox-core-merger">OpenEoX Core Merger</dt>
-  <dd>A program that combines OpenEoX Core Information.</dd>
-  <dt id="def;openeox-core-producer">OpenEoX Core Producer</dt>
-  <dd>A program which emits output in the OpenEoX Core format.</dd>
-  <dt id="def;openeox-core-sorter">OpenEoX Core Sorter</dt>
-  <dd>A program that sorts OpenEoX Core Information from newest to oldest or vice versa.</dd>
-  <dt id="def;redactable-property">Redactable Property</dt>
-  <dd>property that potentially contains sensitive information that a OpenEoX Producer might wish to redact.</dd>
-  <dt id="def;taxonomy">Taxonomy</dt>
-  <dd>classification of product life cycle stages into a set of categories.</dd>
-</dl>
+End-of-Life (EoL)
+:    indicates the last day when the particular product (or the product version/release) is officially supported in any way by the vendor.
 
-# 3. Document Conventions <a id='document-conventions'></a>
+End-of-Sales (EoS)
+:    indicates the last day when a particular product (or the product version/release) may be ordered by customers from vendor sales channels.
 
-## 3.1 Key Words <a id='key-words'></a>
+End-of-Security-Support (EoSSec)
+:    indicates the last day when the vendor has committed to providing security remediations for the particular product (or the product version/release).
+
+General Availability (GA)
+:    indicates the first day when the particular product (or the product version/release) is officially launched and made accessible to the general public or through its intended distribution channels.
+
+Product Life Cycle
+:    describes for a product type (software, hardware, managed service and other deliverables) the model it can be associated with.
+It can contain definitions of various support models (different levels of maintenance) in association to the product versioning convention.
+
+OpenEoX Core Basic Validator
+:    A program that reads a JSON object and checks it against the JSON schema and performs mandatory tests.
+
+OpenEoX Core Comparator
+:    A program that compares OpenEoX Core Information and returns the newer one.
+
+OpenEoX Core Consumer
+:    A program that reads and interprets OpenEoX Core Information.
+
+OpenEoX Core Differ
+:    A program that compares OpenEoX Core Information and calculates the changes.
+
+OpenEoX Core Extended Validator
+:    A OpenEoX Core Basic Validator that additionally performs recommended tests.
+
+OpenEoX Core Full Validator
+:    A OpenEoX Core Extended Validator that additionally performs guidance tests.
+
+OpenEoX Core Information
+:    An EoX information in the format defined by this document.
+
+OpenEoX Core Library
+:    A library that implements OpenEoX Core data capabilities.
+
+OpenEoX Core Library with Basic Validation
+:    A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Basic Validator".
+
+OpenEoX Core Library with Extended Validation
+:    A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Extended Validator".
+
+OpenEoX Core Library with Full Validation
+:    A OpenEoX Core Library that also satisfies the conformance target "OpenEoX Core Full Validator".
+
+OpenEoX Core Merger
+:    A program that combines OpenEoX Core Information.
+
+OpenEoX Core Producer
+:    A program which emits output in the OpenEoX Core format.
+
+OpenEoX Core Sorter
+:    A program that sorts OpenEoX Core Information from newest to oldest or vice versa.
+
+Redactable Property
+:    property that potentially contains sensitive information that a OpenEoX Producer might wish to redact.
+
+Taxonomy
+:    classification of product life cycle stages into a set of categories.
+
+# 3. Document Conventions<a id='document-conventions'></a>
+
+## 3.1 Key Words<a id='key-words'></a>
 
 The key words "**MUST**", "**MUST NOT**", "**REQUIRED**", "**SHALL**", "**SHALL NOT**", "**SHOULD**", "**SHOULD NOT**", "**RECOMMENDED**", "**NOT RECOMMENDED**", "**MAY**", and "**OPTIONAL**" in this document are to be interpreted as described in BCP 14 \[[RFC2119](#RFC2119)\] \[[RFC8174](#RFC8174)\] when,
 and only when, they appear in all capitals, as shown here.
 
-## 3.2 Typographical Conventions <a id='typographical-conventions'></a>
+## 3.2 Typographical Conventions<a id='typographical-conventions'></a>
 
 Keywords defined by this specification use this `monospaced` font.
 
@@ -288,21 +318,21 @@ All other text is normative unless otherwise labeled e.g. like the following inf
 > This is a pure informative comment that may be present, because the information conveyed is deemed useful advice or
 > common pitfalls learned from implementer or operator experience and often given including the rationale.
 
--------
+---
 
-# 4. Introduction <a id='introduction'></a>
+# 4. Introduction<a id='introduction'></a>
 
-## 4.1 Design Considerations <a id='design-considerations'></a>
+## 4.1 Design Considerations<a id='design-considerations'></a>
 
 The OpenEoX provides the vocabulary for exchanging standardized End-of-X (EoX) life cycle data for any product.
 This includes, but is not limited to hardware, software and specifications, as well as all supplier-consumer
 relationships, services and offerings.
 
-### 4.1.1 OpenEoX Architecture <a id='openeox-architecture'></a>
+### 4.1.1 OpenEoX Architecture<a id='openeox-architecture'></a>
 
 The OpenEoX standard is architected as a modular three-layer framework:
 
-#### 4.1.1.1 OpenEoX Core <a id='openeox-core'></a>
+#### 4.1.1.1 OpenEoX Core<a id='openeox-core'></a>
 
 The OpenEoX Core specification contains the fundamental EoX life cycle information elements and is
 designed to be imported by other standards or integrated directly into product responses.
@@ -319,7 +349,7 @@ Optionally, the standard also conveys additional life cycle events.
 The core information can be provided independently when the product context is available through
 other means, such as SNMP responses, HTTPS API responses.
 
-#### 4.1.1.2 OpenEoX Shell (this specification) <a id='openeox-shell-this-specification'></a>
+#### 4.1.1.2 OpenEoX Shell (this specification)<a id='openeox-shell-this-specification'></a>
 
 The OpenEoX Shell specification provides the binding mechanism that combines OpenEoX Core life cycle
 information to specific product identifications.
@@ -328,16 +358,16 @@ information for a specific product.
 The Shell forms the standalone mode in OpenEoX, enabling complete life cycle statements that can be
 processed independently without external context.
 
-#### 4.1.1.3 OpenEoX API <a id='openeox-api'></a>
+#### 4.1.1.3 OpenEoX API<a id='openeox-api'></a>
 
 The OpenEoX API specification addresses the distribution, discovery, and consumption of OpenEoX Core
 and Shell data across vendor ecosystems and consumer applications.
 The API specification defines standardized endpoints, query mechanisms, and data exchange patterns
 that enable automated integration.
 
-### 4.1.2 Design Principles <a id='design-principles'></a>
+### 4.1.2 Design Principles<a id='design-principles'></a>
 
-#### 4.1.2.1 Standardization and Interoperability <a id='standardization-and-interoperability'></a>
+#### 4.1.2.1 Standardization and Interoperability<a id='standardization-and-interoperability'></a>
 
 OpenEoX addresses the current industry challenge where vendors use proprietary, inconsistent formats
 for communicating life cycle information.
@@ -348,7 +378,7 @@ By establishing a common JSON-based format, OpenEoX enables:
 - Reduced operational overhead in managing multi-vendor environments
 - Enhanced accuracy in infrastructure life cycle planning
 
-#### 4.1.2.2 Security-First Approach <a id='security-first-approach'></a>
+#### 4.1.2.2 Security-First Approach<a id='security-first-approach'></a>
 
 Recognition that End-of-Security-Support represents a critical inflection point for infrastructure
 security has influenced the OpenEoX design.
@@ -360,9 +390,9 @@ always available, supporting:
 - Risk assessment for critical infrastructure components
 - Automated alerting when security support approaches termination
 
-### 4.1.3 Industry Applications <a id='industry-applications'></a>
+### 4.1.3 Industry Applications<a id='industry-applications'></a>
 
-#### 4.1.3.1 Vendor Perspectives <a id='vendor-perspectives'></a>
+#### 4.1.3.1 Vendor Perspectives<a id='vendor-perspectives'></a>
 
 **OpenEoX enables vendors to:**
 
@@ -372,7 +402,7 @@ always available, supporting:
 - Support automated customer notification systems
 - Facilitate integration with partner and reseller systems
 
-#### 4.1.3.2 Consumer Perspectives <a id='consumer-perspectives'></a>
+#### 4.1.3.2 Consumer Perspectives<a id='consumer-perspectives'></a>
 
 **Organizations consuming OpenEoX information benefit through:**
 
@@ -386,7 +416,7 @@ The OpenEoX architecture ensures that organizations can adopt OpenEoX in a manne
 that aligns with their existing infrastructure and operational models while preserving
 the ability to enhance integration over time.
 
-### 4.1.4 Construction Principles <a id='construction-principles'></a>
+### 4.1.4 Construction Principles<a id='construction-principles'></a>
 
 The OpenEoX Core specification describes a map for well-known named transition events (like end-of-life) to dates.
 Producers use this mapping to bind products to this minimal set of life cycle events.
@@ -408,7 +438,7 @@ The latter enables separation of concerns as it allows other standards, specific
 and product-specific implementations to import and reference the OpenEoX Core schema.
 This enables consistency and interoperability across different implementations.
 
-The OpenEoX Core schema is defined at <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/eox-core.json>
+The OpenEoX Core schema is defined at <https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json>
 
 The schema elements and their expected usage patterns are detailed in subsequent sections.
 
@@ -428,8 +458,7 @@ The OpenEoX Core schema is designed to be self-contained with minimal external d
 OpenEoX information items SHOULD only contain members where the value is an OpenEoX life cycle date.
 The use of placeholders or `null` values is discouraged and any compliant OpenEoX implementation SHOULD ignore such members.
 
-> In combination, these to preceding requirements maximize clarity and simplify automation.
-<!-- TODO(sthagen): Where and when did we decide on date references, like v25 will be end-of-support when v27 is GA? -->
+> In combination, these two preceding requirements maximize clarity and simplify automation.
 
 OpenEoX information items SHOULD NOT contain additional properties in themselves or as part of
 referenced schema instances.
@@ -439,7 +468,7 @@ The JSON schemas defined in this standard do not allow the use of additional pro
 > The standardized fields allow for scalability across different issuing parties and dramatically reduce the human effort and
 > need for dedicated parsers as well as other tools on the side of the consuming parties.
 
-### 4.1.5 Format Validation <a id='format-validation'></a>
+### 4.1.5 Format Validation<a id='format-validation'></a>
 
 The JSON schema 2020-12 dialect per default uses the `format` keyword just as annotation.
 To be able to ensure that the format constraints are validated as intended, the following metaschema is defined.
@@ -487,17 +516,17 @@ The format validation is enforced by setting the corresponding vocabulary as req
 > If a library used to parse, modify or create OpenEoX content is unable to deal with this meta schema, it could reach the objective by
 > interpreting the schema as JSON schema 2020-12 dialect and enforcing the format validation via its implementation.
 
-### 4.1.6 Date and Time <a id='date-and-time'></a>
+### 4.1.6 Date and Time<a id='date-and-time'></a>
 
 This standard uses the `date-time` format as defined in JSON Schema Draft 2020-12 Section 7.3.1.
 In accordance with \[[RFC3339](#RFC3339)\] and \[[ISO8601-1](#ISO8601-1)\], the following rules apply:
 
-* The letter `T` separating the date and time SHALL be upper case.
-* The separator between date and time MUST be the letter `T`.
-* The letter `Z` indicating the timezone UTC SHALL be upper case.
-* Fractions of seconds are allowed as specified in the standards mention above with the full stop (`.`) as separator.
-* Empty timezones MUST NOT be used.
-* The ABNF of \[[RFC3339](#RFC3339)\], section 5.6 applies.
+- The letter `T` separating the date and time SHALL be upper case.
+- The separator between date and time MUST be the letter `T`.
+- The letter `Z` indicating the timezone UTC SHALL be upper case.
+- Fractions of seconds are allowed as specified in the standards mentioned above with the full stop (`.`) as separator.
+- Empty timezones MUST NOT be used.
+- The ABNF of \[[RFC3339](#RFC3339)\], section 5.6 applies.
 
 In contrast to the aforementioned standards, leap seconds MUST NOT be used.
 
@@ -505,17 +534,17 @@ In contrast to the aforementioned standards, leap seconds MUST NOT be used.
   > as most libraries are lacking the support for leap seconds.
   > To ensure interoperability, the decision was made to prohibit leap seconds.
 
-## 4.2 Changes From the Previous Version <a id='changes-from-the-previous-version'></a>
+## 4.2 Changes From the Previous Version<a id='changes-from-the-previous-version'></a>
 
 The list of changes from the previous version and any revision history can be found in [Appendix 2](#revision-history).
 
-------
+---
 
-# 5. Taxonomy <a id='taxonomy'></a>
+# 5. Taxonomy<a id='taxonomy'></a>
 
-The following subsections describe the taxonomy defining and explaining all terms the standard is build upon.
+The following subsections describe the taxonomy defining and explaining all terms the standard is built upon.
 
-## 5.1 End-of-Life <a id='end-of-life'></a>
+## 5.1 End-of-Life<a id='end-of-life'></a>
 
 The End-of-Life (EoL) indicates the last day when the particular product (or the product version/release) is officially
 supported in any way by the vendor.
@@ -523,7 +552,7 @@ After this date there shouldn’t be more development, updates or any type of su
 The existing customers are also impacted by this product life cycle stage and should consider migration to the
 still supported product version or release.
 
-## 5.2 End-of-Sales <a id='end-of-sales'></a>
+## 5.2 End-of-Sales<a id='end-of-sales'></a>
 
 The End-of-Sales (EoS) indicates the last day when a particular product (or the product version/release) may be ordered
 by customers from vendor sales channels.
@@ -534,22 +563,22 @@ dedicated vendor life cycle model for this product, for existing customers.
 The implications for existing customers regarding license renewals, updates, upgrades to newer versions or ongoing
 technical support can vary depending on the vendor's specific policies.
 
-## 5.3 End-of-Security-Support <a id='end-of-security-support'></a>
+## 5.3 End-of-Security-Support<a id='end-of-security-support'></a>
 
 The End-of-Security-Support (EoSSec) indicates the last day when the vendor has committed to providing
 security remediations for the particular product (or the product version/release).
 
-## 5.4 General Availability <a id='general-availability'></a>
+## 5.4 General Availability<a id='general-availability'></a>
 
 The General Availability (GA) indicates the first day when the particular product (or the product version/release)
 is officially launched and made accessible to the general public or through its intended distribution channels.
 
-## 5.5 Product <a id='product'></a>
+## 5.5 Product<a id='product'></a>
 
 Product is any deliverable (e.g. software, hardware, specification, or service) which can be referred to with a name.
 This applies regardless of the origin, the license model, or the mode of distribution of the deliverable.
 
-## 5.6 Product Life Cycle <a id='product-life-cycle'></a>
+## 5.6 Product Life Cycle<a id='product-life-cycle'></a>
 
 Every product type (software, hardware, managed service and other deliverables) can be associated with a life cycle model.
 It can contain definitions of various support models (different levels of maintenance) in association to the product versioning convention.
@@ -558,25 +587,25 @@ to its discontinuation (End-of-Life).
 During the product life cycle, support models may switch from one state to another and may even run in parallel to meet individual requirements.
 Those requirements may depend on the product type, the vendor offerings, as well as geographical related regulations.
 
-## 5.7 Vendor <a id='vendor'></a>
+## 5.7 Vendor<a id='vendor'></a>
 
 Vendor refers to the community, individual, or organization that created or maintains a product (software, hardware,
 managed service and other deliverables).
 This includes, but is not limited to, open-source software and hardware providers.
 
-# 6. Schema Elements <a id='schema-elements'></a>
+# 6. Schema Elements<a id='schema-elements'></a>
 
 TBC
 
-## 6.1 Definitions <a id='schema-elements---definitions'></a>
+## 6.1 Definitions<a id='schema-elements---definitions'></a>
 
 TBC
 
-## 6.2 Properties <a id='properties'></a>
+## 6.2 Properties<a id='properties'></a>
 
 TBC
 
-### 6.2.1 Schema Property <a id='schema-property'></a>
+### 6.2.1 Schema Property<a id='schema-property'></a>
 
 The OpenEoX Core Schema (`$schema`) of value type `string` and `const` specifies the schema the JSON object must be valid against.
 The single valid value for this `const` is:
@@ -588,23 +617,23 @@ The single valid value for this `const` is:
 > This value allows for tools to identify that a JSON document is meant to be valid against this schema.
 > Tools can use that to support users by automatically checking whether the OpenEoX Core Object adheres to the JSON schema identified by this URL.
 
-# 7. Tests <a id='tests'></a>
+# 7. Tests<a id='tests'></a>
 
 The following subsections list a number of tests which all will have a short description and an excerpt of an example which fails the test.
 
-## 7.1 Mandatory Tests <a id='mandatory-tests'></a>
+## 7.1 Mandatory Tests<a id='mandatory-tests'></a>
 
 Mandatory tests MUST NOT fail at a valid OpenEoX Shell Information.
 A program MUST handle a test failure as an error.
 
-## 7.2 Recommended Tests <a id='recommended-tests'></a>
+## 7.2 Recommended Tests<a id='recommended-tests'></a>
 
 Recommended tests SHOULD NOT fail at a valid OpenEoX Shell Information without a good reason.
 Failing such a test does not make the OpenEoX Shell Information invalid.
 These tests may include information about features which are still supported but expected to be deprecated in a future version of OpenEoX.
 A program MUST handle a test failure as a warning.
 
-## 7.3 Informative Tests <a id='informative-tests'></a>
+## 7.3 Informative Tests<a id='informative-tests'></a>
 
 Informative tests provide insights in common mistakes and bad practices.
 They MAY fail at a valid OpenEoX Shell Information.
@@ -612,7 +641,7 @@ It is up to the issuing party to decide whether this was an intended behavior an
 These tests MAY include information about recommended usage.
 A program MUST handle a test failure as a information.
 
-# 8. Safety, Security and Data Protection <a id='safety-security-and-data-protection'></a>
+# 8. Safety, Security and Data Protection<a id='safety-security-and-data-protection'></a>
 
 All safety, security, and data protection requirements relevant to the context in which OpenEoX information items are used MUST
 be translated into, and consistently enforced through, OpenEoX implementations and processes.
@@ -627,9 +656,9 @@ are repeated here as service for the reader:
 > This generally constitutes an unacceptable security risk, since the text could contain executable code along with data declarations.
 > The same consideration applies to the use of eval()-like functions in any other programming language in which JSON texts conform to that language's syntax.
 
--------
+---
 
-# 9. Conformance <a id='conformance'></a>
+# 9. Conformance<a id='conformance'></a>
 
 The single subsection of this section lists the conformance targets and clauses.
 The clauses directly corresponding to the targets are listed in separate sub-subsections of the target list subsection.
@@ -637,26 +666,24 @@ The clauses directly corresponding to the targets are listed in separate sub-sub
 > The order in which targets, and their corresponding clauses appear is somewhat arbitrary as there is
 > no natural order on such diverse roles participating in the EoX exchanging ecosystem.
 
-## 9.1 Conformance Targets <a id='conformance-targets'></a>
+## 9.1 Conformance Targets<a id='conformance-targets'></a>
 
 This document defines requirements for the file format and for certain software components that interact with it.
 The entities ("conformance targets") for which this document defines requirements are:
 
 TBC
 
-### 9.1.1 Conformance Clause 1: TBC <a id='conformance-clause-1-tbc'></a>
+### 9.1.1 Conformance Clause 1: TBC<a id='conformance-clause-1-tbc'></a>
 
 TBC
 
--------
+---
 
-
-
-# Annex A License, Document Status and Notices <a id='annex-a'></a>
+# Annex A. License, Document Status and Notices<a id='annex-a'></a>
 
 (This annex forms an integral part of this Specification.)
 
-## A.1. Document Status <a id='document-status'></a>
+## A.1 Document Status<a id='document-status'></a>
 
 This document was last revised or approved by the OASIS OpenEoX TC on the above date. The level of approval is also listed above. Check the "Latest version" location noted above for possible later revisions of this document. Any other numbered Versions and other technical work produced by the Technical Committee (TC) are listed at <https://groups.oasis-open.org/communities/tc-community-home2?CommunityKey=26350f39-9c7b-4bf2-a422-018dc7d3f5aa>.
 
@@ -664,7 +691,7 @@ TC members should send comments on this document to the TC's email list. Others 
 
 NOTE: any machine-readable content (Computer Language Definitions) declared Normative for this Work Product is provided in separate plain text files. In the event of a discrepancy between any such plain text file and display content in the Work Product's prose narrative document(s), the content in the separate plain text file prevails.
 
-## A.2. License and Notices <a id='license-and-notices'></a>
+## A.2 License and Notices<a id='license-and-notices'></a>
 
 <!-- Required section. Do not modify. -->
 
@@ -690,11 +717,9 @@ OASIS takes no position regarding the validity or scope of any intellectual prop
 
 The name "OASIS" is a trademark of OASIS, the owner and developer of this document, and should be used only to refer to the organization and its official outputs. OASIS welcomes reference to, and implementation and use of, its documents, while reserving the right to enforce its marks against misleading uses. Please see [https://www.oasis-open.org/policies-guidelines/trademark/](https://www.oasis-open.org/policies-guidelines/trademark/) for guidance.
 
--------
+---
 
-
-
-# Annex B References <a id='references'></a>
+# Annex B. References<a id='references'></a>
 
 (This annex forms an integral part of this Specification.)
 
@@ -702,7 +727,7 @@ This section contains the normative and informative references that are used in 
 
 Normative references are specific (identified by date of publication and/or edition number or version number) and Informative references are either specific or non-specific. For specific references, only the cited version applies. For non-specific references, the latest version of the reference document (including any amendments) applies. While any hyperlinks included in this section were valid at the time of publication, OASIS cannot guarantee their long term validity.
 
-## B.1. Normative References <a id='normative-references'></a>
+## B.1 Normative References<a id='normative-references'></a>
 
 The following documents are referenced in such a way that some or all of their content constitutes requirements of this document.
 
@@ -736,64 +761,58 @@ The following documents are referenced in such a way that some or all of their c
 
 **\[**<span id="SPDX301" class="anchor"></span>**SPDX301\]** _The System Package Data Exchange® (SPDX®) Specification Version 3.0.1_, Linux Foundation and its Contributors, 2024, <https://spdx.github.io/spdx-spec/>.
 
-## B.2. Informative References <a id='informative-references'></a>
+## B.2 Informative References<a id='informative-references'></a>
 
 The following referenced documents are not required for the application of this document but may assist the reader with regard to a particular subject area.
 
 **\[**<span id="CSAF-v2.1" class="anchor"></span>**CSAF-v2.1\]** _Common Security Advisory Framework Version 2.1_. Edited by Stefan Hagen, and Thomas Schmidt. 28 May 2025. OASIS Committee Specification Draft 01. https://docs.oasis-open.org/csaf/csaf/v2.1/csd01/csaf-v2.1-csd01.html. Latest stage: https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html.
 
 
-
-# Appendix 1 Acknowledgments <a id='acknowledgments'></a>
+# Appendix 1. Acknowledgments<a id='acknowledgments'></a>
 
 (This appendix does not form an integral part of this Specification and is informational.)
 
 The following individuals were members of the OASIS OpenEoX Technical Committee during the creation of this specification and their contributions are gratefully acknowledged:
 
-## Leadership <a id='leadership'></a>
+## Leadership<a id='leadership'></a>
 
 The following individuals have had significant leadership positions during the development of this document, not just this version of the document, and they are gratefully acknowledged:
 
-* Chairs:
-  * Co-Chair, Justin Murphy (justin.murphy@mail.cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov)
-  * Co-Chair, Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/)
+- Chairs:
+  - Co-Chair, Justin Murphy (justin.murphy@cisa.dhs.gov), [DHS Cybersecurity and Infrastructure Security Agency (CISA)](https://www.cisa.gov)
+  - Co-Chair, Omar Santos (osantos@cisco.com), [Cisco Systems](https://cisco.com/)
 
-* Secretaries:
-  * Secretary, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
+- Secretaries:
+  - Secretary, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
 
-* Editors
-  * Editor, Jautau White (jaywhite@microsoft.com), Microsoft Corporation
-  * Editor, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
-  * Editor, Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Security (BSI) Germany](https://www.bsi.bund.de/)
+- Editors
+  - Editor, Jautau White (jaywhite@microsoft.com), [Microsoft Corporation](https://microsoft.com/)
+  - Editor, Stefan Hagen (stefan@hagen.link), [Individual](https://stefan-hagen.website/)
+  - Editor, Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Security (BSI) Germany](https://www.bsi.bund.de/)
 
-## Special Thanks <a id='special-thanks'></a>
+## Special Thanks<a id='special-thanks'></a>
 
 The following individuals have made substantial contributions to this document, not just this version of the document, and their contributions are gratefully acknowledged:
 
-tbd
+- \< Will be filled in at CS01 \>
 
-## Participants <a id='participants'></a>
+## Participants<a id='participants'></a>
 
 The following individuals were members of this committee during the creation of this document, not just this version of the document, and their contributions are gratefully acknowledged:
 
-tbd
+- \< Will be filled in at CS01 \>
 
--------
+---
 
-
-
-# Appendix 2 Changes From Previous Version <a id='changes-from-previous-version'></a>
+# Appendix 2. Changes From Previous Version<a id='changes-from-previous-version'></a>
 
 (This appendix does not form an integral part of this Specification and is informational.)
 
 N/A.
 
-## Revision History <a id='revision-history'></a>
 
-| Revision                      | Date       | Editor                                         | Changes Made                      |
-|:------------------------------|:-----------|:-----------------------------------------------|:----------------------------------|
-| eox-shell-v1.0-wd20250716-dev | 2025-07-16 | Jautau White, Stefan Hagen, and Thomas Schmidt | Editor Revision for TC review     |
+## Revision History<a id='revision-history'></a>
 
--------
+Revision tracking is publicly available in the [version control system](https://github.com/oasis-tcs/openeox/commits/main).
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+---
