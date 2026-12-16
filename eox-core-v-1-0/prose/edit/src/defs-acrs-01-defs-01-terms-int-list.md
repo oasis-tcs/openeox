@@ -60,7 +60,7 @@ Validator Extended
 :    A Validator Basic that additionally performs recommended tests.
 
 Validator Full
-:    A Validator Extended that additionally performs guidance tests.
+:    A Validator Extended that additionally performs informative tests.
 
 Viewer
 :    A Consumer that reads EoX Core Information, displays a list of the results it contains,
