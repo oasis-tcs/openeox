@@ -3,6 +3,10 @@
 All safety, security, and data protection requirements relevant to the context in which OpenEoX information items are used MUST
 be translated into, and consistently enforced through, OpenEoX implementations and processes.
 
+OpenEoX Core Information does not contain personally identifiable information
+(PII). Therefore, the Core schema itself does not introduce data protection
+concerns related to PII.
+
 OpenEoX information items are based on JSON, thus the security considerations of [cite](#RFC8259) apply and
 are repeated here as service for the reader:
 
