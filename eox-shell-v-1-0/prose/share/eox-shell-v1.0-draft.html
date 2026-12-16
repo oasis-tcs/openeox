@@ -385,7 +385,7 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), <a href="https://www.bsi.bund.de/">
 <ul>
 <li>OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/shell.json.<br />
 Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json.</li>
-<li>OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json.<br />
+<li>OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/meta.json.<br />
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.</li>
 </ul>
 <h3 id="declared-json-namespaces">Declared JSON namespaces <a id='declared-json-namespaces'></a></h3>
@@ -393,7 +393,7 @@ Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json
 <li><a href="https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json" class="uri">https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json</a></li>
 </ul>
 <h3 id="abstract">Abstract <a id='abstract'></a></h3>
-<p>The OpenEoX Shell Schema defines the shell schemata for the OpenEoX unified machine-readable approach to managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.</p>
+<p>The OpenEoX Shell Schema defines a machine-readable format for standalone statements of product life cycle information: it binds OpenEoX Core information to identified products, relates these products to each other, and states who publishes the information and which revision of it a document is.</p>
 <h3 id="citation-format">Citation Format <a id='citation-format'></a></h3>
 <p>When referencing this document, the following citation format should be used:</p>
 <p><strong>[EoX-Shell-v1.0]</strong></p>
@@ -1558,6 +1558,13 @@ into account. A comparison with the value <code>tba</code> on either side MUST b
 <p>Since JSON’s syntax is borrowed from JavaScript, it is possible to use that language’s <code>eval()</code> function to parse most JSON texts (but not all; certain characters such as <code>U+2028 LINE SEPARATOR</code> and <code>U+2029 PARAGRAPH SEPARATOR</code> are legal in JSON but not JavaScript). This generally constitutes an unacceptable
 security risk, since the text could contain executable code along with data declarations. The same consideration applies to the use of eval()-like functions in any other programming language in which JSON texts conform to that language’s syntax.</p>
 </blockquote>
+<p>OpenEoX Shell adds the following considerations.</p>
+<p><strong>Retrieval of referenced documents:</strong> A relationship can carry the URL of another OpenEoX Shell document (see <a href="#relationship-property---document-url">6.1.3.2</a>). An OpenEoX Shell Consumer that retrieves such a document fetches a URL chosen by the producer of the current document. It SHOULD restrict the retrieval to
+the schemes and destinations its deployment permits, for example to <code>https</code> and to hosts outside of internal networks. It SHOULD limit the size of and the time for a retrieval. It MUST limit the number of references it follows from one document to the next.</p>
+<p><strong>Trust in the publisher:</strong> The publisher property states who publishes the document, but does not prove it. An OpenEoX Shell Consumer SHOULD establish the authenticity and integrity of a document, through the channel it retrieved the document from or through a signature, before it relies on the life cycle information, for
+example for a compliance decision.</p>
+<p><strong>Sensitive identifiers:</strong> Identifiers such as serial numbers can reveal which devices an organization operates. An OpenEoX Shell Producer SHOULD NOT publish serial numbers of individual devices in a document meant for a wider audience than the owner of these devices. An OpenEoX Shell Consumer that matches an inventory against
+OpenEoX Shell information SHOULD NOT disclose the inventory, for example by sending its identifiers to a remote service, without the consent of the owner of the inventory.</p>
 <hr />
 <h1 id="conformance">9. Conformance <a id='conformance'></a></h1>
 <p>The single subsection of this section lists the conformance targets and clauses. The clauses directly corresponding to the targets are listed in separate sub-subsections of the target list subsection.</p>

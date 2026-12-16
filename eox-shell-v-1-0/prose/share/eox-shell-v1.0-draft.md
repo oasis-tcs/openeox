@@ -50,7 +50,7 @@ This prose specification is one component of a Work Product that also includes:
 
 - OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/shell.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json.
-- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
+- OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd02/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
 ### Declared JSON namespaces<a id='declared-json-namespaces'></a>
@@ -59,9 +59,9 @@ Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json
 
 ### Abstract<a id='abstract'></a>
 
-The OpenEoX Shell Schema defines the shell schemata for the OpenEoX unified machine-readable approach to
-managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and
-End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.
+The OpenEoX Shell Schema defines a machine-readable format for standalone statements of product life cycle information:
+it binds OpenEoX Core information to identified products, relates these products to each other, and states who publishes
+the information and which revision of it a document is.
 
 ### Citation Format<a id='citation-format'></a>
 
@@ -1645,6 +1645,29 @@ are repeated here as service for the reader:
 > (but not all; certain characters such as `U+2028 LINE SEPARATOR` and `U+2029 PARAGRAPH SEPARATOR` are legal in JSON but not JavaScript).
 > This generally constitutes an unacceptable security risk, since the text could contain executable code along with data declarations.
 > The same consideration applies to the use of eval()-like functions in any other programming language in which JSON texts conform to that language's syntax.
+
+OpenEoX Shell adds the following considerations.
+
+**Retrieval of referenced documents:**
+A relationship can carry the URL of another OpenEoX Shell document (see [6.1.3.2](#relationship-property---document-url)).
+An OpenEoX Shell Consumer that retrieves such a document fetches a URL chosen by the producer of the current document.
+It SHOULD restrict the retrieval to the schemes and destinations its deployment permits, for example to `https` and to
+hosts outside of internal networks.
+It SHOULD limit the size of and the time for a retrieval.
+It MUST limit the number of references it follows from one document to the next.
+
+**Trust in the publisher:**
+The publisher property states who publishes the document, but does not prove it.
+An OpenEoX Shell Consumer SHOULD establish the authenticity and integrity of a document, through the channel it
+retrieved the document from or through a signature, before it relies on the life cycle information,
+for example for a compliance decision.
+
+**Sensitive identifiers:**
+Identifiers such as serial numbers can reveal which devices an organization operates.
+An OpenEoX Shell Producer SHOULD NOT publish serial numbers of individual devices in a document meant for a wider
+audience than the owner of these devices.
+An OpenEoX Shell Consumer that matches an inventory against OpenEoX Shell information SHOULD NOT disclose the
+inventory, for example by sending its identifiers to a remote service, without the consent of the owner of the inventory.
 
 ---
 
