@@ -5,12 +5,10 @@ assembly:
   etc-path: etc
   first-authored-section: '# Scope'
   binder-ignores:
-    gfm-plus:
-    - table-of-contents.md
+    gfm-plus: []
     html: []
     pdf:
     - frontmatter.md
-    - table-of-contents.md
   delete-when: []
 
 structure:
@@ -37,7 +35,8 @@ references:
     sources:
     - references-01-norm-01-list.md
     - references-02-info-01-list.md
-    skip-prefixes: []
+    skip-prefixes:
+    - '#'
     keyword: cite
   sections:
     keyword: sec
@@ -45,6 +44,13 @@ references:
     sources:
     - defs-acrs-01-defs-01-terms-ext-list.md
     - defs-acrs-01-defs-01-terms-int-list.md
+  tables:
+    keyword: tab  # Trigger keyword for inline table references: [tab](#tab:label).
+    display-prefix: table  # Display prefix used when expanding [tab](#label) → 'Table N'.
+
+quality:
+  rules:
+    - etc/rules/spec.rules.yaml
 
 channels:
   html:
@@ -53,7 +59,7 @@ channels:
       css-base: ../share/style/base.css
       css-skin: ../share/style/skin.css
       images: false
-      intro-trigger: '<h1 id="1-scope'
+      intro-trigger: '<h1 id="scope'
       logo-data-url: ../media/logo-data-url.txt
       logo-remote-url: 'https://docs.oasis-open.org/templates/OASISLogo-v3.0.png'
       toc-trigger: '<h1 id="table-of-contents'
@@ -62,3 +68,6 @@ channels:
     logo-remote-url: 'https://docs.oasis-open.org/templates/OASISLogo-v3.0.png'
   typst:
     page-break-l1: true
+
+pi:
+  json-schema: ../../schema/core.json

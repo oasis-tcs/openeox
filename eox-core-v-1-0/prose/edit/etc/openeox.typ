@@ -37,9 +37,9 @@ $endfor$
     stroke: (top: 0.5pt),
     columns: (1fr, 2fr, 1fr),
     align: (left + horizon, center + horizon, right + horizon),
-    text(size: 8pt)[eox-core-v1.0-csd01],
+    text(size: 8pt)[eox-core-v1.0-csd02],
     text(size: 8pt)[Copyright © OASIS Open 2026. All Rights Reserved.],
-    text(size: 8pt)[13 July 2026 — Page #counter(page).display()
+    text(size: 8pt)[16 December 2026 — Page #counter(page).display()
       of #counter(page).final().first()],
   ),
 )
