@@ -1,0 +1,178 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/openeox/main/eox-shell-v-1-0/test/validator/testcases_json_schema.json",
+  "testschema_version": "1.0",
+  "tests": [
+    {
+      "id": "7.1.1",
+      "group": "mandatory",
+      "failures": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-01-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-01-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.1.2",
+      "group": "mandatory",
+      "failures": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-02-01.json",
+          "valid": false
+        },
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-02-02.json",
+          "valid": false
+        },
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-02-03.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-02-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.1.3",
+      "group": "mandatory",
+      "failures": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-03-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-03-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.1.4",
+      "group": "mandatory",
+      "failures": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-04-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-04-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.1.5",
+      "group": "mandatory",
+      "failures": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-05-01.json",
+          "valid": false
+        },
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-05-02.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "mandatory/oasis_openeox_tc-shell-1_0-2026-7-1-05-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.2.1",
+      "group": "recommended",
+      "failures": [
+        {
+          "name": "recommended/oasis_openeox_tc-shell-1_0-2026-7-2-01-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "recommended/oasis_openeox_tc-shell-1_0-2026-7-2-01-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.2.2",
+      "group": "recommended",
+      "failures": [
+        {
+          "name": "recommended/oasis_openeox_tc-shell-1_0-2026-7-2-02-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "recommended/oasis_openeox_tc-shell-1_0-2026-7-2-02-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.2.3",
+      "group": "recommended",
+      "failures": [
+        {
+          "name": "recommended/oasis_openeox_tc-shell-1_0-2026-7-2-03-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "recommended/oasis_openeox_tc-shell-1_0-2026-7-2-03-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.3.1",
+      "group": "informative",
+      "failures": [
+        {
+          "name": "informative/oasis_openeox_tc-shell-1_0-2026-7-3-01-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "informative/oasis_openeox_tc-shell-1_0-2026-7-3-01-11.json",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "7.3.2",
+      "group": "informative",
+      "failures": [
+        {
+          "name": "informative/oasis_openeox_tc-shell-1_0-2026-7-3-02-01.json",
+          "valid": false
+        }
+      ],
+      "valid": [
+        {
+          "name": "informative/oasis_openeox_tc-shell-1_0-2026-7-3-02-11.json",
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json",
+  "$id": "https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json",
+  "title": "EoX Information - Shell",
+  "description": "The schema for representing OpenEoX statements as standalone information: who states which lifecycle for which identified products.",
+  "type": "object",
+  "$defs": {
+    "product_id_t": {
+      "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/$defs/product_id_t"
+    },
+    "product_t": {
+      "title": "Product",
+      "description": "Contains the information to identify a product and how it relates to other products.",
+      "type": "object",
+      "required": [
+        "category",
+        "name",
+        "product_id",
+        "product_identification_helper",
+        "vendor"
+      ],
+      "properties": {
+        "category": {
+          "title": "Product category",
+          "description": "States whether the product is hardware or software.",
+          "type": "string",
+          "enum": [
+            "hardware",
+            "software"
+          ]
+        },
+        "name": {
+          "title": "Product name",
+          "description": "Contains the name of the product without its version.",
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "Example Platform",
+            "Example Docking Station D1"
+          ]
+        },
+        "product_id": {
+          "$ref": "#/$defs/product_id_t"
+        },
+        "product_identification_helper": {
+          "title": "Product identification helper",
+          "description": "Contains at least one identifier that lets a consumer match the product against an inventory.",
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/$defs/full_product_name_t/properties/product_identification_helper",
+          "minProperties": 1
+        },
+        "relationships": {
+          "title": "List of relationships",
+          "description": "Contains a list of relationships from this product to other products.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/relationship_t"
+          }
+        },
+        "vendor": {
+          "title": "Vendor name",
+          "description": "Contains the name of the vendor or service provider of the product.",
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "title": "Product version",
+          "description": "Contains the version or release of the product. Without it, the product is meant as such, in all its versions.",
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "4.14",
+            "A07"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationship_t": {
+      "title": "Relationship",
+      "description": "Contains a relationship from this product to another one: this product is based on, a component of, or installed on or with the referenced product.",
+      "type": "object",
+      "required": [
+        "category",
+        "product_reference"
+      ],
+      "properties": {
+        "category": {
+          "title": "Relationship category",
+          "description": "Defines the category of the relationship from this product to the referenced product.",
+          "type": "string",
+          "enum": [
+            "based_on",
+            "default_component_of",
+            "external_component_of",
+            "installed_on",
+            "installed_with",
+            "optional_component_of"
+          ]
+        },
+        "document_url": {
+          "title": "Document URL",
+          "description": "Contains the URL of the OpenEoX Shell document that holds the referenced product. Without it, the product is one of this document.",
+          "type": "string",
+          "format": "uri"
+        },
+        "product_reference": {
+          "title": "Product reference",
+          "description": "Holds the product_id of the referenced product.",
+          "$ref": "#/$defs/product_id_t"
+        }
+      },
+      "additionalProperties": false
+    },
+    "schema_t": {
+      "title": "OpenEoX Shell schema",
+      "description": "Specifies the schema the JSON object must be valid against.",
+      "type": "string",
+      "enum": [
+        "https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json"
+      ]
+    },
+    "statement_t": {
+      "title": "Statement",
+      "description": "Contains the lifecycle information of the referenced products.",
+      "type": "object",
+      "required": [
+        "core",
+        "product_ids"
+      ],
+      "properties": {
+        "core": {
+          "$ref": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json"
+        },
+        "notes": {
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/$defs/notes_t"
+        },
+        "product_ids": {
+          "title": "List of product_ids",
+          "description": "Specifies the products the lifecycle information applies to.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/product_id_t"
+          }
+        },
+        "references": {
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/$defs/references_t"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "$schema",
+    "document",
+    "products",
+    "statements"
+  ],
+  "properties": {
+    "$schema": {
+      "$ref": "#/$defs/schema_t"
+    },
+    "document": {
+      "title": "Document level meta-data",
+      "description": "Captures who states the lifecycle information, which revision of it this is, and where the policies behind it are found.",
+      "type": "object",
+      "required": [
+        "publisher",
+        "title",
+        "tracking"
+      ],
+      "properties": {
+        "lang": {
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/$defs/lang_t"
+        },
+        "notes": {
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/$defs/notes_t"
+        },
+        "publisher": {
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/properties/document/properties/publisher"
+        },
+        "references": {
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/$defs/references_t"
+        },
+        "title": {
+          "title": "Title of this document",
+          "description": "This SHOULD be a canonical name for the document, and sufficiently unique to distinguish it from similar documents.",
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "Lifecycle of Example Platform 4"
+          ]
+        },
+        "tracking": {
+          "$ref": "https://docs.oasis-open.org/csaf/csaf/v2.1/schema/csaf.json#/properties/document/properties/tracking"
+        }
+      },
+      "additionalProperties": false
+    },
+    "products": {
+      "title": "List of products",
+      "description": "Contains the products of this document.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/product_t"
+      }
+    },
+    "statements": {
+      "title": "List of statements",
+      "description": "Contains a list of statement elements.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/statement_t"
+      }
+    }
+  },
+  "additionalProperties": false
+}

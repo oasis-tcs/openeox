@@ -1,0 +1,110 @@
+{
+  "$schema": "https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json",
+  "document": {
+    "lang": "en",
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Company",
+      "namespace": "https://example.com"
+    },
+    "title": "Security support of Example Docking Station D1",
+    "tracking": {
+      "current_release_date": "2026-12-16T00:00:00Z",
+      "id": "example-eox-dock-d1",
+      "initial_release_date": "2026-12-16T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-12-16T00:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "Security support policy for docking stations",
+        "url": "https://example.com/support/docking-stations"
+      }
+    ]
+  },
+  "products": [
+    {
+      "category": "hardware",
+      "name": "Example Docking Station D1",
+      "product_id": "DOCK-D1",
+      "product_identification_helper": {
+        "model_numbers": [
+          "D1-*"
+        ],
+        "skus": [
+          "EX-D1-001",
+          "EX-D1-002"
+        ]
+      },
+      "vendor": "Example Company"
+    },
+    {
+      "category": "software",
+      "name": "Example Docking Station D1 Firmware",
+      "product_id": "DOCK-D1-FW-A07",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:o:example:docking_station_d1_firmware:a07:*:*:*:*:*:*:*"
+      },
+      "relationships": [
+        {
+          "category": "installed_on",
+          "product_reference": "DOCK-D1"
+        }
+      ],
+      "vendor": "Example Company",
+      "version": "A07"
+    },
+    {
+      "category": "hardware",
+      "name": "Example Ethernet Controller E1",
+      "product_id": "NIC-E1",
+      "product_identification_helper": {
+        "model_numbers": [
+          "E1"
+        ]
+      },
+      "relationships": [
+        {
+          "category": "default_component_of",
+          "product_reference": "DOCK-D1"
+        }
+      ],
+      "vendor": "Example Supplier"
+    }
+  ],
+  "statements": [
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "2031-12-31T23:59:59Z",
+        "end_of_sales": "2028-03-01T00:00:00Z",
+        "end_of_security_support": "2030-12-31T23:59:59Z",
+        "general_availability": "2025-03-01T00:00:00Z",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "DOCK-D1",
+        "DOCK-D1-FW-A07"
+      ]
+    },
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "2031-12-31T23:59:59Z",
+        "end_of_security_support": "2031-06-30T23:59:59Z",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "NIC-E1"
+      ]
+    }
+  ]
+}

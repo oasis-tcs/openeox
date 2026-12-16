@@ -48,15 +48,14 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Sec
 
 This prose specification is one component of a Work Product that also includes:
 
-- OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/eox-shell.json. \
-Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json.
+- OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/shell.json. \
+Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json.
 - OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
 ### Declared JSON namespaces
 
-- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json>
-- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json>
+- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json>
 
 ### Abstract
 

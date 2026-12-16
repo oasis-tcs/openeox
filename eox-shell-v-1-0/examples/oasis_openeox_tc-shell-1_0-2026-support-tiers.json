@@ -1,0 +1,101 @@
+{
+  "$schema": "https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json",
+  "document": {
+    "lang": "en",
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Company",
+      "namespace": "https://example.com"
+    },
+    "title": "Lifetime support of Example Database",
+    "tracking": {
+      "current_release_date": "2026-12-16T00:00:00Z",
+      "id": "example-eox-database",
+      "initial_release_date": "2026-12-16T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-12-16T00:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    },
+    "notes": [
+      {
+        "category": "legal_disclaimer",
+        "text": "The applicable technical support policies govern; this document summarizes them.",
+        "title": "Terms of use"
+      }
+    ],
+    "references": [
+      {
+        "category": "external",
+        "summary": "Lifetime support policy",
+        "url": "https://example.com/support/lifetime"
+      }
+    ]
+  },
+  "products": [
+    {
+      "category": "software",
+      "name": "Example Database",
+      "product_id": "DB",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:a:example:example_database:*:*:*:*:*:*:*:*"
+      },
+      "vendor": "Example Company"
+    },
+    {
+      "category": "software",
+      "name": "Example Database",
+      "product_id": "DB-19",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:a:example:example_database:19:*:*:*:*:*:*:*"
+      },
+      "vendor": "Example Company",
+      "version": "19"
+    }
+  ],
+  "statements": [
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "tba",
+        "end_of_sales": "2027-12-31T23:59:59Z",
+        "end_of_security_support": "tba",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "DB"
+      ],
+      "notes": [
+        {
+          "category": "details",
+          "text": "The last order date applies to the product, not to its versions.",
+          "title": "Last order date"
+        }
+      ]
+    },
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "tba",
+        "end_of_security_support": "2029-04-30T23:59:59Z",
+        "general_availability": "2019-04-25T00:00:00Z",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "DB-19"
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "Premier support until 2024-04-30, extended support (with security fixes) until 2029-04-30, sustaining support (access to existing fixes) indefinitely.",
+          "title": "Support tiers"
+        }
+      ]
+    }
+  ]
+}

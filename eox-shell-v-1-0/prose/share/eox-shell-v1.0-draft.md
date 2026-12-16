@@ -48,15 +48,14 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), [Federal Office for Information Sec
 
 This prose specification is one component of a Work Product that also includes:
 
-- OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/eox-shell.json. \
-Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json.
+- OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/shell.json. \
+Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json.
 - OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json. \
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.
 
 ### Declared JSON namespaces<a id='declared-json-namespaces'></a>
 
-- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json>
-- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json>
+- <https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json>
 
 ### Abstract<a id='abstract'></a>
 
@@ -607,15 +606,15 @@ TBC
 
 ### 6.2.1 Schema Property<a id='schema-property'></a>
 
-The OpenEoX Core Schema (`$schema`) of value type `string` and `const` specifies the schema the JSON object must be valid against.
+The OpenEoX Shell Schema (`$schema`) of value type `string` and `const` specifies the schema the JSON object must be valid against.
 The single valid value for this `const` is:
 
 ```
-  https://docs.oasis-open.org/openeox/v1.0/schema/shell.json
+  https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json
 ```
 
 > This value allows for tools to identify that a JSON document is meant to be valid against this schema.
-> Tools can use that to support users by automatically checking whether the OpenEoX Core Object adheres to the JSON schema identified by this URL.
+> Tools can use that to support users by automatically checking whether the OpenEoX Shell document adheres to the JSON schema identified by this URL.
 
 # 7. Tests<a id='tests'></a>
 

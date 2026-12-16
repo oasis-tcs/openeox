@@ -383,15 +383,14 @@ Thomas Schmidt (thomas.schmidt@bsi.bund.de), <a href="https://www.bsi.bund.de/">
 <h3 id="additional-artifacts">Additional Artifacts <a id='additional-artifacts'></a></h3>
 <p>This prose specification is one component of a Work Product that also includes:</p>
 <ul>
-<li>OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/eox-shell.json.<br />
-Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json.</li>
+<li>OpenEoX Shell JSON schema: https://docs.oasis-open.org/openeox/eox-shell/v1.0/csd01/schema/shell.json.<br />
+Latest stage: https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json.</li>
 <li>OpenEoX Meta JSON schema: https://docs.oasis-open.org/openeox/eox-core/v1.0/csd01/schema/meta.json.<br />
 Latest stage: https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/meta.json.</li>
 </ul>
 <h3 id="declared-json-namespaces">Declared JSON namespaces <a id='declared-json-namespaces'></a></h3>
 <ul>
-<li><a href="https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json" class="uri">https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/eox-shell.json</a></li>
-<li><a href="https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json" class="uri">https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/meta.json</a></li>
+<li><a href="https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json" class="uri">https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json</a></li>
 </ul>
 <h3 id="abstract">Abstract <a id='abstract'></a></h3>
 <p>The OpenEoX Shell Schema defines the shell schemata for the OpenEoX unified machine-readable approach to managing and sharing General Availability (GA), End-of-Sales (EoS), End-of-Life (EoL), and End-of-Security-Support (EoSSec) information for commercial and open source software and hardware.</p>
@@ -877,10 +876,10 @@ regulations.</p>
 <h2 id="properties">6.2 Properties <a id='properties'></a></h2>
 <p>TBC</p>
 <h3 id="schema-property">6.2.1 Schema Property <a id='schema-property'></a></h3>
-<p>The OpenEoX Core Schema (<code>$schema</code>) of value type <code>string</code> and <code>const</code> specifies the schema the JSON object must be valid against. The single valid value for this <code>const</code> is:</p>
-<pre><code>  https://docs.oasis-open.org/openeox/v1.0/schema/shell.json</code></pre>
+<p>The OpenEoX Shell Schema (<code>$schema</code>) of value type <code>string</code> and <code>const</code> specifies the schema the JSON object must be valid against. The single valid value for this <code>const</code> is:</p>
+<pre><code>  https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json</code></pre>
 <blockquote>
-<p>This value allows for tools to identify that a JSON document is meant to be valid against this schema. Tools can use that to support users by automatically checking whether the OpenEoX Core Object adheres to the JSON schema identified by this URL.</p>
+<p>This value allows for tools to identify that a JSON document is meant to be valid against this schema. Tools can use that to support users by automatically checking whether the OpenEoX Shell document adheres to the JSON schema identified by this URL.</p>
 </blockquote>
 <h1 id="tests">7. Tests <a id='tests'></a></h1>
 <p>The following subsections list a number of tests which all will have a short description and an excerpt of an example which fails the test.</p>

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://docs.oasis-open.org/openeox/eox-shell/v1.0/schema/shell.json",
+  "document": {
+    "lang": "en",
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Company",
+      "namespace": "https://example.com"
+    },
+    "title": "Lifecycle of Example Platform 4",
+    "tracking": {
+      "current_release_date": "2026-12-16T00:00:00Z",
+      "id": "example-eox-platform-4",
+      "initial_release_date": "2026-01-15T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2026-01-15T00:00:00Z",
+          "number": "1",
+          "summary": "Initial version."
+        },
+        {
+          "date": "2026-06-15T00:00:00Z",
+          "number": "2",
+          "summary": "Stream 4.15 added."
+        },
+        {
+          "date": "2026-12-16T00:00:00Z",
+          "number": "3",
+          "summary": "Stream 4.16 added, 4.17 announced."
+        }
+      ],
+      "status": "final",
+      "version": "3"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "Example Platform lifecycle policy",
+        "url": "https://example.com/lifecycle/platform"
+      }
+    ]
+  },
+  "products": [
+    {
+      "category": "software",
+      "name": "Example OS",
+      "product_id": "OS-9",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:o:example:example_os:9:*:*:*:*:*:*:*"
+      },
+      "vendor": "Example Company",
+      "version": "9"
+    },
+    {
+      "category": "software",
+      "name": "Example Platform",
+      "product_id": "PLATFORM-4.14",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:a:example:example_platform:4.14:*:*:*:*:*:*:*",
+        "purls": [
+          "pkg:generic/example/platform@4.14"
+        ]
+      },
+      "relationships": [
+        {
+          "category": "based_on",
+          "product_reference": "OS-9"
+        }
+      ],
+      "vendor": "Example Company",
+      "version": "4.14"
+    },
+    {
+      "category": "software",
+      "name": "Example Platform",
+      "product_id": "PLATFORM-4.15",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:a:example:example_platform:4.15:*:*:*:*:*:*:*",
+        "purls": [
+          "pkg:generic/example/platform@4.15"
+        ]
+      },
+      "relationships": [
+        {
+          "category": "based_on",
+          "product_reference": "OS-9"
+        }
+      ],
+      "vendor": "Example Company",
+      "version": "4.15"
+    },
+    {
+      "category": "software",
+      "name": "Example Platform",
+      "product_id": "PLATFORM-4.16",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:a:example:example_platform:4.16:*:*:*:*:*:*:*",
+        "purls": [
+          "pkg:generic/example/platform@4.16"
+        ]
+      },
+      "relationships": [
+        {
+          "category": "based_on",
+          "product_reference": "OS-9"
+        }
+      ],
+      "vendor": "Example Company",
+      "version": "4.16"
+    },
+    {
+      "category": "software",
+      "name": "Example Platform",
+      "product_id": "PLATFORM-4.17",
+      "product_identification_helper": {
+        "cpe": "cpe:2.3:a:example:example_platform:4.17:*:*:*:*:*:*:*",
+        "purls": [
+          "pkg:generic/example/platform@4.17"
+        ]
+      },
+      "relationships": [
+        {
+          "category": "based_on",
+          "product_reference": "OS-9"
+        }
+      ],
+      "vendor": "Example Company",
+      "version": "4.17"
+    }
+  ],
+  "statements": [
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "2032-05-31T23:59:59Z",
+        "end_of_security_support": "2032-05-31T23:59:59Z",
+        "general_availability": "2022-05-17T00:00:00Z",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "OS-9"
+      ]
+    },
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "2027-07-31T23:59:59Z",
+        "end_of_security_support": "2027-01-31T23:59:59Z",
+        "general_availability": "2026-01-15T00:00:00Z",
+        "last_updated": "2026-01-15T00:00:00Z"
+      },
+      "product_ids": [
+        "PLATFORM-4.14"
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "Full support until 2026-07-31, maintenance support until 2027-01-31, extended update support until 2027-07-31.",
+          "title": "Support phases"
+        }
+      ]
+    },
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "2028-01-31T23:59:59Z",
+        "end_of_security_support": "2027-07-31T23:59:59Z",
+        "general_availability": "2026-06-15T00:00:00Z",
+        "last_updated": "2026-06-15T00:00:00Z"
+      },
+      "product_ids": [
+        "PLATFORM-4.15"
+      ]
+    },
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "2028-07-31T23:59:59Z",
+        "end_of_security_support": "2028-01-31T23:59:59Z",
+        "general_availability": "2026-12-16T00:00:00Z",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "PLATFORM-4.16"
+      ]
+    },
+    {
+      "core": {
+        "$schema": "https://docs.oasis-open.org/openeox/eox-core/v1.0/schema/core.json",
+        "end_of_life": "tba",
+        "end_of_security_support": "tba",
+        "general_availability": "tba",
+        "last_updated": "2026-12-16T00:00:00Z"
+      },
+      "product_ids": [
+        "PLATFORM-4.17"
+      ]
+    }
+  ]
+}
